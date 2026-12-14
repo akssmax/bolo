@@ -78,8 +78,8 @@
 		F74DFF09FF12286AE4908030 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F82DA7DE21B822236BAD86E6 /* HotkeyMachineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyMachineTests.swift; sourceTree = "<group>"; };
 		FBEA5CAD3CE7E945A06B23D8 /* Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions.swift; sourceTree = "<group>"; };
-		"TEMP_5243A3A6-7167-412D-B3EE-75EEE6061AC4" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
-		"TEMP_7F1412D0-F892-4146-A76C-A11CAEDB6AED" /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		"TEMP_191129EF-4417-4A6F-B9FF-7ED278E8920A" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		"TEMP_BD645009-5093-40DD-896B-F7A38D13FFD6" /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -187,11 +187,11 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		"TEMP_91B494D6-792F-4504-9186-72A9556B4A92" /* app */ = {
+		"TEMP_4701ECB4-DFA0-474E-8463-0DF492585A16" /* app */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_5243A3A6-7167-412D-B3EE-75EEE6061AC4" /* Signing.xcconfig */,
-				"TEMP_7F1412D0-F892-4146-A76C-A11CAEDB6AED" /* Release.xcconfig */,
+				"TEMP_191129EF-4417-4A6F-B9FF-7ED278E8920A" /* Signing.xcconfig */,
+				"TEMP_BD645009-5093-40DD-896B-F7A38D13FFD6" /* Release.xcconfig */,
 			);
 			path = app;
 			sourceTree = "<group>";
@@ -345,7 +345,7 @@
 /* Begin XCBuildConfiguration section */
 		0DD0F397A517B42DF7F332C4 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_5243A3A6-7167-412D-B3EE-75EEE6061AC4" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_191129EF-4417-4A6F-B9FF-7ED278E8920A" /* Signing.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
@@ -363,7 +363,7 @@
 		};
 		1565FB6B003197ECCD31C723 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_5243A3A6-7167-412D-B3EE-75EEE6061AC4" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_191129EF-4417-4A6F-B9FF-7ED278E8920A" /* Signing.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
@@ -440,7 +440,7 @@
 		};
 		6BD463F80BEE0BEE0B116185 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_5243A3A6-7167-412D-B3EE-75EEE6061AC4" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_191129EF-4417-4A6F-B9FF-7ED278E8920A" /* Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Bolo/Bolo.entitlements;
@@ -525,7 +525,7 @@
 		};
 		B4B768F79676BD954BD8EEBE /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_7F1412D0-F892-4146-A76C-A11CAEDB6AED" /* Release.xcconfig */;
+			baseConfigurationReference = "TEMP_BD645009-5093-40DD-896B-F7A38D13FFD6" /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Bolo/Bolo.entitlements;
