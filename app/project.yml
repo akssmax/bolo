@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "0.1.1"
     CURRENT_PROJECT_VERSION: "1"
     # Release placeholder: where Sparkle looks for updates. Replace before the first public release.
     BOLO_APPCAST_URL: "https://bolo.akshaysaini.xyz/appcast.xml"

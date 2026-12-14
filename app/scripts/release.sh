@@ -13,6 +13,10 @@
 #                  or $DOWNLOAD_BASE/Bolo-<version>.dmg when FLAT_DOWNLOADS=1
 #   DIST           output folder                   (default: <repo>/dist)
 #   SKIP_LAYOUT=1  don't ask Finder to arrange the DMG window
+#   RELEASE_NOTES  an HTML fragment file, shown by Sparkle's update window (<description>)
+#
+# The new item is added to $DIST/appcast.xml if it exists, newest first: copy the published
+# appcast (site/public/appcast.xml) there first so older versions stay listed.
 set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -144,12 +148,16 @@ SIG=$("$SPARKLE_BIN/sign_update" --account bolo "$DMG")   # sparkle:edSignature=
 if [ "${FLAT_DOWNLOADS:-0}" = 1 ]; then URL="$DOWNLOAD_BASE/Bolo-$VERSION.dmg"; else URL="$DOWNLOAD_BASE/v$VERSION/Bolo-$VERSION.dmg"; fi
 # generate_appcast would rewrite every enclosure with one URL prefix; GitHub release URLs
 # differ per version, so the item is added here instead, newest first.
-python3 - "$DIST/appcast.xml" "$VERSION" "$URL" "$SIG" <<'PY'
+python3 - "$DIST/appcast.xml" "$VERSION" "$URL" "$SIG" "${RELEASE_NOTES:-}" <<'PY'
 import sys, re, os, email.utils
-path, version, url, sig = sys.argv[1:]
+path, version, url, sig, notes_file = sys.argv[1:]
+notes = ""
+if notes_file:
+    body = open(notes_file).read().strip().replace("]]>", "]]&gt;")
+    notes = f"      <description><![CDATA[\n{body}\n      ]]></description>\n"
 item = f"""    <item>
       <title>Bolo {version}</title>
-      <pubDate>{email.utils.formatdate(localtime=False)}</pubDate>
+{notes}      <pubDate>{email.utils.formatdate(localtime=False)}</pubDate>
       <sparkle:version>{version}</sparkle:version>
       <sparkle:shortVersionString>{version}</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
