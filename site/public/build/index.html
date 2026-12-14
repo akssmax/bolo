@@ -15,7 +15,7 @@
 <meta property="og:title" content="Build Bolo yourself">
 <meta property="og:description" content="Bolo is open source. Fork it, build it with Xcode and run your own copy on your Mac in about 15 minutes, step by step or with a coding agent such as Claude Code, Codex or Cursor.">
 <meta property="og:url" content="https://bolo.akshaysaini.xyz/build">
-<meta property="og:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150142">
+<meta property="og:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150144">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
@@ -23,19 +23,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Build Bolo yourself">
 <meta name="twitter:description" content="Bolo is open source. Fork it, build it with Xcode and run your own copy on your Mac in about 15 minutes, step by step or with a coding agent such as Claude Code, Codex or Cursor.">
-<meta name="twitter:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150142">
+<meta name="twitter:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150144">
 <meta name="twitter:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
 
-<link rel="icon" href="/assets/icons/favicon.svg?v=202612150142" type="image/svg+xml">
-<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150142" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150142">
+<link rel="icon" href="/assets/icons/favicon.svg?v=202612150144" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150144" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150144">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150142" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=202612150142"></script>
-<link rel="stylesheet" href="/assets/css/site.css?v=202612150142">
-<script src="/assets/js/config.js?v=202612150142" defer></script>
-<script src="/assets/js/site.js?v=202612150142" type="module"></script>
-<script src="/assets/js/build.js?v=202612150142" type="module"></script>
+<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150144" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/theme-init.js?v=202612150144"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612150144">
+<script src="/assets/js/config.js?v=202612150144" defer></script>
+<script src="/assets/js/site.js?v=202612150144" type="module"></script>
+<script src="/assets/js/build.js?v=202612150144" type="module"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -44,8 +44,8 @@
 <header class="site-header">
   <div class="nav-capsule glass">
     <a class="brand" href="/" aria-label="Bolo home">
-      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150142" alt="" width="83" height="32">
-      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150142" alt="" width="83" height="32">
+      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150144" alt="" width="83" height="32">
+      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150144" alt="" width="83" height="32">
     </a>
     <nav class="nav" aria-label="Main">
       <ul>
@@ -112,7 +112,7 @@
           <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
           <div>
             <h3>Paste this into your coding agent</h3>
-            <p>Claude Code, Codex, Cursor, or any agent that can run Terminal commands. It checks your Mac, forks and builds Bolo, runs the tests and starts it. Anything that needs your password, a sign-in or a system setting, it asks you to do.</p>
+            <p>Claude Code, Codex, Cursor, or any agent that can run Terminal commands. It checks your Mac, forks and builds the app, runs the tests and starts it. Anything that needs your password, a sign-in or a system setting, it asks you to do.</p>
           </div>
         </div>
         <!-- Builder: choices here rewrite step 5 of the prompt (build.js). Shown only with JS. -->
@@ -171,9 +171,28 @@
                 <option value="no">No, Apple Speech is fine</option>
               </select>
             </div>
-            <div class="field builder-preview" aria-hidden="true" data-preview>
-              <span class="field-label">Preview</span>
-              <div class="preview-pill"><span class="preview-dot"></span><b data-preview-name>Bolo</b><span class="preview-state">Listening…</span><span class="preview-btn">Done</span></div>
+            <div class="field field-wide builder-preview" aria-hidden="true" data-preview>
+              <span class="field-label">Preview <span class="field-hint">(drawn to match the app: its Settings window and the pill)</span></span>
+              <div class="np">
+                <div class="np-win">
+                  <div class="np-side">
+                    <span class="np-lights"><i></i><i></i><i></i></span>
+                    <span class="np-item is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>General</span>
+                    <span class="np-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Models</span>
+                    <span class="np-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Dictionary</span>
+                    <span class="np-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Snippets</span>
+                  </div>
+                  <div class="np-main">
+                    <b class="np-title">General</b>
+                    <span class="np-sub">Your shortcut, microphone and how <span data-preview-name>Bolo</span> starts.</span>
+                    <div class="np-card">
+                      <div class="np-row"><span class="np-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></span><span class="np-txt"><b>Dictation key</b><small>The key you hold to talk.</small></span><span class="np-pop" data-preview-key>fn / 🌐</span></div>
+                      <div class="np-row"><span class="np-txt"><b>Show words in the pill</b><small>A live preview while you speak.</small></span><span class="np-toggle"></span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="np-pill"><span class="np-rec"></span><span class="np-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="np-time">0:06</span><span class="np-btn">✕</span><span class="np-btn">✓</span></div>
+              </div>
             </div>
           </div>
           <div class="builder-foot">
@@ -232,10 +251,9 @@ Rules:
    - Optional: menu-bar icon › Settings… › Models › download Parakeet v2 (~480 MB, once,
      from Hugging Face) for better English. Apple Speech works without it.
    Then I click into any text field, hold the dictation key, speak, and let go.
-10. Optional, the website: from the repo root, `python3 -m http.server 8788 -d site/public`,
-   then open http://localhost:8788.
-11. Later updates: `git fetch upstream` and `git merge upstream/main` into my branch, then repeat step 6.
-12. Finish with a short summary: what you ran, what passed, what you changed, and what I still
+10. Later updates: `git fetch upstream` and `git merge upstream/main` into my branch, then repeat step 6.
+   Only the app matters here: skip the site/ folder (the website) unless I ask for it.
+11. Finish with a short summary: what you ran, what passed, what you changed, and what I still
    need to do by hand.</template>
         <template data-prompt-mine>5. Make it mine. Ask me, one question at a time, whether I want to change any of these. Keep a
    default when I say so, and change only what I ask for:
@@ -313,17 +331,16 @@ Rules:
    - Optional: menu-bar icon › Settings… › Models › download Parakeet v2 (~480 MB, once,
      from Hugging Face) for better English. Apple Speech works without it.
    Then I click into any text field, hold the dictation key, speak, and let go.
-10. Optional, the website: from the repo root, `python3 -m http.server 8788 -d site/public`,
-   then open http://localhost:8788.
-11. Later updates: `git fetch upstream` and `git merge upstream/main` into my branch, then repeat step 6.
-12. Finish with a short summary: what you ran, what passed, what you changed, and what I still
+10. Later updates: `git fetch upstream` and `git merge upstream/main` into my branch, then repeat step 6.
+   Only the app matters here: skip the site/ folder (the website) unless I ask for it.
+11. Finish with a short summary: what you ran, what passed, what you changed, and what I still
    need to do by hand.</code></pre>
         </div>
       </div>
       <div class="grid build-agent-notes">
         <div class="card">
           <h3>What it does</h3>
-          <p>What <a href="#by-hand" data-show-hand>By hand</a> describes: checks, Homebrew and XcodeGen, fork and clone, build and test, signing, first run, and the website if you want it.</p>
+          <p>What <a href="#by-hand" data-show-hand>By hand</a> describes: checks, Homebrew and XcodeGen, fork and clone, build and test, signing, and first run.</p>
         </div>
         <div class="card">
           <h3>What stays with you</h3>
@@ -351,8 +368,7 @@ Rules:
           <li><a href="#step-8">Models</a></li>
           <li><a href="#step-9">Tests</a></li>
           <li><a href="#step-10">Make it yours</a></li>
-          <li><a href="#step-11">The website</a></li>
-          <li><a href="#step-12">Contribute and sync</a></li>
+          <li><a href="#step-11">Contribute and sync</a></li>
         </ol>
       </nav>
 
@@ -456,13 +472,6 @@ printf 'CODE_SIGN_IDENTITY = Bolo Self-Signed\nDEVELOPMENT_TEAM =\n' &gt; Local.
         </li>
 
         <li class="build-step card" id="step-11">
-          <h3>Run the website locally</h3>
-          <p class="build-what">Serves this site from your copy, with no install.</p>
-          <p>From the repository’s root folder, then open <a href="http://localhost:8788">localhost:8788</a>. Pages are edited in <code>site/src/pages/</code> and built with <code>python3 site/scripts/build-pages.py</code>; <code>site/README.md</code> has the rest.</p>
-          <div class="code"><pre tabindex="0"><code>python3 -m http.server 8788 -d site/public</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the website command">Copy</button></div>
-        </li>
-
-        <li class="build-step card" id="step-12">
           <h3>Contribute, and keep your fork in sync</h3>
           <p class="build-what">Sends changes back, and pulls in new ones.</p>
           <p>Work on a branch, push it to your fork, and open a pull request:</p>
@@ -474,6 +483,7 @@ gh pr create</code></pre><button type="button" class="code-copy" data-copy-code 
 git fetch upstream
 git switch main
 git merge upstream/main</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the sync commands">Copy</button></div>
+          <p class="fine">The <code>site/</code> folder is this website. You don’t need it to build or run the app.</p>
         </li>
       </ol>
     </section>
@@ -509,8 +519,8 @@ git merge upstream/main</code></pre><button type="button" class="code-copy" data
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150142" alt="Bolo" width="78" height="30">
-        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150142" alt="Bolo" width="78" height="30">
+        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150144" alt="Bolo" width="78" height="30">
+        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150144" alt="Bolo" width="78" height="30">
         <p class="hindi"><span lang="hi">बोलो</span> — Hindi for “speak”.</p>
         <p>Free, private voice dictation for Mac. Requires macOS 26 and Apple silicon.</p>
       </div>

@@ -1,5 +1,5 @@
 /* Build page: the two tabs (agent / by hand) and a copy button on every code block. */
-import { $, $$, initSeg } from "./util.js?v=202612150142";
+import { $, $$, initSeg } from "./util.js?v=202612150144";
 
 /* ---------- Tabs. Without JS both panels show, one after the other. ---------- */
 const bar = $("[data-build-switch]");
@@ -37,11 +37,13 @@ if (form && tpl && mineTpl && out) {
   const MINE = mineTpl.content.textContent.replace(/\s+$/, "");
   const DEF = { name: "Bolo", bundle: "app.bolo.Bolo", accent: "#0a84ff", key: "fn", sign: "ask", model: "ask" };
   const KEYS = { fn: "fn (🌐)", rightOption: "Right Option", rightCommand: "Right Command", controlOption: "Control + Option" };
+  // The labels the app's Settings show (HotkeyChoice.label).
+  const KEY_LABELS = { fn: "fn / 🌐", rightOption: "Right ⌥ Option", rightCommand: "Right ⌘ Command", controlOption: "⌃ Control + ⌥ Option" };
   const ID_RE = /^[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9-]+)+$/;
   const status = $("[data-builder-status]", form), label = $("[data-prompt-label]");
   const custom = $("[data-accent-custom]", form), customRadio = $("[data-accent-custom-radio]", form);
   const hexOut = $("[data-accent-hex]", form), idHint = $("[data-id-hint]", form), idInput = $("#b-id", form);
-  const preview = $("[data-preview]", form), previewName = $("[data-preview-name]", form);
+  const preview = $("[data-preview]", form), previewName = $("[data-preview-name]", form), previewKey = $("[data-preview-key]", form);
 
   const read = () => {
     const f = new FormData(form);
@@ -83,6 +85,7 @@ if (form && tpl && mineTpl && out) {
     hexOut.textContent = c.accent;
     preview.style.setProperty("--acc", c.accent); // CSSOM, allowed by the CSP
     previewName.textContent = c.name;
+    previewKey.textContent = KEY_LABELS[c.key] || KEY_LABELS.fn;
     idInput.setAttribute("aria-invalid", String(!c.idOk));
     idHint.textContent = c.idOk ? "Reverse-DNS, like com.yourname.dictation." : "That doesn’t look like a bundle ID, so the prompt keeps app.bolo.Bolo.";
     idHint.classList.toggle("is-error", !c.idOk);

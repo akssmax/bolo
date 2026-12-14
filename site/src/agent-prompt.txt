@@ -49,8 +49,7 @@ Rules:
    - Optional: menu-bar icon › Settings… › Models › download Parakeet v2 (~480 MB, once,
      from Hugging Face) for better English. Apple Speech works without it.
    Then I click into any text field, hold the dictation key, speak, and let go.
-10. Optional, the website: from the repo root, `python3 -m http.server 8788 -d site/public`,
-   then open http://localhost:8788.
-11. Later updates: `git fetch upstream` and `git merge upstream/main` into my branch, then repeat step 6.
-12. Finish with a short summary: what you ran, what passed, what you changed, and what I still
+10. Later updates: `git fetch upstream` and `git merge upstream/main` into my branch, then repeat step 6.
+   Only the app matters here: skip the site/ folder (the website) unless I ask for it.
+11. Finish with a short summary: what you ran, what passed, what you changed, and what I still
    need to do by hand.
