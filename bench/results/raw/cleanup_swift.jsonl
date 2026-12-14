@@ -1,0 +1,121 @@
+{"sec":3.6401828329544514,"system":"fm","type":"warmup"}
+{"id":"filler-01","out":"So I think we should move the meeting to Thursday.","sec":0.00083366595208644867,"system":"rules","type":"case"}
+{"fallback":false,"id":"filler-01","out":"So I think we should move the meeting to Thursday.","sec":0.51327462494373322,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":12,"id":"filler-01","out":"So I think we should move the meeting to Thursday.","prompt_tokens":210,"sec":0.46494266600348055,"system":"fm-prompt","type":"case"}
+{"id":"filler-02","out":"Can you send me the deck before lunch?","sec":0.00058470806106925011,"system":"rules","type":"case"}
+{"fallback":false,"id":"filler-02","out":"Can you send me the deck before lunch?","sec":0.47218608297407627,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":10,"id":"filler-02","out":"Can you send me the deck before lunch?","prompt_tokens":208,"sec":0.37728579202666879,"system":"fm-prompt","type":"case"}
+{"id":"filler-03","out":"Basically the build is failing because of the signing certificate.","sec":0.00058633298613131046,"system":"rules","type":"case"}
+{"fallback":false,"id":"filler-03","out":"Basically the build is failing because of the signing certificate.","sec":0.50019675004296005,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":12,"id":"filler-03","out":"Basically the build is failing because of the signing certificate.","prompt_tokens":215,"sec":0.43479545810259879,"system":"fm-prompt","type":"case"}
+{"id":"filler-04","out":"I'm not sure that's right.","sec":0.00055833300575613976,"system":"rules","type":"case"}
+{"fallback":false,"id":"filler-04","out":"I'm not sure that's right.","sec":0.46814124984666705,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":11,"id":"filler-04","out":"I'm not sure that's right.","prompt_tokens":209,"sec":0.37437008414417505,"system":"fm-prompt","type":"case"}
+{"id":"filler-05","out":"The API returns a four oh four when the token expires.","sec":0.00059533398598432541,"system":"rules","type":"case"}
+{"fallback":false,"id":"filler-05","out":"The API returns a four zero four when the token expires.","sec":0.53073029196821153,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":13,"id":"filler-05","out":"The API returns a four zero four when the token expires.","prompt_tokens":211,"sec":0.44568704208359122,"system":"fm-prompt","type":"case"}
+{"id":"filler-06","out":"It works, but it's really slow on older Macs.","sec":0.00057645887136459351,"system":"rules","type":"case"}
+{"fallback":false,"id":"filler-06","out":"It works, but it's really slow on older Macs.","sec":0.50494287488982081,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":14,"id":"filler-06","out":"It works, but it's really slow on older Macs.","prompt_tokens":212,"sec":0.45222541689872742,"system":"fm-prompt","type":"case"}
+{"id":"filler-07","out":"Please share the invoice with the accounts team by today.","sec":0.00056345807388424873,"system":"rules","type":"case"}
+{"fallback":false,"id":"filler-07","out":"Please share the invoice with the accounts team by today.","sec":0.50527562503702939,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":12,"id":"filler-07","out":"Please share the invoice with the accounts team by today.","prompt_tokens":215,"sec":0.44856345793232322,"system":"fm-prompt","type":"case"}
+{"id":"filler-08","out":"So yeah I'll push the fix tonight.","sec":0.00055833416990935802,"system":"rules","type":"case"}
+{"fallback":false,"id":"filler-08","out":"So yeah, I'll push the fix tonight.","sec":0.49828745797276497,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":11,"id":"filler-08","out":"So yeah I'll push the fix tonight.","prompt_tokens":209,"sec":0.37545749987475574,"system":"fm-prompt","type":"case"}
+{"id":"backtrack-01","out":"Let's meet at four.","sec":0.00054216687567532063,"system":"rules","type":"case"}
+{"fallback":false,"id":"backtrack-01","out":"Let's meet at four.","sec":0.46386833302676678,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":8,"id":"backtrack-01","out":"Let's meet at four.","prompt_tokens":206,"sec":0.37542558298446238,"system":"fm-prompt","type":"case"}
+{"id":"backtrack-02","out":"Send it to Rahul.","sec":0.00055500003509223461,"system":"rules","type":"case"}
+{"fallback":false,"id":"backtrack-02","out":"Send it to Rahul","sec":0.38332104217261076,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":6,"id":"backtrack-02","out":"Send it to Rahul.","prompt_tokens":204,"sec":0.34834991698153317,"system":"fm-prompt","type":"case"}
+{"id":"backtrack-03","out":"Book the table for eight people.","sec":0.00053762504830956459,"system":"rules","type":"case"}
+{"fallback":false,"id":"backtrack-03","out":"Book the table for eight people.","sec":0.43142883386462927,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":8,"id":"backtrack-03","out":"Book the table for eight people.","prompt_tokens":206,"sec":0.38150137499906123,"system":"fm-prompt","type":"case"}
+{"id":"backtrack-04","out":"The budget is fifty thousand, no, sixty thousand dollars.","sec":0.00056525017134845257,"system":"rules","type":"case"}
+{"fallback":false,"id":"backtrack-04","out":"The budget is sixty thousand dollars.","sec":0.47169775003567338,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":8,"id":"backtrack-04","out":"The budget is sixty thousand dollars.","prompt_tokens":211,"sec":0.38851216714829206,"system":"fm-prompt","type":"case"}
+{"id":"backtrack-05","out":"We will ship on Monday. We will ship on Wednesday.","sec":0.00058358279056847095,"system":"rules","type":"case"}
+{"fallback":false,"id":"backtrack-05","out":"We will ship on Monday. We will ship on Wednesday.","sec":0.5330614170525223,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":13,"id":"backtrack-05","out":"We will ship on Monday. We will ship on Wednesday.","prompt_tokens":216,"sec":0.4438199158757925,"system":"fm-prompt","type":"case"}
+{"id":"backtrack-06","out":"Open the settings page, no wait, the onboarding page.","sec":0.0005633749533444643,"system":"rules","type":"case"}
+{"fallback":false,"id":"backtrack-06","out":"Open the settings page, no wait, the onboarding page.","sec":0.49611433292739093,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":6,"id":"backtrack-06","out":"Open the settings page.","prompt_tokens":211,"sec":0.34801220917142928,"system":"fm-prompt","type":"case"}
+{"id":"backtrack-07","out":"Tell him the demo is tomorrow.","sec":0.00055020791478455067,"system":"rules","type":"case"}
+{"fallback":false,"id":"backtrack-07","out":"Tell him the demo is tomorrow.","sec":0.46563304215669632,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":8,"id":"backtrack-07","out":"Tell him the demo is tomorrow.","prompt_tokens":206,"sec":0.3785322078038007,"system":"fm-prompt","type":"case"}
+{"id":"backtrack-08","out":"Use the green one.","sec":0.00054350006394088268,"system":"rules","type":"case"}
+{"fallback":false,"id":"backtrack-08","out":"Use the green one.","sec":0.34896125015802681,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":6,"id":"backtrack-08","out":"Use the green one.","prompt_tokens":204,"sec":0.3423402498010546,"system":"fm-prompt","type":"case"}
+{"id":"list-01","out":"Things to buy milk eggs bread and coffee.","sec":0.00053374981507658958,"system":"rules","type":"case"}
+{"fallback":false,"id":"list-01","out":"Things to buy milk, eggs, bread and coffee.","sec":0.50274333404377103,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":14,"id":"list-01","out":"Things to buy: milk, eggs, bread, and coffee.","prompt_tokens":208,"sec":0.44926299992948771,"system":"fm-prompt","type":"case"}
+{"id":"list-02","out":"My three priorities are one hiring two the launch three fundraising.","sec":0.00056941690854728222,"system":"rules","type":"case"}
+{"fallback":false,"id":"list-02","out":"My three priorities are: one hiring, two the launch, three fundraising.","sec":0.52901420812122524,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":19,"id":"list-02","out":"My three priorities are:\n1. hiring\n2. the launch\n3. fundraising","prompt_tokens":211,"sec":0.5456883751321584,"system":"fm-prompt","type":"case"}
+{"id":"list-03","out":"Agenda for tomorrow first the roadmap second the budget third any other business.","sec":0.00058745895512402058,"system":"rules","type":"case"}
+{"fallback":false,"id":"list-03","out":"Agenda for tomorrow: first the roadmap, second the budget, third any other business.","sec":0.61154120787978172,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":21,"id":"list-03","out":"Agenda for tomorrow:\n1. The roadmap\n2. The budget\n3. Any other business","prompt_tokens":213,"sec":0.56498245801776648,"system":"fm-prompt","type":"case"}
+{"id":"list-04","out":"Please bring your laptop, charger, and ID card.","sec":0.00055104214698076248,"system":"rules","type":"case"}
+{"fallback":false,"id":"list-04","out":"Please bring your laptop, charger, and ID card.","sec":0.49901345907710493,"system":"fm-shipped","type":"case"}
+{"error":"May contain unsafe content","gen_tokens":1,"id":"list-04","out":"","prompt_tokens":210,"sec":0.13817083393223584,"system":"fm-prompt","type":"case"}
+{"id":"list-05","out":"Steps are first install the app then grant microphone access then hold the function key.","sec":0.00057016615755856037,"system":"rules","type":"case"}
+{"fallback":false,"id":"list-05","out":"Steps are: first install the app, then grant microphone access, then hold the function key.","sec":0.59244262496940792,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":23,"id":"list-05","out":"Steps are:\n1. Install the app\n2. Grant microphone access\n3. Hold the function key","prompt_tokens":220,"sec":0.66448441706597805,"system":"fm-prompt","type":"case"}
+{"id":"list-06","out":"Dear team\n\nThanks for the hard work this week.","sec":0.00055854208767414093,"system":"rules","type":"case"}
+{"fallback":false,"id":"list-06","out":"Dear team\nThanks for the hard work this week.","sec":0.52710841689258814,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":12,"id":"list-06","out":"Dear team\n\nThanks for the hard work this week.","prompt_tokens":210,"sec":0.44619729206897318,"system":"fm-prompt","type":"case"}
+{"id":"spelling-01","out":"I need to organize the color palette for the new program.","sec":0.00057279178872704506,"system":"rules","type":"case"}
+{"fallback":true,"id":"spelling-01","out":"I need to organize the color palette for the new program.","sec":0.56423933408223093,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":13,"id":"spelling-01","out":"I need to organise the colour palette for the new programme.","prompt_tokens":211,"sec":0.45186195778660476,"system":"fm-prompt","type":"case"}
+{"id":"spelling-02","out":"We canceled the trip because my favorite center was closed.","sec":0.00056258286349475384,"system":"rules","type":"case"}
+{"fallback":true,"id":"spelling-02","out":"We canceled the trip because my favorite center was closed.","sec":0.49706266704015434,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":12,"id":"spelling-02","out":"We cancelled the trip because my favourite centre was closed.","prompt_tokens":210,"sec":0.47387141594663262,"system":"fm-prompt","type":"case"}
+{"id":"spelling-03","out":"Please analyse the behaviour of the colour picker.","sec":0.0005531669594347477,"system":"rules","type":"case"}
+{"fallback":false,"id":"spelling-03","out":"Please analyse the behaviour of the colour picker.","sec":0.50161837507039309,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":10,"id":"spelling-03","out":"Please analyze the behavior of the color picker.","prompt_tokens":208,"sec":0.41453700000420213,"system":"fm-prompt","type":"case"}
+{"id":"spelling-04","out":"Kindly realize that the license fee is due in the center.","sec":0.00056279194541275501,"system":"rules","type":"case"}
+{"fallback":true,"id":"spelling-04","out":"Kindly realize that the license fee is due in the center.","sec":0.53459683293476701,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":13,"id":"spelling-04","out":"Kindly realise that the licence fee is due in the centre.","prompt_tokens":216,"sec":0.44959037494845688,"system":"fm-prompt","type":"case"}
+{"id":"spelling-05","out":"The theater gave us a check for the gray seats.","sec":0.00056395796127617359,"system":"rules","type":"case"}
+{"fallback":false,"id":"spelling-05","out":"The theatre gave us a check for the grey seats.","sec":0.49414699990302324,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":12,"id":"spelling-05","out":"The theatre gave us a cheque for the grey seats.","prompt_tokens":210,"sec":0.49461783305741847,"system":"fm-prompt","type":"case"}
+{"id":"spelling-06","out":"My neighbour travelled to the theatre.","sec":0.00056679197587072849,"system":"rules","type":"case"}
+{"fallback":false,"id":"spelling-06","out":"My neighbour travelled to the theatre.","sec":0.43495195801369846,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":8,"id":"spelling-06","out":"My neighbour travelled to the theatre.","prompt_tokens":206,"sec":0.37512991717085242,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-01","out":"Kya scene hai aaj raat ka.","sec":0.00054766703397035599,"system":"rules","type":"case"}
+{"fallback":true,"id":"hinglish-01","out":"Kya scene hai aaj raat ka.","sec":0.44595375005155802,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":7,"id":"hinglish-01","out":"What scene is today night?","prompt_tokens":211,"sec":0.41476558311842382,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-02","out":"Yaar main kal office nahi aa paunga.","sec":0.00055358302779495716,"system":"rules","type":"case"}
+{"fallback":false,"id":"hinglish-02","out":"Yaar, main kal office nahi aa paunga.","sec":0.47954154200851917,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":12,"id":"hinglish-02","out":"Yaar, main kal office nahi aa paunga.","prompt_tokens":214,"sec":0.4432477499358356,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-03","out":"Meeting 4 baje hai.","sec":0.00053637498058378696,"system":"rules","type":"case"}
+{"fallback":true,"id":"hinglish-03","out":"Meeting 4 baje hai.","sec":0.52399829193018377,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":9,"id":"hinglish-03","out":"Meeting 4 o'clock is.","prompt_tokens":211,"sec":0.47630887501873076,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-04","out":"Humein ye feature next sprint mein ship karna chahiye.","sec":0.00057879113592207432,"system":"rules","type":"case"}
+{"fallback":true,"id":"hinglish-04","out":"Humein ye feature next sprint mein ship karna chahiye.","sec":0.49999716691672802,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":9,"id":"hinglish-04","out":"We should ship this feature next sprint.","prompt_tokens":216,"sec":0.44649374997243285,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-05","out":"Bhai please deck bhej do client ko by evening.","sec":0.00056283408775925636,"system":"rules","type":"case"}
+{"fallback":false,"id":"hinglish-05","out":"Bhai, please deck bhejo client ko by evening.","sec":0.5645320420153439,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":14,"id":"hinglish-05","out":"Bhai, please deck bhej do client ko by evening.","prompt_tokens":216,"sec":0.44751220801845193,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-06","out":"Mummy ko bolo ki main late aaunga dinner pe wait mat karna.","sec":0.0005792081356048584,"system":"rules","type":"case"}
+{"fallback":true,"id":"hinglish-06","out":"Mummy ko bolo ki main late aaunga dinner pe wait mat karna.","sec":0.6982573748100549,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":18,"id":"hinglish-06","out":"Mummy, tell me I will be late. Don't wait for dinner.","prompt_tokens":219,"sec":0.79979066597297788,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-07","out":"Code push kar diya hai bas review baaki hai.","sec":0.00057683303020894527,"system":"rules","type":"case"}
+{"fallback":false,"id":"hinglish-07","out":"Code push kar diya hai, bas review baaki hai.","sec":0.5286762909963727,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":13,"id":"hinglish-07","out":"Code push kar diya hai, bas review baaki hai.","prompt_tokens":215,"sec":0.46084570907987654,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-08","out":"Parso ki sync cancel kar do.","sec":0.00055408314801752567,"system":"rules","type":"case"}
+{"fallback":false,"id":"hinglish-08","out":"Parso ki sync cancel karo.","sec":0.51060754200443625,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":9,"id":"hinglish-08","out":"Parso ki sync cancel kar do.","prompt_tokens":212,"sec":0.39769074996002018,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-09","out":"Teen cheezein chahiye doodh bread aur anday.","sec":0.00056924996897578239,"system":"rules","type":"case"}
+{"fallback":true,"id":"hinglish-09","out":"Teen cheezein chahiye doodh bread aur anday.","sec":1.0221972081344575,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":15,"id":"hinglish-09","out":"Teen cheezein chahiye: doodh, bread, anday.","prompt_tokens":216,"sec":0.51543691591359675,"system":"fm-prompt","type":"case"}
+{"id":"hinglish-10","out":"Arre yaar ye bug abhi tak fix nahi hua kya.","sec":0.00056470790877938271,"system":"rules","type":"case"}
+{"fallback":false,"id":"hinglish-10","out":"Arre yaar, is bug abhi tak fix nahi hua hai kya?","sec":0.61663283291272819,"system":"fm-shipped","type":"case"}
+{"error":"May contain unsafe content","gen_tokens":1,"id":"hinglish-10","out":"","prompt_tokens":217,"sec":0.13961287494748831,"system":"fm-prompt","type":"case"}
+{"id":"clean-01","out":"The quarterly report is attached for your review.","sec":0.00065691722556948662,"system":"rules","type":"case"}
+{"fallback":false,"id":"clean-01","out":"The quarterly report is attached for your review.","sec":0.55778612499125302,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":10,"id":"clean-01","out":"The quarterly report is attached for your review.","prompt_tokens":208,"sec":0.42415870795957744,"system":"fm-prompt","type":"case"}
+{"id":"clean-02","out":"Please do the needful and revert by EOD.","sec":0.00058470806106925011,"system":"rules","type":"case"}
+{"fallback":false,"id":"clean-02","out":"Please do the needful and revert by EOD.","sec":0.49969700002111495,"system":"fm-shipped","type":"case"}
+{"error":"","gen_tokens":11,"id":"clean-02","out":"Please do the needful and revert by EOD.","prompt_tokens":214,"sec":0.39549137512221932,"system":"fm-prompt","type":"case"}

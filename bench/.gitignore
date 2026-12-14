@@ -1,0 +1,7 @@
+data/
+models/
+.venv/
+asr/.build/
+asr/.swiftpm/
+results/raw/*.wav
+__pycache__/

@@ -30,3 +30,11 @@ Command line: `xcodebuild -project app/Bolo.xcodeproj -scheme Bolo -derivedDataP
 Signing: ad-hoc by default. macOS ties the Accessibility permission to the signature, so with ad-hoc builds you must re-allow Bolo after every rebuild. To keep it, add a git-ignored `app/Local.xcconfig` with `CODE_SIGN_IDENTITY = Apple Development` and `DEVELOPMENT_TEAM = <your team id>`.
 
 First run: Bolo appears in the menu bar (no Dock icon) and opens a setup window. Allow **Microphone**, then switch Bolo on in **System Settings › Privacy & Security › Accessibility**. For the fn key, set **System Settings › Keyboard › Press 🌐 key to › Do Nothing**. Then hold fn in any text field, speak, and let go. Double-tap fn for hands-free (tap again to stop), Esc cancels.
+
+## Model results
+
+Benchmarked on an M5 with macOS 27 (`bench/`; full tables, method and M1 estimates in [bench/RESULTS.md](bench/RESULTS.md)):
+
+- English (US, UK, India): **Parakeet v2**. WER 1.1% US, 0.4% UK, 6.2% Indian English; 150× real time; 0.06 s after you stop. Apple en-IN was worse on Indian speakers (8.9%), so it is only the no-download fallback.
+- Hinglish: **Apple SpeechTranscriber hi-IN**. On macOS 27 it writes Roman-script Hinglish: 26.5% loose WER / 17.5% CER on MUCS 2021, against 35.1% / 24.6% for Whisper-Hindi2Hinglish-Apex. Apex stays an optional download until we test on our own recordings.
+- Cleanup: rules for everything; add Foundation Models for English only, because it translates Hinglish into English. Qwen3.5 0.8B and 2B added nothing on our 40 cases, so they are out of the plan for now.

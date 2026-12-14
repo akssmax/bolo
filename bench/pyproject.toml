@@ -1,0 +1,9 @@
+[project]
+name = "bolo-bench"
+version = "0.1.0"
+description = "Scoring and MLX cleanup benchmark for Bolo"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "num2words>=0.5.13",
+    "mlx-lm>=0.30",
+]

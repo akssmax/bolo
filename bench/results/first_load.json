@@ -1,0 +1,10 @@
+{
+  "_note": "First load of each model in a fresh asrbench binary right after download (Core ML compiles for the Neural Engine on first load; later loads hit the cache). Measured 2026-12-15 on the M5. Apple hi-IN includes downloading the system asset.",
+  "parakeet-tdt-0.6b-v2": {"first_load_sec": 12.40, "warm_load_sec": 0.12},
+  "whisper-turbo-632": {"first_load_sec": 135.21},
+  "hinglish-apex-coreml": {"first_load_sec": 117.52},
+  "apple-en-US/en-GB/en-IN/mul-IN": {"first_load_sec": 0.13, "note": "assets were already installed"},
+  "apple-hi-IN": {"first_load_sec": 22.45, "note": "includes the system asset download"},
+  "qwen3.5-0.8b-4bit": {"first_load_sec": 46.8, "note": "includes HF download"},
+  "qwen3.5-2b-4bit": {"first_load_sec": 98.4, "note": "includes HF download"}
+}

@@ -1,0 +1,40 @@
+{"id": "filler-01", "category": "filler", "locale": "en-US", "raw": "Um, so I think we should, uh, move the meeting to Thursday.", "expected": "So I think we should move the meeting to Thursday."}
+{"id": "filler-02", "category": "filler", "locale": "en-US", "raw": "Can you, like, send me the deck before lunch?", "expected": "Can you send me the deck before lunch?"}
+{"id": "filler-03", "category": "filler", "locale": "en-IN", "raw": "Basically the build is failing because of, uh, the signing certificate.", "expected": "The build is failing because of the signing certificate."}
+{"id": "filler-04", "category": "filler", "locale": "en-GB", "raw": "Hmm, I'm not sure that's right, you know.", "expected": "I'm not sure that's right."}
+{"id": "filler-05", "category": "filler", "locale": "en-US", "raw": "Uh the the API returns a four oh four when the token expires.", "expected": "The API returns a 404 when the token expires."}
+{"id": "filler-06", "category": "filler", "locale": "en-US", "raw": "I mean, it works, but it's, um, really slow on older Macs.", "expected": "It works, but it's really slow on older Macs."}
+{"id": "filler-07", "category": "filler", "locale": "en-IN", "raw": "Er, please share the invoice with, uh, the accounts team by today.", "expected": "Please share the invoice with the accounts team by today."}
+{"id": "filler-08", "category": "filler", "locale": "en-US", "raw": "So yeah, um, I'll push the fix tonight.", "expected": "So yeah, I'll push the fix tonight."}
+{"id": "backtrack-01", "category": "backtrack", "locale": "en-US", "raw": "Let's meet at three, no I meant four.", "expected": "Let's meet at four."}
+{"id": "backtrack-02", "category": "backtrack", "locale": "en-US", "raw": "Send it to Priya. Scratch that. Send it to Rahul.", "expected": "Send it to Rahul."}
+{"id": "backtrack-03", "category": "backtrack", "locale": "en-GB", "raw": "Book the table for six people, sorry I meant eight people.", "expected": "Book the table for eight people."}
+{"id": "backtrack-04", "category": "backtrack", "locale": "en-US", "raw": "The budget is fifty thousand, no, sixty thousand dollars.", "expected": "The budget is sixty thousand dollars."}
+{"id": "backtrack-05", "category": "backtrack", "locale": "en-IN", "raw": "We will ship on Monday. Actually scratch that, we will ship on Wednesday.", "expected": "We will ship on Wednesday."}
+{"id": "backtrack-06", "category": "backtrack", "locale": "en-US", "raw": "Open the settings page, no wait, the onboarding page.", "expected": "Open the onboarding page."}
+{"id": "backtrack-07", "category": "backtrack", "locale": "en-US", "raw": "Tell him the demo is at ten. Delete that. Tell him the demo is tomorrow.", "expected": "Tell him the demo is tomorrow."}
+{"id": "backtrack-08", "category": "backtrack", "locale": "en-GB", "raw": "Use the blue button, no I meant the green one.", "expected": "Use the green one."}
+{"id": "list-01", "category": "list", "locale": "en-US", "raw": "Things to buy milk eggs bread and coffee.", "expected": "Things to buy: milk, eggs, bread and coffee."}
+{"id": "list-02", "category": "list", "locale": "en-US", "raw": "My three priorities are one hiring two the launch three fundraising.", "expected": "My three priorities are:\n1. Hiring\n2. The launch\n3. Fundraising"}
+{"id": "list-03", "category": "list", "locale": "en-GB", "raw": "Agenda for tomorrow first the roadmap second the budget third any other business.", "expected": "Agenda for tomorrow:\n1. The roadmap\n2. The budget\n3. Any other business"}
+{"id": "list-04", "category": "list", "locale": "en-US", "raw": "Please bring your laptop, charger, and ID card.", "expected": "Please bring your laptop, charger, and ID card."}
+{"id": "list-05", "category": "list", "locale": "en-IN", "raw": "Steps are first install the app then grant microphone access then hold the function key.", "expected": "Steps:\n1. Install the app\n2. Grant microphone access\n3. Hold the function key"}
+{"id": "list-06", "category": "list", "locale": "en-US", "raw": "New line dear team new paragraph thanks for the hard work this week.", "expected": "Dear team\n\nThanks for the hard work this week."}
+{"id": "spelling-01", "category": "spelling", "locale": "en-GB", "raw": "I need to organize the color palette for the new program.", "expected": "I need to organise the colour palette for the new programme."}
+{"id": "spelling-02", "category": "spelling", "locale": "en-GB", "raw": "We canceled the trip because my favorite center was closed.", "expected": "We cancelled the trip because my favourite centre was closed."}
+{"id": "spelling-03", "category": "spelling", "locale": "en-US", "raw": "Please analyse the behaviour of the colour picker.", "expected": "Please analyze the behavior of the color picker."}
+{"id": "spelling-04", "category": "spelling", "locale": "en-IN", "raw": "Kindly realize that the license fee is due in the center.", "expected": "Kindly realise that the licence fee is due in the centre."}
+{"id": "spelling-05", "category": "spelling", "locale": "en-GB", "raw": "The theater gave us a check for the gray seats.", "expected": "The theatre gave us a cheque for the grey seats."}
+{"id": "spelling-06", "category": "spelling", "locale": "en-US", "raw": "My neighbour travelled to the theatre.", "expected": "My neighbor traveled to the theater."}
+{"id": "hinglish-01", "category": "hinglish", "locale": "hi-Latn", "raw": "kya scene hai aaj raat ka", "expected": "Kya scene hai aaj raat ka?"}
+{"id": "hinglish-02", "category": "hinglish", "locale": "hi-Latn", "raw": "um yaar main kal office nahi aa paunga", "expected": "Yaar, main kal office nahi aa paunga."}
+{"id": "hinglish-03", "category": "hinglish", "locale": "hi-Latn", "raw": "meeting 3 baje hai nahi nahi 4 baje hai", "expected": "Meeting 4 baje hai."}
+{"id": "hinglish-04", "category": "hinglish", "locale": "hi-Latn", "raw": "matlab humein ye feature next sprint mein ship karna chahiye", "expected": "Humein ye feature next sprint mein ship karna chahiye."}
+{"id": "hinglish-05", "category": "hinglish", "locale": "hi-Latn", "raw": "bhai please deck bhej do uh client ko by evening", "expected": "Bhai please deck bhej do client ko by evening."}
+{"id": "hinglish-06", "category": "hinglish", "locale": "hi-Latn", "raw": "mummy ko bolo ki main late aaunga dinner pe wait mat karna", "expected": "Mummy ko bolo ki main late aaunga, dinner pe wait mat karna."}
+{"id": "hinglish-07", "category": "hinglish", "locale": "hi-Latn", "raw": "code push kar diya hai bas review baaki hai", "expected": "Code push kar diya hai, bas review baaki hai."}
+{"id": "hinglish-08", "category": "hinglish", "locale": "hi-Latn", "raw": "kal ki sync cancel kar do scratch that parso ki sync cancel kar do", "expected": "Parso ki sync cancel kar do."}
+{"id": "hinglish-09", "category": "hinglish", "locale": "hi-Latn", "raw": "teen cheezein chahiye doodh bread aur anday", "expected": "Teen cheezein chahiye: doodh, bread aur anday."}
+{"id": "hinglish-10", "category": "hinglish", "locale": "hi-Latn", "raw": "arre yaar ye bug abhi tak fix nahi hua kya", "expected": "Arre yaar, ye bug abhi tak fix nahi hua kya?"}
+{"id": "clean-01", "category": "clean", "locale": "en-US", "raw": "The quarterly report is attached for your review.", "expected": "The quarterly report is attached for your review."}
+{"id": "clean-02", "category": "clean", "locale": "en-IN", "raw": "Please do the needful and revert by EOD.", "expected": "Please do the needful and revert by EOD."}

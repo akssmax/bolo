@@ -1,0 +1,790 @@
+[
+ {
+  "label": "apple-en-GB",
+  "set": "en-gb",
+  "n": 40,
+  "audio_min": 2.96,
+  "wer": 2.84,
+  "rtf": 0.0155,
+  "x_realtime": 65,
+  "eoa_latency_sec": null,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.08,
+  "model_mb": null,
+  "peak_rss_mb": 70.4,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.36363636363636365,
+    "en-gb-03674",
+    "On Friday, the headteacher and deputy headteacher appeared at the door.",
+    "On Friday, the head teacher and deputy head teacher appeared at the door."
+   ],
+   [
+    0.18181818181818182,
+    "en-gb-08082",
+    "The tickets will be on sale today at the ticket office.",
+    "The tickets will be on sale to day at the ticket office."
+   ],
+   [
+    0.18181818181818182,
+    "en-gb-05882",
+    "Six of the asylum seekers left the offices, it was reported.",
+    "Six of the SLM seekers left the opposite, it was reported."
+   ]
+  ]
+ },
+ {
+  "label": "apple-en-GB",
+  "set": "en-in",
+  "n": 40,
+  "audio_min": 4.58,
+  "wer": 8.89,
+  "rtf": 0.0146,
+  "x_realtime": 68,
+  "eoa_latency_sec": 0.138,
+  "load_sec": 0.04,
+  "first_infer_sec": 0.17,
+  "model_mb": null,
+  "peak_rss_mb": 89.6,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.5454545454545454,
+    "en-in-01163",
+    "i find nutriorg organic groundnut oil more expensive than other websites",
+    "I find new trio are the organic ground net oil more expensive than other websites."
+   ],
+   [
+    0.32,
+    "en-in-02490",
+    "download vaccination certificates for the beneficiary registered with phone_number 76050179465",
+    "Download vaccination certificates for the beneficiary registered with phone number 760-501-79465."
+   ],
+   [
+    0.23076923076923078,
+    "en-in-02989",
+    "the mughal gardens, like nishat, shalimar, pari mahal, etc provide refreshing sights.",
+    "The Mogul Gardens, like Nishad, Shalimar, Pari, Mehal, etc., provide refreshing sights."
+   ]
+  ]
+ },
+ {
+  "label": "apple-en-GB",
+  "set": "en-us",
+  "n": 40,
+  "audio_min": 5.0,
+  "wer": 1.38,
+  "rtf": 0.0171,
+  "x_realtime": 58,
+  "eoa_latency_sec": 0.232,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.09,
+  "model_mb": null,
+  "peak_rss_mb": 99.8,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.10526315789473684,
+    "en-us-00501",
+    "THERE IS NO DANGER OF THE MODERN COMMENTATORS ON THE TIMAEUS FALLING INTO THE ABSURDITIES OF THE NEO PLATONISTS",
+    "There is no danger of the modern commentators on the timaeus falling into the absurdities of the neoplatonists."
+   ],
+   [
+    0.10344827586206896,
+    "en-us-01600",
+    "IN THE COURT YARD SOME OF THE MERRY CHILDREN WERE PLAYING WHO HAD DANCED AT CHRISTMAS ROUND THE FIR TREE AND WERE SO GLAD AT THE SIGHT OF HIM",
+    "In the courtyard, some of the married children were playing, who had danced at Christmas round the fir tree and were so glad at the sight of him."
+   ],
+   [
+    0.08333333333333333,
+    "en-us-00100",
+    "THE DELAWARES ARE CHILDREN OF THE TORTOISE AND THEY OUTSTRIP THE DEER",
+    "The Delawares are children of the tortoise and they outstripped the deer."
+   ]
+  ]
+ },
+ {
+  "label": "apple-en-IN",
+  "set": "en-gb",
+  "n": 40,
+  "audio_min": 2.96,
+  "wer": 3.04,
+  "rtf": 0.0146,
+  "x_realtime": 69,
+  "eoa_latency_sec": null,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.08,
+  "model_mb": null,
+  "peak_rss_mb": 72.9,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.36363636363636365,
+    "en-gb-03674",
+    "On Friday, the headteacher and deputy headteacher appeared at the door.",
+    "On Friday, the head teacher and deputy head teacher appeared at the door."
+   ],
+   [
+    0.18181818181818182,
+    "en-gb-08082",
+    "The tickets will be on sale today at the ticket office.",
+    "The tickets will be on sale to day at the ticket office."
+   ],
+   [
+    0.18181818181818182,
+    "en-gb-05882",
+    "Six of the asylum seekers left the offices, it was reported.",
+    "Six of the SLM seekers left the opposite, it was reported."
+   ]
+  ]
+ },
+ {
+  "label": "apple-en-IN",
+  "set": "en-in",
+  "n": 40,
+  "audio_min": 4.58,
+  "wer": 8.89,
+  "rtf": 0.0165,
+  "x_realtime": 61,
+  "eoa_latency_sec": 0.127,
+  "load_sec": 0.06,
+  "first_infer_sec": 0.21,
+  "model_mb": null,
+  "peak_rss_mb": 79.4,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.5454545454545454,
+    "en-in-01163",
+    "i find nutriorg organic groundnut oil more expensive than other websites",
+    "I find new trio are the organic ground net oil more expensive than other websites."
+   ],
+   [
+    0.32,
+    "en-in-02490",
+    "download vaccination certificates for the beneficiary registered with phone_number 76050179465",
+    "Download vaccination certificates for the beneficiary registered with phone number 760-501-79465."
+   ],
+   [
+    0.3076923076923077,
+    "en-in-02989",
+    "the mughal gardens, like nishat, shalimar, pari mahal, etc provide refreshing sights.",
+    "The Mogul Gardens, like Nishad, Chalimar, Pari, Mehal, etc. provide refreshing sights."
+   ]
+  ]
+ },
+ {
+  "label": "apple-en-IN",
+  "set": "en-us",
+  "n": 40,
+  "audio_min": 5.0,
+  "wer": 1.38,
+  "rtf": 0.0172,
+  "x_realtime": 58,
+  "eoa_latency_sec": 0.207,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.09,
+  "model_mb": null,
+  "peak_rss_mb": 144.5,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.10526315789473684,
+    "en-us-00501",
+    "THERE IS NO DANGER OF THE MODERN COMMENTATORS ON THE TIMAEUS FALLING INTO THE ABSURDITIES OF THE NEO PLATONISTS",
+    "There is no danger of the modern commentators on the timaeus falling into the absurdities of the neoplatonists."
+   ],
+   [
+    0.10344827586206896,
+    "en-us-01600",
+    "IN THE COURT YARD SOME OF THE MERRY CHILDREN WERE PLAYING WHO HAD DANCED AT CHRISTMAS ROUND THE FIR TREE AND WERE SO GLAD AT THE SIGHT OF HIM",
+    "In the courtyard, some of the married children were playing, who had danced at Christmas round the fir tree and were so glad at the sight of him."
+   ],
+   [
+    0.08333333333333333,
+    "en-us-00100",
+    "THE DELAWARES ARE CHILDREN OF THE TORTOISE AND THEY OUTSTRIP THE DEER",
+    "The Delawares are children of the tortoise and they outstripped the deer."
+   ]
+  ]
+ },
+ {
+  "label": "apple-en-IN",
+  "set": "hinglish",
+  "n": 40,
+  "audio_min": 4.57,
+  "wer": 71.59,
+  "rtf": 0.0167,
+  "x_realtime": 60,
+  "eoa_latency_sec": 0.201,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.19,
+  "model_mb": null,
+  "peak_rss_mb": 90.9,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    1.5555555555555556,
+    "hinglish-00687",
+    "ऐसा करने के लिए overview नामक slide पर जाएँ",
+    "Hum, slides, Ki design, Basal, Sakte, Hain, Asa, Kar, Ne, Ki, Liye, overview, number."
+   ],
+   [
+    1.5555555555555556,
+    "hinglish-00310",
+    "अंत में हमें  मेथ्सपिडीऍफ़_टी  mathspdf_t  का समावेश करना होगा",
+    "Nahi, hey, isle, empty page style, antme, hame, maths, dot PDF, underscore T, Samavesh, Karna, Hai."
+   ],
+   [
+    1.1666666666666667,
+    "hinglish-01275",
+    "इसे मिटायें; इसे यहाँ paste करें",
+    "Is he Metai?  Is he happiest, curry?"
+   ]
+  ],
+  "cer": 35.37,
+  "wer_loose": 64.3,
+  "devanagari_out_pct": 0
+ },
+ {
+  "label": "apple-en-US",
+  "set": "en-gb",
+  "n": 40,
+  "audio_min": 2.96,
+  "wer": 3.04,
+  "rtf": 0.0137,
+  "x_realtime": 73,
+  "eoa_latency_sec": null,
+  "load_sec": 0.08,
+  "first_infer_sec": 0.15,
+  "model_mb": null,
+  "peak_rss_mb": 76.0,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.36363636363636365,
+    "en-gb-03674",
+    "On Friday, the headteacher and deputy headteacher appeared at the door.",
+    "On Friday, the head teacher and deputy head teacher appeared at the door."
+   ],
+   [
+    0.18181818181818182,
+    "en-gb-08082",
+    "The tickets will be on sale today at the ticket office.",
+    "The tickets will be on sale to day at the ticket office."
+   ],
+   [
+    0.18181818181818182,
+    "en-gb-05882",
+    "Six of the asylum seekers left the offices, it was reported.",
+    "Six of the SLM seekers left the opposite, it was reported."
+   ]
+  ]
+ },
+ {
+  "label": "apple-en-US",
+  "set": "en-in",
+  "n": 40,
+  "audio_min": 4.58,
+  "wer": 8.72,
+  "rtf": 0.0127,
+  "x_realtime": 79,
+  "eoa_latency_sec": 0.111,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.17,
+  "model_mb": null,
+  "peak_rss_mb": 87.2,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.5454545454545454,
+    "en-in-01163",
+    "i find nutriorg organic groundnut oil more expensive than other websites",
+    "I find new trio are the organic ground net oil more expensive than other websites."
+   ],
+   [
+    0.32,
+    "en-in-02490",
+    "download vaccination certificates for the beneficiary registered with phone_number 76050179465",
+    "Download vaccination certificates for the beneficiary registered with phone number 760-501-79465."
+   ],
+   [
+    0.25,
+    "en-in-00666",
+    "mahmud begda, the grandson of ahmed ahmed shah",
+    "Mahmoud begged the grandson of Ahmed Ahmed Shah."
+   ]
+  ]
+ },
+ {
+  "label": "apple-en-US",
+  "set": "en-us",
+  "n": 40,
+  "audio_min": 5.0,
+  "wer": 1.25,
+  "rtf": 0.0151,
+  "x_realtime": 66,
+  "eoa_latency_sec": 0.182,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.13,
+  "model_mb": null,
+  "peak_rss_mb": 100.2,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    0.10526315789473684,
+    "en-us-00501",
+    "THERE IS NO DANGER OF THE MODERN COMMENTATORS ON THE TIMAEUS FALLING INTO THE ABSURDITIES OF THE NEO PLATONISTS",
+    "There is no danger of the modern commentators on the timaeus falling into the absurdities of the neoplatonists."
+   ],
+   [
+    0.10344827586206896,
+    "en-us-01600",
+    "IN THE COURT YARD SOME OF THE MERRY CHILDREN WERE PLAYING WHO HAD DANCED AT CHRISTMAS ROUND THE FIR TREE AND WERE SO GLAD AT THE SIGHT OF HIM",
+    "In the courtyard, some of the married children were playing, who had danced at Christmas round the fir tree and were so glad at the sight of him."
+   ],
+   [
+    0.08333333333333333,
+    "en-us-00100",
+    "THE DELAWARES ARE CHILDREN OF THE TORTOISE AND THEY OUTSTRIP THE DEER",
+    "The Delawares are children of the tortoise and they outstripped the deer."
+   ]
+  ]
+ },
+ {
+  "label": "apple-hi-IN",
+  "set": "hinglish",
+  "n": 40,
+  "audio_min": 4.57,
+  "wer": 36.64,
+  "rtf": 0.0671,
+  "x_realtime": 15,
+  "eoa_latency_sec": 0.151,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.57,
+  "model_mb": null,
+  "peak_rss_mb": 373.1,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    1.8888888888888888,
+    "hinglish-00310",
+    "अंत में हमें  मेथ्सपिडीऍफ़_टी  mathspdf_t  का समावेश करना होगा",
+    "Isse sankhya ki zaroorat nahin hai isliye empty page style ant mein hamen maths dot pdf underscore t ka samavesh karna hai"
+   ],
+   [
+    1.3333333333333333,
+    "hinglish-00302",
+    "open mathspdf  यह कमांड देते है",
+    "open maths dot pdf yeh command dete hain  ise andar"
+   ],
+   [
+    1.2222222222222223,
+    "hinglish-00687",
+    "ऐसा करने के लिए overview नामक slide पर जाएँ",
+    "hum slides ki design badal sakte hain aisa karne ke liye overview namak"
+   ]
+  ],
+  "cer": 17.46,
+  "wer_loose": 26.54,
+  "devanagari_out_pct": 0
+ },
+ {
+  "label": "apple-mul-IN",
+  "set": "hinglish",
+  "n": 40,
+  "audio_min": 4.57,
+  "wer": 36.64,
+  "rtf": 0.0718,
+  "x_realtime": 14,
+  "eoa_latency_sec": 0.153,
+  "load_sec": 0.05,
+  "first_infer_sec": 0.52,
+  "model_mb": null,
+  "peak_rss_mb": 422.3,
+  "peak_footprint_mb": null,
+  "worst": [
+   [
+    1.8888888888888888,
+    "hinglish-00310",
+    "अंत में हमें  मेथ्सपिडीऍफ़_टी  mathspdf_t  का समावेश करना होगा",
+    "Isse sankhya ki zaroorat nahin hai isliye empty page style ant mein hamen maths dot pdf underscore t ka samavesh karna hai"
+   ],
+   [
+    1.3333333333333333,
+    "hinglish-00302",
+    "open mathspdf  यह कमांड देते है",
+    "open maths dot pdf yeh command dete hain  ise andar"
+   ],
+   [
+    1.2222222222222223,
+    "hinglish-00687",
+    "ऐसा करने के लिए overview नामक slide पर जाएँ",
+    "hum slides ki design badal sakte hain aisa karne ke liye overview namak"
+   ]
+  ],
+  "cer": 17.46,
+  "wer_loose": 26.54,
+  "devanagari_out_pct": 0
+ },
+ {
+  "label": "hinglish-apex",
+  "set": "en-in",
+  "n": 40,
+  "audio_min": 4.58,
+  "wer": 10.77,
+  "rtf": 0.0637,
+  "x_realtime": 16,
+  "eoa_latency_sec": 0.647,
+  "load_sec": 0.83,
+  "first_infer_sec": 0.55,
+  "model_mb": 838,
+  "peak_rss_mb": 306.7,
+  "peak_footprint_mb": 256,
+  "worst": [
+   [
+    0.875,
+    "en-in-00666",
+    "mahmud begda, the grandson of ahmed ahmed shah",
+    "Mahmood begad, the grand son of ahmad ahmad shaah."
+   ],
+   [
+    0.46153846153846156,
+    "en-in-02989",
+    "the mughal gardens, like nishat, shalimar, pari mahal, etc provide refreshing sights.",
+    "The mugal gardens like nishaad, shaalimaar, parimahal etc provide refreshing sides."
+   ],
+   [
+    0.45454545454545453,
+    "en-in-01163",
+    "i find nutriorg organic groundnut oil more expensive than other websites",
+    "I find new TORG organic ground net while more expensive than other websites."
+   ]
+  ]
+ },
+ {
+  "label": "hinglish-apex",
+  "set": "hinglish",
+  "n": 40,
+  "audio_min": 4.57,
+  "wer": 45.42,
+  "rtf": 0.0715,
+  "x_realtime": 14,
+  "eoa_latency_sec": 0.603,
+  "load_sec": 111.95,
+  "first_infer_sec": 0.7,
+  "model_mb": 838,
+  "peak_rss_mb": 782.4,
+  "peak_footprint_mb": 400,
+  "worst": [
+   [
+    1.8888888888888888,
+    "hinglish-00310",
+    "अंत में हमें  मेथ्सपिडीऍफ़_टी  mathspdf_t  का समावेश करना होगा",
+    "Sankhya ki zaroorat nahin hai islie MT page style. Ant mein hamen maths dot pdf underscore t ka samaavesh karna hai."
+   ],
+   [
+    1.2222222222222223,
+    "hinglish-00687",
+    "ऐसा करने के लिए overview नामक slide पर जाएँ",
+    "Ham slides ki design badal sakte hain. Aisa karne ke lie overview na"
+   ],
+   [
+    1.1666666666666667,
+    "hinglish-00302",
+    "open mathspdf  यह कमांड देते है",
+    "Match dot pdf yah command dete hain. Ise andar"
+   ]
+  ],
+  "cer": 24.55,
+  "wer_loose": 35.14,
+  "devanagari_out_pct": 0
+ },
+ {
+  "label": "parakeet-v2",
+  "set": "en-gb",
+  "n": 40,
+  "audio_min": 2.96,
+  "wer": 0.41,
+  "rtf": 0.0094,
+  "x_realtime": 106,
+  "eoa_latency_sec": null,
+  "load_sec": 13.17,
+  "first_infer_sec": 0.06,
+  "model_mb": 464,
+  "peak_rss_mb": 503.1,
+  "peak_footprint_mb": 65,
+  "worst": [
+   [
+    0.1,
+    "en-gb-13224",
+    "The cost of this failure will not hit the Commission.",
+    "The cost of this failure would not hit the Commission."
+   ],
+   [
+    0.09090909090909091,
+    "en-gb-22770",
+    "No-one has appeared in court in relation to her death.",
+    "No one has appeared in courts in relation to her death."
+   ],
+   [
+    0.0,
+    "en-gb-22776",
+    "There would appear to be no motive for the attack.",
+    "There would appear to be no motive for the attack."
+   ]
+  ]
+ },
+ {
+  "label": "parakeet-v2",
+  "set": "en-in",
+  "n": 40,
+  "audio_min": 4.58,
+  "wer": 6.15,
+  "rtf": 0.0067,
+  "x_realtime": 150,
+  "eoa_latency_sec": 0.056,
+  "load_sec": 0.12,
+  "first_infer_sec": 0.06,
+  "model_mb": 464,
+  "peak_rss_mb": 99.2,
+  "peak_footprint_mb": 68,
+  "worst": [
+   [
+    0.2727272727272727,
+    "en-in-01163",
+    "i find nutriorg organic groundnut oil more expensive than other websites",
+    "I find Nutrio RG organic groundnet oil more expensive than other websites."
+   ],
+   [
+    0.25,
+    "en-in-00831",
+    "hey, what time is it in dallas texas?",
+    "Hey, what time is it in the last Texas?"
+   ],
+   [
+    0.25,
+    "en-in-00666",
+    "mahmud begda, the grandson of ahmed ahmed shah",
+    "Mahmoud Begda, the grandson of Ahmad Ahmed Shah."
+   ]
+  ]
+ },
+ {
+  "label": "parakeet-v2",
+  "set": "en-us",
+  "n": 40,
+  "audio_min": 5.0,
+  "wer": 1.13,
+  "rtf": 0.0066,
+  "x_realtime": 152,
+  "eoa_latency_sec": 0.063,
+  "load_sec": 12.29,
+  "first_infer_sec": 0.05,
+  "model_mb": 464,
+  "peak_rss_mb": 475.3,
+  "peak_footprint_mb": 75,
+  "worst": [
+   [
+    0.10526315789473684,
+    "en-us-00501",
+    "THERE IS NO DANGER OF THE MODERN COMMENTATORS ON THE TIMAEUS FALLING INTO THE ABSURDITIES OF THE NEO PLATONISTS",
+    "There is no danger of the modern commentators on the Timaeus falling into the absurdities of the Neoplatonists."
+   ],
+   [
+    0.07142857142857142,
+    "en-us-01104",
+    "NOT GOLD OR SILVER OR PASCHAL LAMBS OR AN ANGEL BUT HIMSELF WHAT FOR",
+    "not gold, or silver, or patchel lambs, or an angel, but himself. What for?"
+   ],
+   [
+    0.07142857142857142,
+    "en-us-00601",
+    "YOU SEE MY FRIEND IT'S AN ISSUE OF THE MONSTER THE NOTORIOUS NARWHALE",
+    "You see, my friend, it's an issue of the monster, the notorious Narwhal."
+   ]
+  ]
+ },
+ {
+  "label": "parakeet-v2",
+  "set": "hinglish",
+  "n": 40,
+  "audio_min": 4.57,
+  "wer": 79.44,
+  "rtf": 0.0063,
+  "x_realtime": 159,
+  "eoa_latency_sec": 0.043,
+  "load_sec": 0.12,
+  "first_infer_sec": 0.06,
+  "model_mb": 464,
+  "peak_rss_mb": 91.5,
+  "peak_footprint_mb": 59,
+  "worst": [
+   [
+    1.0,
+    "hinglish-01964",
+    "जैसे ही आप control point पर अपना cursor घुमाते हैं cursor एक doublesided arrow में परिवर्तित होता है",
+    ""
+   ],
+   [
+    1.0,
+    "hinglish-01863",
+    "ध्यान दें कि हेडर junk mail प्रदर्शित होता है",
+    "Dihande, key header, junk mail brother shit hot. You see"
+   ],
+   [
+    1.0,
+    "hinglish-01275",
+    "इसे मिटायें; इसे यहाँ paste करें",
+    "Is a matay is paste curry. See"
+   ]
+  ],
+  "cer": 54.85,
+  "wer_loose": 76.45,
+  "devanagari_out_pct": 0
+ },
+ {
+  "label": "whisper-turbo-632-hi",
+  "set": "hinglish",
+  "n": 40,
+  "audio_min": 4.57,
+  "wer": 49.53,
+  "rtf": 0.1959,
+  "x_realtime": 5,
+  "eoa_latency_sec": 1.059,
+  "load_sec": 6.41,
+  "first_infer_sec": 1.52,
+  "model_mb": 648,
+  "peak_rss_mb": 231.5,
+  "peak_footprint_mb": 171,
+  "worst": [
+   [
+    1.3333333333333333,
+    "hinglish-00310",
+    "अंत में हमें  मेथ्सपिडीऍफ़_टी  mathspdf_t  का समावेश करना होगा",
+    "प्रविट्र संख्या की जरूरत नहीं है इसलिए MTPage style अंत में हमें math.pdf_t का समावेश करना है"
+   ],
+   [
+    1.2222222222222223,
+    "hinglish-00687",
+    "ऐसा करने के लिए overview नामक slide पर जाएँ",
+    "हम Slides की डिजाइन बदल सकते हैं. ऐसा करने के लिए Overview नमस"
+   ],
+   [
+    1.0,
+    "hinglish-00302",
+    "open mathspdf  यह कमांड देते है",
+    "open match.pdf यह कमांड देते हैं इसे अंदर लिए"
+   ]
+  ],
+  "cer": 30.87,
+  "wer_loose": 46.36,
+  "devanagari_out_pct": 100
+ },
+ {
+  "label": "whisper-turbo-632",
+  "set": "en-gb",
+  "n": 40,
+  "audio_min": 2.96,
+  "wer": 0.41,
+  "rtf": 0.1081,
+  "x_realtime": 9,
+  "eoa_latency_sec": null,
+  "load_sec": 136.85,
+  "first_infer_sec": 0.53,
+  "model_mb": 648,
+  "peak_rss_mb": 730.2,
+  "peak_footprint_mb": 290,
+  "worst": [
+   [
+    0.1,
+    "en-gb-07430",
+    "Six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob.",
+    "Six spoons of fresh snow peas, five to six slabs of blue cheese and maybe a snack for her brother Bob."
+   ],
+   [
+    0.0,
+    "en-gb-22776",
+    "There would appear to be no motive for the attack.",
+    "There would appear to be no motive for the attack."
+   ],
+   [
+    0.0,
+    "en-gb-22770",
+    "No-one has appeared in court in relation to her death.",
+    "No one has appeared in court in relation to her death."
+   ]
+  ]
+ },
+ {
+  "label": "whisper-turbo-632",
+  "set": "en-in",
+  "n": 40,
+  "audio_min": 4.58,
+  "wer": 7.69,
+  "rtf": 0.0769,
+  "x_realtime": 13,
+  "eoa_latency_sec": 0.708,
+  "load_sec": 129.79,
+  "first_infer_sec": 0.72,
+  "model_mb": 648,
+  "peak_rss_mb": 730.1,
+  "peak_footprint_mb": 310,
+  "worst": [
+   [
+    0.4,
+    "en-in-02824",
+    "so, it is very interesting and it is very vast.",
+    "and so it was very interesting and it was very vast so"
+   ],
+   [
+    0.375,
+    "en-in-00666",
+    "mahmud begda, the grandson of ahmed ahmed shah",
+    "Mahmoud Begda, the grandson of Ahmad Shah."
+   ],
+   [
+    0.36363636363636365,
+    "en-in-01163",
+    "i find nutriorg organic groundnut oil more expensive than other websites",
+    "I find Nutri-ORG organic ground net oil more expensive than other websites."
+   ]
+  ]
+ },
+ {
+  "label": "whisper-turbo-632",
+  "set": "en-us",
+  "n": 40,
+  "audio_min": 5.0,
+  "wer": 1.63,
+  "rtf": 0.0748,
+  "x_realtime": 13,
+  "eoa_latency_sec": 0.71,
+  "load_sec": 131.87,
+  "first_infer_sec": 0.56,
+  "model_mb": 648,
+  "peak_rss_mb": 725.6,
+  "peak_footprint_mb": 340,
+  "worst": [
+   [
+    0.2,
+    "en-us-00700",
+    "TEA PLEASE MATTHEWS BUTLER IMPASSIVELY",
+    "T, please, Matthews. Butler, impassively."
+   ],
+   [
+    0.1111111111111111,
+    "en-us-00400",
+    "ON AUGUST TWENTY SEVENTH EIGHTEEN THIRTY SEVEN SHE WRITES",
+    "On August 27, 1837, she writes,"
+   ],
+   [
+    0.10526315789473684,
+    "en-us-00501",
+    "THERE IS NO DANGER OF THE MODERN COMMENTATORS ON THE TIMAEUS FALLING INTO THE ABSURDITIES OF THE NEO PLATONISTS",
+    "there is no danger of the modern commentators on the timaeus falling into the absurdities of the neoplatonists"
+   ]
+  ]
+ }
+]
