@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roadmap: what’s coming to Bolo | Bolo</title>
-<meta name="description" content="What we’re building next for Bolo: personal dictionary, snippets and per-app styles, a dedicated Hinglish model, command mode, and Windows and web versions.">
+<meta name="description" content="What’s coming to Bolo: command mode, a personal dictionary, snippets and per-app styles are built and being merged; Hinglish on Apple’s built-in recogniser and the first public release are next.">
 <link rel="canonical" href="https://bolo.akshaysaini.xyz/roadmap">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f2">
@@ -13,28 +13,28 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bolo">
 <meta property="og:title" content="Bolo roadmap">
-<meta property="og:description" content="What we’re building next for Bolo: personal dictionary, snippets and per-app styles, a dedicated Hinglish model, command mode, and Windows and web versions.">
+<meta property="og:description" content="What’s coming to Bolo: command mode, a personal dictionary, snippets and per-app styles are built and being merged; Hinglish on Apple’s built-in recogniser and the first public release are next.">
 <meta property="og:url" content="https://bolo.akshaysaini.xyz/roadmap">
-<meta property="og:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150144">
+<meta property="og:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150146">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bolo roadmap">
-<meta name="twitter:description" content="What we’re building next for Bolo: personal dictionary, snippets and per-app styles, a dedicated Hinglish model, command mode, and Windows and web versions.">
-<meta name="twitter:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150144">
+<meta name="twitter:description" content="What’s coming to Bolo: command mode, a personal dictionary, snippets and per-app styles are built and being merged; Hinglish on Apple’s built-in recogniser and the first public release are next.">
+<meta name="twitter:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150146">
 <meta name="twitter:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
 
-<link rel="icon" href="/assets/icons/favicon.svg?v=202612150144" type="image/svg+xml">
-<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150144" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150144">
+<link rel="icon" href="/assets/icons/favicon.svg?v=202612150146" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150146" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150146">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150144" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=202612150144"></script>
-<link rel="stylesheet" href="/assets/css/site.css?v=202612150144">
-<script src="/assets/js/config.js?v=202612150144" defer></script>
-<script src="/assets/js/site.js?v=202612150144" type="module"></script>
+<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150146" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/theme-init.js?v=202612150146"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612150146">
+<script src="/assets/js/config.js?v=202612150146" defer></script>
+<script src="/assets/js/site.js?v=202612150146" type="module"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,8 +43,8 @@
 <header class="site-header">
   <div class="nav-capsule glass">
     <a class="brand" href="/" aria-label="Bolo home">
-      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150144" alt="" width="83" height="32">
-      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150144" alt="" width="83" height="32">
+      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150146" alt="" width="83" height="32">
+      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150146" alt="" width="83" height="32">
     </a>
     <nav class="nav" aria-label="Main">
       <ul>
@@ -87,7 +87,7 @@
     <header class="page-hero">
       <span class="eyebrow" data-enter>Roadmap</span>
       <h1 data-enter>What’s coming.</h1>
-      <p class="lede" data-enter>Where Bolo is heading, in rough order. Plans change as we learn, and there are no dates here on purpose.</p>
+      <p class="lede" data-enter>Where Bolo is heading, in rough order. “Built” means built and tested, but not released yet. Plans change as we learn, and there are no dates here on purpose.</p>
       <div class="actions" data-enter>
         <a class="btn btn-glass" href="https://github.com/akssmax/bolo/issues" data-github-issues>Suggest a feature</a>
         <a class="btn btn-glass" href="/changelog">See what’s shipped</a>
@@ -100,19 +100,32 @@
       <div class="lanes">
         <div class="lane-col now" data-reveal>
           <h2><i aria-hidden="true"></i>Now</h2>
-          <div class="card"><h3>Personal dictionary <span class="tag">In progress</span></h3><p>Teach Bolo names and jargon, and let it learn from the corrections you make.</p></div>
-          <div class="card"><h3>Snippets <span class="tag">In progress</span></h3><p>Say a short cue, get a longer piece of text: your booking link, an address, a sign-off.</p></div>
-          <div class="card"><h3>Per-app styles <span class="tag">In progress</span></h3><p>Casual in chat, polished in email, careful in code, plus US, UK or Indian English spelling and numbers.</p></div>
+          <p class="fine lane-note">Built and tested, being merged into the app. Not in a released build yet.</p>
+          <div class="card"><h3>Command mode <span class="tag">Built</span></h3><p>Select text, hold <kbd>fn</kbd> + <kbd>Ctrl</kbd> and say “make this shorter”, “more formal” or “bullet points”. English, with Apple’s on-device AI.</p></div>
+          <div class="card"><h3>Paste last dictation <span class="tag">Built</span></h3><p><kbd>⌃</kbd> <kbd>⌘</kbd> <kbd>V</kbd> pastes your last dictation again.</p></div>
+          <div class="card"><h3>Personal dictionary <span class="tag">Built</span></h3><p>Teach Bolo names and jargon, and it learns from the corrections you make.</p></div>
+          <div class="card"><h3>Snippets <span class="tag">Built</span></h3><p>Say “insert my booking link” and get the full text. Date and time tokens too.</p></div>
+          <div class="card"><h3>Per-app styles <span class="tag">Built</span></h3><p>Formal, Casual, Very casual, Excited, Code or Raw, by app or website category, with US, UK or Indian spelling.</p></div>
+          <div class="card"><h3>Full cleanup <span class="tag">Built</span></h3><p>Backtracking (“actually”, “make that”, “nahi”), spoken punctuation, numbered and bullet lists (even “pehla, doosra”), numbers, times, ₹ and lakh/crore, emails, URLs and file names. Cleanup levels: None, Light and Medium.</p></div>
+          <div class="card"><h3>Liquid Glass settings <span class="tag">Built</span></h3><p>Native settings with a sidebar, and live text scrolling in the pill as you speak.</p></div>
+          <div class="card"><h3>Auto-updates <span class="tag">Built</span></h3><p>Signed DMG releases that update themselves with Sparkle.</p></div>
         </div>
         <div class="lane-col next" data-reveal>
           <h2><i aria-hidden="true"></i>Next</h2>
-          <div class="card"><h3>Bolo Hinglish model</h3><p>A dedicated Roman-script Hinglish speech model, made for Bolo.</p></div>
-          <div class="card"><h3>Command mode</h3><p>Select text and say what to change, such as “make this shorter”, on your Mac.</p></div>
+          <div class="card"><h3>Hinglish on Apple’s recogniser</h3><p>Apple’s built-in hi-IN recogniser won our benchmark: 26.5% word error rate against 35.1% for Whisper Hindi2Hinglish, in Roman script, with no download.</p></div>
+          <div class="card"><h3>Undo on the pill</h3><p>Take back the last insert from the pill.</p></div>
+          <div class="card"><h3>Microphone picker</h3><p>Choose which microphone Bolo listens to.</p></div>
+          <div class="card"><h3>Privacy and About settings</h3><p>The last two settings pages.</p></div>
+          <div class="card"><h3>History, redesigned</h3><p>A clearer history, with re-run on a past recording.</p></div>
+          <div class="card"><h3>Onboarding</h3><p>An 8-step setup that walks through permissions, the key and your first dictation.</p></div>
+          <div class="card"><h3>First public release</h3><p>Download, install and auto-update for everyone.</p></div>
         </div>
         <div class="lane-col later" data-reveal>
           <h2><i aria-hidden="true"></i>Later</h2>
+          <div class="card"><h3>Bolo Hinglish model</h3><p>A dedicated Roman-script Hinglish speech model, made for Bolo.</p></div>
           <div class="card"><h3>Windows</h3><p>Bolo for Windows PCs.</p></div>
           <div class="card"><h3>Web</h3><p>A version that runs in the browser.</p></div>
+          <div class="card"><h3>Speaker separation</h3><p>Optional, for meetings. An idea, not planned yet.</p></div>
         </div>
       </div>
     </div>
@@ -123,8 +136,8 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150144" alt="Bolo" width="78" height="30">
-        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150144" alt="Bolo" width="78" height="30">
+        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150146" alt="Bolo" width="78" height="30">
+        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150146" alt="Bolo" width="78" height="30">
         <p class="hindi"><span lang="hi">बोलो</span> — Hindi for “speak”.</p>
         <p>Free, private voice dictation for Mac. Requires macOS 26 and Apple silicon.</p>
       </div>

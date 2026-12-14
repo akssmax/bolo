@@ -67,27 +67,19 @@ npm run dev          # wrangler dev, http://localhost:8787
 
 ## Deploy to Cloudflare
 
+**Auto-deploys from `main` via Cloudflare Workers Builds.** The Worker `bolo-site` is connected to the GitHub repo `akssmax/bolo` with root directory `site/`, build command `npm ci` and deploy command `npx wrangler deploy`. Every push to `main` deploys. `public/` is generated and committed, so the build runs no Python step: **run `python3 scripts/build-pages.py` and commit `public/` with every page change.**
+
+The live site is **https://bolo.akshaysaini.xyz**, attached as a Workers custom domain by the `routes` entry in `wrangler.jsonc`. The `workers.dev` URL is sent with `X-Robots-Tag: noindex` (see `_headers`), so only the custom domain is indexed.
+
+Manual fallback, from this folder:
+
 ```sh
-cd ~/bolo/site
-npm install                # once
+npm ci                     # installs wrangler and motion from package-lock.json
 npx wrangler login         # once; opens the browser to authorise Wrangler
-npm run deploy             # wrangler deploy
+npx wrangler deploy
 ```
 
-The first deploy creates the Worker `bolo-site` and prints its URL, `https://bolo-site.<your-subdomain>.workers.dev`. That URL is sent with `X-Robots-Tag: noindex` (see `_headers`), so only the custom domain is indexed.
-
-### Connect a custom domain
-
-The domain must be a zone on the same Cloudflare account.
-
-- **Dashboard:** Workers & Pages → `bolo-site` → Settings → Domains & Routes → Add → Custom domain → enter the domain. Cloudflare creates the DNS record and the certificate.
-- **Or in config:** uncomment the `routes` line in `wrangler.jsonc`, set the domain, and run `npm run deploy` again:
-
-  ```jsonc
-  "routes": [{ "pattern": "example.com", "custom_domain": true }]
-  ```
-
-  To serve `www` as well, add a second custom domain and a redirect rule from `www` to the apex (or the other way round) in the zone's Rules.
+`npx wrangler deploy --dry-run` checks the config and the asset list without logging in.
 
 ## Downloads, install page and updates
 
@@ -101,13 +93,12 @@ The domain must be a zone on the same Cloudflare account.
 
 | What | Where | How |
 |---|---|---|
-| Domain | `DOMAIN` in `scripts/build-pages.py`, `robots.txt`, the commented `routes` in `wrangler.jsonc` | Set it, then `python3 scripts/build-pages.py` (rewrites every page and the sitemap). |
 | Release asset | GitHub releases | Upload a stable-named `Bolo.dmg` with every release (see above). |
 | DMG size | `dmgSize: "~18 MB"` in `public/assets/js/config.js` (also the no-JS text in `src/pages/home.html` and `install.html`) | About 18 MB; confirm the figure from the release build. |
 | Privacy | `src/pages/privacy.html`: hosting paragraph, update-feed host, contact, model folder, `nettop` check | Confirm each, update “Last updated”. |
-| Models | `src/pages/models.html`, `public/assets/js/models.js` | Confirm the macOS 27 Hinglish behaviour (Apple Speech writes Roman script there) against the app’s defaults. |
+| Models and Hinglish | `src/pages/models.html`, `hinglish.html`, `public/assets/js/models.js` | When the app switches Hinglish to Apple’s hi-IN recogniser, change “next” to “now” there and on the roadmap. |
 | Help | `src/pages/help.html` | Add the folders where downloaded model files live to the uninstall steps. |
-| Changelog | `src/pages/changelog.html` | Set the 0.1.0 release date. |
+| Changelog and roadmap | `src/pages/changelog.html`, `roadmap.html` | Set the 0.1.0 release date. When the next release ships, turn “Unreleased” into its version and move the roadmap’s “Now” cards out. |
 | Wispr Flow facts | `src/pages/vs-wispr-flow.html`, home comparison table | Re-check pricing and limits before launch. |
 | Compatibility date | `wrangler.jsonc` | Any past date works. |
 
