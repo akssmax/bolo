@@ -76,6 +76,7 @@ final class AppModel {
     @ObservationIgnored private let recorder = AudioRecorder()
     @ObservationIgnored private let monitor = HotkeyMonitor()
     @ObservationIgnored private let inserter = Inserter()
+    @ObservationIgnored private lazy var commandMode = CommandMode(inserter: inserter) { [weak self] in self?.show(message: $0) }
     @ObservationIgnored private var machine = HotkeyMachine()
     @ObservationIgnored private var apple: AppleSpeechTranscriber
     @ObservationIgnored private var hinglishApple: AppleSpeechTranscriber?
@@ -114,6 +115,9 @@ final class AppModel {
 
     func launch() {
         guard !isTesting else { return }
+        #if DEBUG
+        if commandMode.runDemoIfRequested() { return }
+        #endif
         Updater.shared.start()
         monitor.choice = hotkey
         monitor.onEvent = { [weak self] event in self?.handle(event) }
@@ -312,6 +316,7 @@ final class AppModel {
             return
         }
 
+        commandMode.close()
         session += 1
         let id = session
         fed = 0
@@ -410,6 +415,7 @@ final class AppModel {
         let peak = recorder.peak
         let target = self.target
         let language = self.language
+        let isCommand = monitor.controlWithTrigger
 
         Task {
             // Silence or a stray tap: nothing to type.
@@ -435,6 +441,11 @@ final class AppModel {
             guard session == id else { return }
             guard !raw.isEmpty else {
                 finish(id, message: "Didn't catch any words")
+                return
+            }
+            if isCommand {
+                let message = await commandMode.run(instruction: raw, target: target)
+                finish(id, message: message)
                 return
             }
 

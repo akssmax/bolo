@@ -6,6 +6,8 @@ import CoreGraphics
 /// exception is Space pressed *while the dictation key is held* (the hands-free chord), which
 /// is ours and so is not typed into the app.
 ///
+/// Control held together with the dictation key turns that dictation into a command-mode edit.
+///
 /// Needs Accessibility permission. `start()` returns false until it's granted.
 final class HotkeyMonitor: @unchecked Sendable {
     enum Event {
@@ -21,6 +23,7 @@ final class HotkeyMonitor: @unchecked Sendable {
     private var _listening = false
     private var triggerDown = false
     private var swallowedSpace = false
+    private var _controlWithTrigger = false
 
     private var tap: CFMachPort?
     private var thread: Thread?
@@ -36,6 +39,10 @@ final class HotkeyMonitor: @unchecked Sendable {
         get { lock.withLock { _listening } }
         set { lock.withLock { _listening = newValue } }
     }
+
+    /// Whether Control was held at any moment while the dictation key was down (command mode).
+    /// Reset each time the key goes down.
+    var controlWithTrigger: Bool { lock.withLock { _controlWithTrigger } }
 
     var isRunning: Bool { tap != nil }
 
@@ -97,6 +104,11 @@ final class HotkeyMonitor: @unchecked Sendable {
                 if down != triggerDown {
                     triggerDown = down
                     report = down ? .down : .up
+                    if down { _controlWithTrigger = false }
+                }
+                // Control is part of the Control-Option trigger itself, so no command chord there.
+                if triggerDown, _choice != .controlOption, event.flags.contains(.maskControl) {
+                    _controlWithTrigger = true
                 }
             case .keyDown:
                 let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
