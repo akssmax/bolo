@@ -323,20 +323,31 @@ Blockers: none</textarea></label>
         <div class="fx-panel" role="tabpanel" id="fx-accent" aria-labelledby="fxt-accent" data-fx-accent hidden>
           <div class="panel-head">
             <h3>Your colour</h3>
-            <p>Not a fan of blue? Pick an accent in Settings › General › Appearance: a preset, any colour you like, or your Mac’s own accent colour. The pill, the toggles and the highlights follow. Try it: this whole panel changes with it.</p>
+            <p>Not a fan of blue? In Settings › General › Appearance, pick a preset, type any hex colour, or follow your Mac’s accent colour. The pill, the switches and the highlights follow. Try it: this whole panel changes with it.</p>
           </div>
           <div class="fx-grid">
-            <fieldset class="fx-col">
-              <legend class="fx-label">Accent</legend>
-              <div class="swatches">
-                <label class="swatch fx-sw-blue" title="Blue, the default"><input type="radio" name="fx-acc" value="#0a84ff" checked><span class="visually-hidden">Blue, the default</span></label>
-                <label class="swatch fx-sw-orange" title="Orange"><input type="radio" name="fx-acc" value="#ff8a4c"><span class="visually-hidden">Orange</span></label>
-                <label class="swatch fx-sw-teal" title="Teal"><input type="radio" name="fx-acc" value="#5fd6c8"><span class="visually-hidden">Teal</span></label>
-                <label class="swatch fx-sw-violet" title="Violet"><input type="radio" name="fx-acc" value="#8f6bff"><span class="visually-hidden">Violet</span></label>
-                <label class="swatch fx-sw-red" title="Red"><input type="radio" name="fx-acc" value="#ff453a"><span class="visually-hidden">Red</span></label>
-                <label class="swatch fx-sw-green" title="Green"><input type="radio" name="fx-acc" value="#30d158"><span class="visually-hidden">Green</span></label>
-              </div>
-            </fieldset>
+            <div class="fx-col">
+              <fieldset class="fx-acc-set" data-acc-set>
+                <legend class="fx-label">Accent colour</legend>
+                <div class="swatches">
+                  <label class="swatch fx-sw-blue" title="Blue, the default"><input type="radio" name="fx-acc" value="#0a84ff" checked><span class="visually-hidden">Blue, the default</span></label>
+                  <label class="swatch fx-sw-orange" title="Orange"><input type="radio" name="fx-acc" value="#ff8a4c"><span class="visually-hidden">Orange</span></label>
+                  <label class="swatch fx-sw-teal" title="Teal"><input type="radio" name="fx-acc" value="#5fd6c8"><span class="visually-hidden">Teal</span></label>
+                  <label class="swatch fx-sw-violet" title="Violet"><input type="radio" name="fx-acc" value="#8f6bff"><span class="visually-hidden">Violet</span></label>
+                  <label class="swatch fx-sw-red" title="Red"><input type="radio" name="fx-acc" value="#ff453a"><span class="visually-hidden">Red</span></label>
+                  <label class="swatch fx-sw-green" title="Green"><input type="radio" name="fx-acc" value="#30d158"><span class="visually-hidden">Green</span></label>
+                  <label class="swatch swatch-custom" title="Any colour"><input type="radio" name="fx-acc" value="custom" data-acc-custom-radio><span class="visually-hidden">Any colour</span></label>
+                </div>
+                <div class="hexfield">
+                  <label class="hex-chip"><span class="visually-hidden">Pick any colour</span><input type="color" value="#0a84ff" data-acc-color></label>
+                  <label class="hex-text"><span class="visually-hidden">Hex colour</span><input type="text" value="#0a84ff" maxlength="7" spellcheck="false" autocomplete="off" data-acc-hex></label>
+                </div>
+              </fieldset>
+              <label class="fx-switch">
+                <span><b>Use system accent colour</b><small>Follow the colour chosen in System Settings › Appearance.</small></span>
+                <input type="checkbox" role="switch" data-acc-system>
+              </label>
+            </div>
             <div class="fx-col fx-acc-demo" aria-hidden="true">
               <div class="np-pill fx-pill"><span class="np-rec"></span><span class="np-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="np-time">0:04</span></div>
               <div class="fx-acc-row"><span>Clean up with Apple Intelligence</span><span class="np-toggle"></span></div>

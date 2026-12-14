@@ -1,5 +1,5 @@
 /* Build page: the two tabs (agent / by hand) and a copy button on every code block. */
-import { $, $$, initSeg } from "./util.js?v=202612150159";
+import { $, $$, initSeg } from "./util.js?v=202612150201";
 
 /* ---------- Tabs. Without JS both panels show, one after the other. ---------- */
 const bar = $("[data-build-switch]");
@@ -82,7 +82,9 @@ if (form && tpl && mineTpl && out) {
     const c = read();
     const mine = mineFor(c);
     out.textContent = TEMPLATE.replace("{{MINE}}", mine || MINE) + "\n";
-    hexOut.textContent = c.accent;
+    // The chip and the hex field always show the colour in use; leave the field alone while it's typed in.
+    custom.value = c.accent;
+    if (document.activeElement !== hexOut) { hexOut.value = c.accent; hexOut.removeAttribute("aria-invalid"); }
     preview.style.setProperty("--acc", c.accent); // CSSOM, allowed by the CSP
     previewName.textContent = c.name;
     previewKey.textContent = KEY_LABELS[c.key] || KEY_LABELS.fn;
@@ -94,7 +96,24 @@ if (form && tpl && mineTpl && out) {
     if (label) label.textContent = mine ? "Prompt · plain text · with your choices" : "Prompt · plain text";
   };
 
-  form.addEventListener("input", (e) => { if (e.target === custom) customRadio.checked = true; render(); });
+  const HEX_RE = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i;
+  const toHex = (v) => {
+    const m = String(v).trim().match(HEX_RE);
+    if (!m) return null;
+    const h = m[1].length === 3 ? [...m[1]].map((x) => x + x).join("") : m[1];
+    return "#" + h.toLowerCase();
+  };
+  form.addEventListener("input", (e) => {
+    if (e.target === hexOut) {
+      const hex = toHex(hexOut.value);
+      hexOut.setAttribute("aria-invalid", String(!hex));
+      if (!hex) return;
+      custom.value = hex;
+      customRadio.checked = true;
+    } else if (e.target === custom) customRadio.checked = true;
+    render();
+  });
+  hexOut.addEventListener("blur", () => { hexOut.value = read().accent; hexOut.removeAttribute("aria-invalid"); });
   form.addEventListener("change", render);
   form.addEventListener("submit", (e) => e.preventDefault());
   form.addEventListener("reset", () => setTimeout(() => { custom.value = DEF.accent; render(); }));

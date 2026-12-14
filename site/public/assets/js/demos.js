@@ -1,7 +1,7 @@
 /* Section demos: cleanup playground, per-app styles, Hinglish comparison,
    privacy network panel, model picker. All client-side; nothing is sent anywhere. */
-import { clean, diffWords } from "./cleaner.js?v=202612150159";
-import { $, $$, motion, reduced, to, initSeg } from "./util.js?v=202612150159";
+import { clean, diffWords } from "./cleaner.js?v=202612150201";
+import { $, $$, motion, reduced, to, initSeg } from "./util.js?v=202612150201";
 
 const pop = (el) => to(el, { opacity: [0.2, 1], y: [6, 0] }, { type: "spring", stiffness: 380, damping: 28 });
 

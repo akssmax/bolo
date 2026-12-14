@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Manrope";
-  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612150159") format("woff2");
+  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612150201") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
@@ -979,3 +979,23 @@ h3 { letter-spacing: -0.02em; }
 .fx .style-out.code { white-space: normal; }
 .fx-sw-blue { background: #0a84ff; } .fx-sw-orange { background: #ff8a4c; } .fx-sw-teal { background: #5fd6c8; }
 .fx-sw-violet { background: #8f6bff; } .fx-sw-red { background: #ff453a; } .fx-sw-green { background: #30d158; }
+/* Hex field with a square colour chip (the app's Appearance picker) and the system-accent switch */
+.hexfield { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 14px; background: var(--glass-inset); box-shadow: inset 0 0 0 1px var(--rim-edge); width: fit-content; }
+.hex-chip { position: relative; width: 36px; height: 36px; flex: none; }
+.hex-chip input { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 9px; background: none; cursor: pointer; }
+.hex-chip input::-webkit-color-swatch-wrapper { padding: 0; }
+.hex-chip input::-webkit-color-swatch { border: 0; border-radius: 9px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
+.hex-chip input::-moz-color-swatch { border: 0; border-radius: 9px; }
+.hex-text input { width: 8ch; min-height: 36px; padding: 0 4px; border: 0; background: none; color: var(--text); font: 600 0.95rem ui-monospace, "SF Mono", Menlo, monospace; text-transform: lowercase; }
+.hex-text input:focus-visible, .hex-chip input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.hex-text input[aria-invalid="true"] { color: var(--del); }
+.fx-acc-set { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; transition: opacity 0.2s; }
+.fx-acc-set.is-off { opacity: 0.45; }
+.fx-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-radius: 14px; cursor: pointer; background: var(--glass-inset); box-shadow: inset 0 0 0 1px var(--rim-edge); }
+.fx-switch span { display: grid; gap: 2px; } .fx-switch small { color: var(--muted); font-size: 0.85rem; }
+.fx-switch input { appearance: none; flex: none; position: relative; width: 42px; height: 25px; margin: 0; border-radius: 999px; cursor: pointer; background: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.2)); transition: background-color 0.2s; }
+.fx-switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); transition: transform 0.2s; }
+.fx-switch input:checked { background: var(--acc); }
+.fx-switch input:checked::after { transform: translateX(17px); }
+.fx-switch input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hexfield .hex-text input[type="text"] { width: 8ch; min-height: 36px; padding: 0 4px; border-radius: 6px; background: none; box-shadow: none; }

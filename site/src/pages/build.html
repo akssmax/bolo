@@ -58,9 +58,12 @@
                 <label class="swatch sw-red" title="Red"><input type="radio" name="accent" value="#ff453a"><span class="visually-hidden">Red</span></label>
                 <label class="swatch sw-green" title="Green"><input type="radio" name="accent" value="#30d158"><span class="visually-hidden">Green</span></label>
                 <label class="swatch swatch-custom" title="Your own colour"><input type="radio" name="accent" value="custom" data-accent-custom-radio><span class="visually-hidden">Your own colour</span></label>
-                <label class="swatch-picker"><span class="visually-hidden">Choose your own colour</span><input type="color" value="#0a84ff" data-accent-custom></label>
-                <output class="swatch-hex" data-accent-hex>#0a84ff</output>
               </div>
+              <div class="hexfield">
+                <label class="hex-chip"><span class="visually-hidden">Pick any colour</span><input type="color" value="#0a84ff" data-accent-custom></label>
+                <label class="hex-text"><span class="visually-hidden">Hex colour</span><input type="text" value="#0a84ff" maxlength="7" spellcheck="false" autocomplete="off" data-accent-hex></label>
+              </div>
+              <p class="field-hint">This becomes the “Default” swatch in your copy. Anyone can still pick another colour, or turn on “Use system accent colour”, in Settings › General › Appearance.</p>
             </fieldset>
             <div class="field">
               <label for="b-key">Dictation key</label>
@@ -250,7 +253,7 @@ printf 'CODE_SIGN_IDENTITY = Bolo Self-Signed\nDEVELOPMENT_TEAM =\n' &gt; Local.
           <p class="build-what">Where to change the name, the key and the look.</p>
           <ul class="build-list">
             <li><b>Bundle ID:</b> <code>PRODUCT_BUNDLE_IDENTIFIER</code> (<code>app.bolo.Bolo</code>) and <code>bundleIdPrefix</code> in <code>app/project.yml</code>, then <code>xcodegen generate</code>. A new ID is a new app to macOS, with its own permissions.</li>
-            <li><b>Accent colour:</b> anyone can pick one in Settings › General › Appearance › Accent colour. To change the default for your copy, set <code>AccentTheme.defaultHex</code> (blue, <code>#0a84ff</code>) in <code>Views/Components/BoloTheme.swift</code>, or add <code>BoloAccentColor</code> (for example <code>"#ff8a4c"</code>) under <code>info › properties</code> in <code>app/project.yml</code>. The <a href="#with-agent">builder</a> writes the line for you.</li>
+            <li><b>Accent colour:</b> anyone can pick one in Settings › General › Appearance › Accent colour. To change the default for your copy, set <code>AccentTheme.defaultHex</code> (blue, <code>#0a84ff</code>) in <code>Views/Components/BoloTheme.swift</code>, or set the <code>BoloAccentColor</code> key (for example <code>"#ff8a4c"</code>) in the app’s Info.plist. Bolo’s Info.plist is generated from <code>app/project.yml</code>, so add it under the Bolo target’s <code>info › properties</code> there. The <a href="#with-agent">builder</a> writes the line for you.</li>
             <li><b>Hotkey:</b> pick fn, Right Option, Right Command or Control + Option in Bolo’s settings. To change the default, edit the <code>?? .fn</code> fallback in <code>App/AppModel.swift</code>; the key handling is in <code>Engine/HotkeyMonitor.swift</code> and <code>Engine/HotkeyMachine.swift</code>.</li>
             <li><b>Folders</b> in <code>app/Bolo/</code>: <code>Engine/</code> records, transcribes, cleans up and pastes; <code>Engine/Cleanup/</code> holds the cleanup steps; <code>Personalization/</code> your dictionary, snippets and styles; <code>Views/</code> the SwiftUI menu, settings and setup window. (<code>Cleanup/</code> and <code>Personalization/</code> may not be in your copy yet.)</li>
             <li><b>Brand:</b> edit <code>brand/tools/make_brand.swift</code>, then regenerate the logo, icons and DMG background:</li>

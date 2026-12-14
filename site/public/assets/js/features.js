@@ -1,7 +1,7 @@
 /* Home features: tabbed mini-demos of the dictionary, learning from fixes, snippets, command
    mode, paste last and the accent colour. All client-side; nothing is sent anywhere. */
-import { clean } from "./cleaner.js?v=202612150159";
-import { $, $$, to, reduced } from "./util.js?v=202612150159";
+import { clean } from "./cleaner.js?v=202612150201";
+import { $, $$, to, reduced } from "./util.js?v=202612150201";
 
 const pop = (el) => to(el, { opacity: [0.2, 1], y: [6, 0] }, { type: "spring", stiffness: 380, damping: 28 });
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -282,11 +282,37 @@ function initPaste(root) {
   sync();
 }
 
-/* ---------- Accent ---------- */
+/* ---------- Accent: presets, any hex, or the Mac's own accent (like Settings › Appearance) ---------- */
 function initAccent(root, fx) {
-  $$('input[name="fx-acc"]', root).forEach((r) => r.addEventListener("change", () => {
-    if (r.checked) fx.style.setProperty("--acc", r.value);
+  const radios = $$('input[name="fx-acc"]', root), customRadio = $("[data-acc-custom-radio]", root);
+  const color = $("[data-acc-color]", root), hex = $("[data-acc-hex]", root), sys = $("[data-acc-system]", root);
+  const set = $("[data-acc-set]", root);
+  // CSS's AccentColor is the system accent where the browser exposes it; otherwise macOS's default blue.
+  const SYSTEM = CSS.supports("color", "AccentColor") ? "AccentColor" : "#0a84ff";
+  let current = "#0a84ff";
+  const apply = () => {
+    fx.style.setProperty("--acc", sys.checked ? SYSTEM : current);
+    set.classList.toggle("is-off", sys.checked);
+    if (document.activeElement !== hex) { hex.value = current; hex.removeAttribute("aria-invalid"); }
+    color.value = current;
+  };
+  const choose = (v) => { current = v; sys.checked = false; apply(); };
+  radios.forEach((r) => r.addEventListener("change", () => {
+    if (r.checked) choose(r === customRadio ? color.value : r.value);
   }));
+  color.addEventListener("input", () => { customRadio.checked = true; choose(color.value); });
+  hex.addEventListener("input", () => {
+    const m = hex.value.trim().match(/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i);
+    hex.setAttribute("aria-invalid", String(!m));
+    if (!m) return;
+    const h = "#" + (m[1].length === 3 ? [...m[1]].map((x) => x + x).join("") : m[1]).toLowerCase();
+    const preset = radios.find((r) => r.value === h);
+    (preset || customRadio).checked = true;
+    choose(h);
+  });
+  hex.addEventListener("blur", () => { hex.value = current; hex.removeAttribute("aria-invalid"); });
+  sys.addEventListener("change", apply);
+  apply();
 }
 
 export function initFeatures() {
