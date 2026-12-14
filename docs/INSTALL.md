@@ -69,7 +69,7 @@ app/scripts/release.sh 0.1.0       # builds, signs, packages dist/Bolo-0.1.0.dmg
 
 `release.sh` uploads nothing. It needs the Sparkle EdDSA private key in your login keychain (run Sparkle's `generate_keys` once; it's in `app/build/SourcePackages/artifacts/sparkle/Sparkle/bin/`). Before the first public release, replace the placeholder:
 
-- `BOLO_APPCAST_URL` in `app/project.yml` (`https://REPLACE_DOMAIN/appcast.xml`): where the app looks for updates.
+- `BOLO_APPCAST_URL` in `app/project.yml` (`https://bolo.akshaysaini.xyz/appcast.xml`): where the app looks for updates.
 - `DOWNLOAD_BASE` in `app/scripts/release.sh` (`https://github.com/akssmax/bolo/releases/download`): where the DMGs are hosted.
 
 Releases are signed with a self-signed certificate. Keep the backup in `.secrets/` (git-ignored) safe: if you lose it, users have to grant permissions again after the next update.

@@ -131,6 +131,8 @@ hdiutil detach -quiet "$MOUNT" || hdiutil detach -force -quiet "$MOUNT"
 hdiutil convert -quiet "$RW" -format UDZO -imagekey zlib-level=9 -o "$DMG"
 rm -f "$RW"
 rm -rf "$STAGE"
+# Bolo.dmg: the same file under a fixed name, for releases/latest/download/Bolo.dmg.
+cp -f "$DMG" "$DIST/Bolo.dmg"
 
 # --- Sparkle -----------------------------------------------------------------------------
 step "Signing the update and writing the appcast"
