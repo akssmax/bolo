@@ -28,6 +28,9 @@ enum DictionaryApplier {
         var fuzzySimilarityWithSameSound = 0.7
         /// Edit similarity a fuzzy match needs when the phonetic keys only nearly match.
         var fuzzySimilarity = 0.8
+        /// Fuzzy matching may produce starter-pack words. Off for Hinglish, where many Roman-script
+        /// Hindi words aren't in any word list and a near-miss to a product name is likelier.
+        var fuzzyPackEntries = true
         static let `default` = Options()
     }
 
@@ -67,6 +70,8 @@ enum DictionaryApplier {
             hasher.combine(e.id)
             hasher.combine(e.phrase)
             hasher.combine(e.soundsLike)
+            hasher.combine(e.source)
+            hasher.combine(e.phraseOnly)
         }
         let fingerprint = hasher.finalize()
         if let hit = cache.withLock({ $0 }), hit.fingerprint == fingerprint { return hit.compiled }
@@ -93,6 +98,10 @@ enum DictionaryApplier {
 
         let ids: [UUID]
         let phrases: [String]
+        /// Entries whose phrase alone never changes text (`DictionaryEntry.phraseOnly`).
+        let phraseOnly: [Bool]
+        /// Entries from a starter pack.
+        let isPack: [Bool]
         /// soundsLike, by word key ("cooper netties") and joined key ("coopernetties").
         let soundsLike: [String: Int]
         /// Phrases, by word key and joined key.
@@ -103,12 +112,19 @@ enum DictionaryApplier {
         init(entries: [DictionaryEntry]) {
             ids = entries.map(\.id)
             phrases = entries.map(\.phrase)
+            phraseOnly = entries.map(\.phraseOnly)
+            isPack = entries.map { $0.source == .pack }
             var soundsLike: [String: Int] = [:]
             var spelling: [String: Int] = [:]
             var fuzzy: [UInt32: [FuzzyTarget]] = [:]
-            // Added entries win over learned ones that share a key; earlier entries win ties.
+            // Added entries win over learned ones that share a key, and the user's own words win
+            // over starter packs; earlier entries win ties.
+            func rank(_ source: DictionaryEntry.Source) -> Int {
+                switch source { case .added: 0; case .learned: 1; case .pack: 2 }
+            }
             let order = entries.indices.sorted { a, b in
-                if entries[a].source != entries[b].source { return entries[a].source == .added }
+                let ra = rank(entries[a].source), rb = rank(entries[b].source)
+                if ra != rb { return ra < rb }
                 return a < b
             }
             for i in order {
@@ -126,7 +142,7 @@ enum DictionaryApplier {
                     if aj.count >= 4, soundsLike[aj] == nil { soundsLike[aj] = i }
                 }
                 let letters = Array(joined.unicodeScalars.map(\.value))
-                if letters.count >= DictionaryApplier.Options.default.minFuzzyPhraseLength {
+                if !entry.phraseOnly, letters.count >= DictionaryApplier.Options.default.minFuzzyPhraseLength {
                     let sound = Array(Phonetics.key(joined).unicodeScalars.map(\.value))
                     if let first = sound.first, sound.count >= 2 {
                         fuzzy[first, default: []].append(FuzzyTarget(entry: i, letters: letters, sound: sound,
@@ -213,8 +229,11 @@ enum DictionaryApplier {
                 let range = first.range.lowerBound..<(last.possessive?.lowerBound ?? last.range.upperBound)
                 let original = String(text[range])
                 var phrase = phrases[c.entry]
-                // "Lack of …" at a sentence start → "Lakh …": keep a capital the text had.
-                if phrase == phrase.lowercased(), let f = original.first, f.isUppercase, let p = phrase.first {
+                // "Lack of …" at a sentence start → "Lakh …", "Ask cloud" → "Ask Claude": keep a
+                // capital the text had when the phrase starts with a plain lowercase word.
+                // ("macOS" and "iOS" keep their own casing.)
+                let firstWord = phrase.prefix { !$0.isWhitespace }
+                if firstWord == firstWord.lowercased(), let f = original.first, f.isUppercase, let p = phrase.first {
                     phrase = p.uppercased() + phrase.dropFirst()
                 }
                 guard original != phrase else { continue }
@@ -242,7 +261,7 @@ enum DictionaryApplier {
                     // Already right: protect these words from weaker matches.
                     return Candidate(start: start, count: count, entry: e, kind: nil, score: 2.5 + Double(count) * 0.01)
                 }
-                if single, first.isCommon { return nil }
+                if single, first.isCommon || phraseOnly[e] { return nil }
                 if !single, window.allSatisfy(\.isFunction) { return nil }
                 return Candidate(start: start, count: count, entry: e, kind: .spelling, score: 2 + Double(count) * 0.01)
             }
@@ -264,6 +283,7 @@ enum DictionaryApplier {
 
             var best: (entry: Int, score: Double)?
             for target in bucket {
+                if !options.fuzzyPackEntries, isPack[target.entry] { continue }
                 let longer = max(letters.count, target.letters.count)
                 let lengthGap = abs(letters.count - target.letters.count)
                 guard Double(lengthGap) <= max(2, Double(longer) * 0.35) else { continue }

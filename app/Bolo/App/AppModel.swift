@@ -225,6 +225,7 @@ final class AppModel {
     // MARK: - Engines
 
     private func prepareApple() {
+        dictionary.onPacksChanged = { [weak self] in self?.refreshVocabulary() }
         refreshVocabulary() // before prepare, so the first pre-warmed session has the words
         appleReady = false
         appleStatus = "Setting up…"
@@ -606,7 +607,7 @@ final class AppModel {
         let styled = StyleRules.apply(cleanup.final, resolved)
 
         // 4. The dictionary goes last, so its words win.
-        let final = dictionary.apply(to: styled)
+        let final = dictionary.apply(to: styled, hinglish: hinglish)
         return ProcessedText(text: final, cleanup: cleanup, fixedByDictionary: final != styled)
     }
 

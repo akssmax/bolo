@@ -38,10 +38,13 @@ final class DictionaryStore {
     struct FileFormat: Codable {
         var version = 1
         var learnFromCorrections = true
+        /// Starter packs switched on, by id (`DictionaryPack.id`).
+        var enabledPacks: [String] = []
         var entries: [DictionaryEntry] = []
 
-        init(learnFromCorrections: Bool, entries: [DictionaryEntry]) {
+        init(learnFromCorrections: Bool, enabledPacks: [String] = [], entries: [DictionaryEntry]) {
             self.learnFromCorrections = learnFromCorrections
+            self.enabledPacks = enabledPacks
             self.entries = entries
         }
 
@@ -50,6 +53,7 @@ final class DictionaryStore {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             version = try c.decodeIfPresent(Int.self, forKey: .version) ?? 1
             learnFromCorrections = try c.decodeIfPresent(Bool.self, forKey: .learnFromCorrections) ?? true
+            enabledPacks = try c.decodeIfPresent([String].self, forKey: .enabledPacks) ?? []
             entries = try c.decodeIfPresent([DictionaryEntry].self, forKey: .entries) ?? []
         }
     }
@@ -60,12 +64,19 @@ final class DictionaryStore {
     var learnFromCorrections = true {
         didSet { if oldValue != learnFromCorrections, !loading { persist() } }
     }
+    /// Starter packs that can be switched on (the app's bundled ones; tests pass their own).
+    @ObservationIgnored let availablePacks: [DictionaryPack]
+    /// Ids of the packs switched on. Off by default.
+    private(set) var enabledPacks: Set<String> = []
+    /// Called after a pack is switched on or off, so the speech engines get the new words.
+    @ObservationIgnored var onPacksChanged: (() -> Void)?
     @ObservationIgnored private var loading = false
     /// The last load or save error, for Settings to show.
     private(set) var lastError: String?
 
-    init(fileURL: URL) {
+    init(fileURL: URL, packs: [DictionaryPack] = DictionaryPack.bundled) {
         self.fileURL = fileURL
+        self.availablePacks = packs
         load()
     }
 
@@ -76,6 +87,7 @@ final class DictionaryStore {
         defer { loading = false }
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
             entries = []
+            enabledPacks = []
             return
         }
         do {
@@ -85,6 +97,7 @@ final class DictionaryStore {
             let file = try decoder.decode(FileFormat.self, from: data)
             entries = file.entries.filter { !$0.phrase.isEmpty }
             learnFromCorrections = file.learnFromCorrections
+            enabledPacks = Set(file.enabledPacks)
             lastError = nil
         } catch {
             // Keep the unreadable file for the user rather than overwriting it on the next save.
@@ -101,7 +114,8 @@ final class DictionaryStore {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         encoder.dateEncodingStrategy = .iso8601
-        let data = try encoder.encode(FileFormat(learnFromCorrections: learnFromCorrections, entries: entries))
+        let data = try encoder.encode(FileFormat(learnFromCorrections: learnFromCorrections,
+                                                    enabledPacks: enabledPacks.sorted(), entries: entries))
         try data.write(to: fileURL, options: [.atomic])
     }
 
@@ -209,14 +223,44 @@ final class DictionaryStore {
 
     func entry(id: UUID) -> DictionaryEntry? { entries.first { $0.id == id } }
 
+    // MARK: - Starter packs
+
+    func isPackEnabled(_ id: String) -> Bool { enabledPacks.contains(id) }
+
+    func setPack(_ id: String, enabled: Bool) {
+        guard enabled != enabledPacks.contains(id) else { return }
+        if enabled { enabledPacks.insert(id) } else { enabledPacks.remove(id) }
+        persist()
+        onPacksChanged?()
+    }
+
+    /// Words from the packs that are switched on, minus any the user has in their own dictionary.
+    var packEntries: [DictionaryEntry] {
+        let own = Set(entries.map(\.key))
+        var seen = own
+        return availablePacks.filter { enabledPacks.contains($0.id) }
+            .flatMap(\.dictionaryEntries)
+            .filter { seen.insert($0.key).inserted }
+    }
+
+    /// The user's words, then the switched-on packs' words. User entries win: they come first,
+    /// and `DictionaryApplier` ranks `.pack` entries last.
+    var activeEntries: [DictionaryEntry] { entries + packEntries }
+
     // MARK: - Using
 
     /// Applies the dictionary to dictated text and counts which entries were used. Fuzzy fixes
     /// skip real words, checked with macOS's spell checker (`SystemLexicon`).
-    func apply(to text: String) -> String {
+    ///
+    /// - Parameter hinglish: Starter-pack words then change text only on exact matches (their
+    ///   spelling or "sounds like"), never fuzzily: Roman-script Hindi is full of words no word
+    ///   list knows, and a near-miss to a product name would be wrong more often than right.
+    func apply(to text: String, hinglish: Bool = false) -> String {
         // DictionaryApplier caches the compiled dictionary until the entries change.
         let lexicon = SystemLexicon.shared
-        let (fixed, replacements) = DictionaryApplier.applyDetailed(text, entries: entries,
+        var options = DictionaryApplier.Options.default
+        options.fuzzyPackEntries = !hinglish
+        let (fixed, replacements) = DictionaryApplier.applyDetailed(text, entries: activeEntries, options: options,
                                                                     isKnownWord: { lexicon.isKnownWord($0) })
         if !replacements.isEmpty { recordUse(Set(replacements.map(\.entryID))) }
         return fixed
@@ -239,15 +283,17 @@ final class DictionaryStore {
     /// - Parakeet (FluidAudio): CTC vocabulary terms of 3+ letters (FluidAudio drops shorter
     ///   ones); at most 100, because above that FluidAudio raises its similarity floor.
     func vocabularyHints(for engine: SpeechEngine) -> [String] {
-        Self.vocabularyHints(for: engine, entries: entries)
+        Self.vocabularyHints(for: engine, entries: entries, packEntries: packEntries)
     }
 
-    nonisolated static func vocabularyHints(for engine: SpeechEngine, entries: [DictionaryEntry]) -> [String] {
+    /// The user's own words come first; starter-pack words fill what's left of the 100, in file order.
+    nonisolated static func vocabularyHints(for engine: SpeechEngine, entries: [DictionaryEntry],
+                                            packEntries: [DictionaryEntry] = []) -> [String] {
         let ranked = entries.sorted { a, b in
             if a.source != b.source { return a.source == .added }
             if a.useCount != b.useCount { return a.useCount > b.useCount }
             return a.createdAt > b.createdAt
-        }
+        } + packEntries
         var seen = Set<String>()
         var out: [String] = []
         for e in ranked {

@@ -6,7 +6,75 @@ struct DictionarySectionView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        DictionarySettingsView(showsTitle: false, accessory: AnyView(DictionaryEngineHints()))
+        DictionarySettingsView(showsTitle: false, accessory: AnyView(
+            VStack(alignment: .leading, spacing: 16) {
+                DictionaryStarterPacks(store: model.dictionary)
+                DictionaryEngineHints()
+            }))
+    }
+}
+
+/// "Starter packs": bundled word lists (Personalization/Dictionary/Packs/*.json), each with a
+/// switch and a "See words" list. Off until switched on; never mixed into the user's own words.
+struct DictionaryStarterPacks: View {
+    let store: DictionaryStore
+    /// Packs whose word list is open.
+    @State private var expanded: Set<String> = []
+
+    var body: some View {
+        if !store.availablePacks.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Starter packs")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                ForEach(Array(store.availablePacks.enumerated()), id: \.element.id) { index, pack in
+                    if index > 0 { Divider() }
+                    packRow(pack)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .glassEffect(.regular, in: .rect(cornerRadius: 16))
+        }
+    }
+
+    private func packRow(_ pack: DictionaryPack) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(pack.name).fontWeight(.semibold)
+                    Text("\(pack.entries.count) words. \(pack.summary) Words you add win over these.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+                Toggle(pack.name, isOn: Binding(
+                    get: { store.isPackEnabled(pack.id) },
+                    set: { store.setPack(pack.id, enabled: $0) }))
+                    .toggleStyle(.switch)
+                    .labelsHidden()
+            }
+            DisclosureGroup("See words", isExpanded: Binding(
+                get: { expanded.contains(pack.id) },
+                set: { if $0 { expanded.insert(pack.id) } else { expanded.remove(pack.id) } })) {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(pack.groups, id: \.name) { group in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(group.name).font(.caption.weight(.semibold))
+                            Text(group.items.map(\.phrase).joined(separator: ", "))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .textSelection(.enabled)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                .padding(.top, 4)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .font(.caption)
+        }
     }
 }
 

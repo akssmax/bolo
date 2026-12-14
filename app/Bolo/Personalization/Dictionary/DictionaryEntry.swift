@@ -8,6 +8,8 @@ struct DictionaryEntry: Codable, Identifiable, Hashable, Sendable {
         case added
         /// Learned from a correction the user made after Bolo pasted text.
         case learned
+        /// From a bundled starter pack (`DictionaryPack`). Never saved in the user's file.
+        case pack
     }
 
     var id: UUID
@@ -19,15 +21,23 @@ struct DictionaryEntry: Codable, Identifiable, Hashable, Sendable {
     var createdAt: Date
     /// How many times the applier has used this entry.
     var useCount: Int
+    /// Only its `soundsLike` phrases change text: the phrase on its own is an everyday word too
+    /// ("Cursor", "Tailwind"), so "cursor" alone is never changed. Set by packs; not saved.
+    var phraseOnly = false
+
+    enum CodingKeys: String, CodingKey {
+        case id, phrase, soundsLike, source, createdAt, useCount
+    }
 
     init(id: UUID = UUID(), phrase: String, soundsLike: [String] = [], source: Source = .added,
-         createdAt: Date = .now, useCount: Int = 0) {
+         createdAt: Date = .now, useCount: Int = 0, phraseOnly: Bool = false) {
         self.id = id
         self.phrase = DictionaryEntry.tidy(phrase)
         self.soundsLike = DictionaryEntry.tidyList(soundsLike, excluding: self.phrase)
         self.source = source
         self.createdAt = DictionaryEntry.wholeSeconds(createdAt)
         self.useCount = useCount
+        self.phraseOnly = phraseOnly
     }
 
     // Older or hand-edited files may miss fields; fill them in rather than failing the whole load.
