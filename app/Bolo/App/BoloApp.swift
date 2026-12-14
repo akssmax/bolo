@@ -71,6 +71,8 @@ final class WindowManager {
     }
 
     private func show<V: View>(id: String, title: String, size: NSSize, @ViewBuilder content: () -> V) {
+        // Headless runs (performance measurement, CI) never open windows or take focus.
+        if Headless.isOn { return }
         NSApp.activate()
         if let existing = windows[id] {
             existing.makeKeyAndOrderFront(nil)

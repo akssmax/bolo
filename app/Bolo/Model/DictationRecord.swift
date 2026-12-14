@@ -35,6 +35,9 @@ enum HistoryStore {
     }
 
     static func makeContainer(url: URL = defaultURL) -> ModelContainer {
+        if Headless.isOn {
+            return try! ModelContainer(for: DictationRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        }
         try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         let config = ModelConfiguration(url: url)
         do {
