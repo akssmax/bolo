@@ -88,6 +88,32 @@ final class TextCleanerTests: XCTestCase {
         XCTAssertEqual(clean("um uh"), "")
     }
 
+    // MARK: Added with the Wispr-level cleanup
+
+    func testQuestionsGetAQuestionMark() {
+        XCTAssertEqual(clean("what time does the store close"), "What time does the store close?")
+        XCTAssertEqual(clean("can you send me the report today"), "Can you send me the report today?")
+        XCTAssertEqual(clean("do the needful and send it today"), "Do the needful and send it today.")
+        XCTAssertEqual(clean("what a great day it was"), "What a great day it was.")
+    }
+
+    func testStutteredIsButNotGrammaticalIsIs() {
+        XCTAssertEqual(clean("the build is is green now"), "The build is green now.")
+        XCTAssertEqual(clean("the thing is is that it works"), "The thing is is that it works.")
+    }
+
+    func testSpokenDigitsAreNotStutters() {
+        XCTAssertEqual(clean("call nine eight nine eight nine eight seven six five four"), "Call 989-898-7654")
+    }
+
+    func testAddressAtSentenceStartKeepsItsCase() {
+        XCTAssertEqual(clean("bolo dot app is live now"), "bolo.app is live now.")
+    }
+
+    func testLevelNoneIsRaw() {
+        XCTAssertEqual(TextCleaner.clean("um  so uh new line ok", options: .init(level: .none)), "um so uh new line ok")
+    }
+
     // MARK: Language guess
 
     func testHinglishGuess() {
