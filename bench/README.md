@@ -55,8 +55,9 @@ contains `hinglish` are scored as Hinglish.
 * `asr/` is a Swift package with two executables:
   * `asrbench` runs one speech engine on one set;
   * `cleanbench` runs the rules and Foundation Models cleanup. `TextCleaner.swift` and
-    `AICleaner.swift` in it are symlinks to `app/Bolo/Engine/`, so it always tests the app's
-    current code.
+    `AICleaner.swift` in it are symlinks to `app/Bolo/Engine/`, and so is the `Cleanup/`
+    folder, so it always tests the app's current code. If the app's cleaner gains files
+    elsewhere, link them here too.
 * `scripts/textnorm.py` holds the WER normalisation. `scripts/score.py` computes WER and CER.
 * `cleanup/make_cases.py` makes the 40 cleanup cases (`cases.jsonl`); `prompt.txt` is the
   shared LLM prompt.
