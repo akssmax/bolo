@@ -106,7 +106,6 @@ The domain must be a zone on the same Cloudflare account.
 | DMG size | `dmgSize: "~18 MB"` in `public/assets/js/config.js` (also the no-JS text in `src/pages/home.html` and `install.html`) | About 18 MB; confirm the figure from the release build. |
 | Privacy | `src/pages/privacy.html`: hosting paragraph, update-feed host, contact, model folder, `nettop` check | Confirm each, update “Last updated”. |
 | Models | `src/pages/models.html`, `public/assets/js/models.js` | Confirm the macOS 27 Hinglish behaviour (Apple Speech writes Roman script there) against the app’s defaults. |
-| Credits | `src/pages/credits.html` | Name and link the Core ML Parakeet conversion FluidAudio downloads. |
 | Help | `src/pages/help.html` | Add the folders where downloaded model files live to the uninstall steps. |
 | Changelog | `src/pages/changelog.html` | Set the 0.1.0 release date. |
 | Wispr Flow facts | `src/pages/vs-wispr-flow.html`, home comparison table | Re-check pricing and limits before launch. |

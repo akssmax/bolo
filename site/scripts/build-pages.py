@@ -41,7 +41,7 @@ FOOTER = [
     ("Learn", [("/models", "Models"), ("/hinglish", "Hinglish"), ("/vs/wispr-flow", "Bolo vs Wispr Flow"),
                ("/help", "Help"), ("/#faq", "FAQ")]),
     ("Project", [("/privacy", "Privacy"), ("/credits", "Credits"), ("/press", "Press kit"),
-                 (GITHUB, "GitHub"), (GITHUB + "/blob/main/LICENSE", "MIT licence")]),
+                 ("/build", "Build it yourself"), (GITHUB, "GitHub"), (GITHUB + "/blob/main/LICENSE", "MIT licence")]),
 ]
 
 ICON_GH = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 '
@@ -190,8 +190,20 @@ def footer():
 """
 
 
+# The setup prompt for coding agents (the home page's copy button and the /build page).
+# agent-prompt.txt has a {{MINE}} line for step 5; agent-prompt-mine.txt is its default text (the agent
+# asks what to change). /build's builder (assets/js/build.js) swaps in a step 5 written from the form.
+# Pages use {{AGENT_PROMPT}} (assembled), {{AGENT_PROMPT_TEMPLATE}} and {{AGENT_PROMPT_MINE}} (the parts).
+PROMPT_TEMPLATE = (SITE / "src" / "agent-prompt.txt").read_text().rstrip("\n")
+PROMPT_MINE = (SITE / "src" / "agent-prompt-mine.txt").read_text().rstrip("\n")
+AGENT_PROMPT = PROMPT_TEMPLATE.replace("{{MINE}}", PROMPT_MINE)
+
+
 def parse(path):
     text = path.read_text()
+    for key, val in (("{{AGENT_PROMPT_TEMPLATE}}", PROMPT_TEMPLATE), ("{{AGENT_PROMPT_MINE}}", PROMPT_MINE),
+                     ("{{AGENT_PROMPT}}", AGENT_PROMPT)):
+        text = text.replace(key, html.escape(val, quote=False))
     m = re.match(r"<!--page\n(.*?)\n-->\n", text, re.S)
     if not m:
         raise SystemExit(f"{path.name}: missing <!--page ... --> front matter")

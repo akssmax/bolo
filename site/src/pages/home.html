@@ -1,5 +1,5 @@
 <!--page
-{"path": "/", "title": "Bolo — Private voice dictation for Mac. Speak, don’t type.", "og_title": "Bolo — Private voice dictation for Mac", "description": "Bolo is a free, open-source voice dictation app for Mac. Hold fn, speak, and clean text appears wherever your cursor is. Runs entirely on your Mac: no cloud, no account, no word limits. English and Hinglish.", "nav": "home", "js": ["motion", "home"]}
+{"path": "/", "title": "Bolo — Private voice dictation for Mac. Speak, don’t type.", "og_title": "Bolo — Private voice dictation for Mac", "description": "Bolo is a free, open-source voice dictation app for Mac. Hold fn, speak, and clean text appears wherever your cursor is. Runs entirely on your Mac: no cloud, no account, no word limits. English and Hinglish.", "nav": "home", "js": ["motion", "home", "agent-copy"]}
 -->
 
   <!-- 1. Hero with the hold-to-talk demo -->
@@ -14,11 +14,29 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           Download for Mac
         </a>
-        <a class="btn btn-glass" href="https://github.com/akssmax/bolo" data-github>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
-          Star on GitHub
-        </a>
+        <button type="button" class="btn btn-glass" data-agent-copy aria-describedby="agent-copy-desc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+          Copy for your agent
+        </button>
       </div>
+      <p id="agent-copy-desc" class="visually-hidden">Copies a setup prompt for a coding agent such as Claude Code, Codex or Cursor: it forks Bolo, builds it and runs it on your Mac.</p>
+      <div class="agent-toast glass glass-strong" popover="manual" data-agent-toast>
+        <span class="agent-toast-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <p><b>Copied.</b> Paste it into your coding agent, <a href="/build">or follow the steps yourself&nbsp;→</a></p>
+        <button type="button" class="agent-toast-close" data-agent-toast-close aria-label="Dismiss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-agent-live></p>
+      <template data-agent-prompt>{{AGENT_PROMPT}}</template>
+      <dialog class="agent-dialog glass glass-strong" aria-labelledby="agent-dialog-title" data-agent-dialog>
+        <h2 id="agent-dialog-title">Copy this for your agent</h2>
+        <p>Your browser didn’t let the page use the clipboard, so the text is selected below. Press <kbd>⌘</kbd> <kbd>C</kbd> to copy it, then paste it into Claude Code, Codex, Cursor or another coding agent.</p>
+        <label class="visually-hidden" for="agent-dialog-text">Setup prompt</label>
+        <textarea id="agent-dialog-text" readonly rows="12" spellcheck="false" data-agent-dialog-text>{{AGENT_PROMPT}}</textarea>
+        <div class="agent-dialog-actions">
+          <a href="/build">Or follow the steps yourself →</a>
+          <button type="button" class="btn btn-primary" data-agent-dialog-close>Done</button>
+        </div>
+      </dialog>
       <p class="req" data-enter>Free · macOS 26+ · Apple silicon · <span data-dmg-size>~18 MB</span><!-- TODO(launch): confirm the DMG size; set it in assets/js/config.js (dmgSize) and here --></p>
       <p class="req-link" data-enter><a href="/install">First launch? Here’s how to open it</a></p>
     </div>

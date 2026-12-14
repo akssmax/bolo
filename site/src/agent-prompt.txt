@@ -1,0 +1,56 @@
+Help me make my own copy of Bolo, a free, open-source dictation app for Mac, and run it on this Mac.
+Repo: https://github.com/akssmax/bolo (MIT). Goal: my own fork, customised, built, tested and running.
+Full guide, if you need more detail: the README's Build section in that repo.
+
+Rules:
+- Ask me before you change any system setting, sign in to anything, touch my keychain,
+  or run sudo or anything else that needs my password. I'll run those commands myself.
+- Never push, open a pull request or delete anything without asking.
+- Run one step at a time. If a step fails, show me the error, explain it in a sentence and stop.
+
+1. Check the Mac. `sw_vers -productVersion` must print 26 or later and `uname -m` must print arm64.
+   If not, stop and tell me: Bolo needs macOS 26+ on Apple silicon.
+2. Xcode. Xcode 26 or later must already be installed from the App Store; don't try to install it.
+   `xcodebuild -version` should work, and `xcode-select -p` should print
+   /Applications/Xcode.app/Contents/Developer. If it doesn't, ask me to run
+   `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`.
+   If xcodebuild says the licence isn't accepted, ask me to run `sudo xcodebuild -license accept`.
+3. Tools. Check Homebrew with `brew --version` (if it's missing, ask me to install it from
+   https://brew.sh). Then run `brew install xcodegen`. Check `gh --version` too; it's optional.
+4. Fork and clone. Ask me which folder to use (default: the current one). Then
+   `gh repo fork akssmax/bolo --clone` (if gh is missing or `gh auth status` says I'm signed out,
+   ask me). Without gh: `git clone https://github.com/akssmax/bolo.git`.
+   Check with `git -C bolo remote -v`: origin is my fork, upstream is akssmax/bolo.
+{{MINE}}
+6. Build and test, from bolo/app (the first build downloads the FluidAudio Swift package, ~100 MB):
+   cd bolo/app
+   xcodegen generate
+   xcodebuild -project Bolo.xcodeproj -scheme Bolo -derivedDataPath build build
+   xcodebuild -project Bolo.xcodeproj -scheme Bolo -derivedDataPath build test
+   Expect "** BUILD SUCCEEDED **" and "** TEST SUCCEEDED **". The speech tests take ~20 s.
+   `xcodegen generate` may rewrite the committed Bolo.xcodeproj; that's expected.
+7. Signing, so macOS keeps Bolo's Accessibility permission across rebuilds. Builds are ad-hoc
+   signed by default, and macOS forgets ad-hoc apps after every rebuild. To keep it, create
+   app/Local.xcconfig (git-ignored) with:
+     CODE_SIGN_IDENTITY = Apple Development
+     DEVELOPMENT_TEAM = <my Team ID>
+   Ask me for the Team ID (Xcode › Settings › Accounts). No Apple account: if
+   app/scripts/make-signing-cert.sh is present, ask me before running it (it adds a
+   "Bolo Self-Signed" identity to my login keychain), then use
+   CODE_SIGN_IDENTITY = Bolo Self-Signed with an empty DEVELOPMENT_TEAM. Build again.
+8. Check the build:
+   /usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" build/Build/Products/Debug/Bolo.app/Contents/Info.plist
+   codesign -dvv build/Build/Products/Debug/Bolo.app 2>&1 | grep -E "Authority|Signature"
+   The bundle ID should match step 5, and the signature should match step 7.
+9. Run it: `open build/Build/Products/Debug/Bolo.app`. It lives in the menu bar (no Dock icon)
+   and opens a setup window. Talk me through these, and let me do the clicking:
+   - Allow Microphone, then switch Bolo on in System Settings › Privacy & Security › Accessibility.
+   - If the dictation key is fn: System Settings › Keyboard › "Press 🌐 key to" › Do Nothing.
+   - Optional: menu-bar icon › Settings… › Models › download Parakeet v2 (~480 MB, once,
+     from Hugging Face) for better English. Apple Speech works without it.
+   Then I click into any text field, hold the dictation key, speak, and let go.
+10. Optional, the website: from the repo root, `python3 -m http.server 8788 -d site/public`,
+   then open http://localhost:8788.
+11. Later updates: `git fetch upstream` and `git merge upstream/main` into my branch, then repeat step 6.
+12. Finish with a short summary: what you ran, what passed, what you changed, and what I still
+   need to do by hand.

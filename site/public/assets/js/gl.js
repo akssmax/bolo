@@ -1,5 +1,5 @@
 /* Hero background: a hand-written WebGL2 field of domain-warped noise in the brand glows.
-   It bends and brightens toward the pointer, ripples out from the demo while "Hold to talk"
+   It bends and brightens toward the pointer, ripples out from the "Hold to talk" button while it
    is held (driven by the same level as the pill's bars, via window.__boloVoice), calms on
    release, and fades and slows as the hero scrolls away. Follows the theme toggle live.
    No WebGL2: the CSS glows stay. Reduced motion: one static frame. Off-screen or hidden
@@ -99,7 +99,7 @@ export function initGL() {
   hero.classList.add("gl-on");
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const src = document.querySelector("[data-pill]") || hero;
+  const src = document.querySelector("[data-hold]") || hero; // ripples spread from the Hold to talk button
   // Text blocks the field is held back behind. Measured from the text itself (a Range), not the
   // block boxes, so a full-width paragraph doesn't widen the zone.
   const safeGroups = [".hero-head > *", "[data-stage] .talk-controls > *:not(.visually-hidden)"];

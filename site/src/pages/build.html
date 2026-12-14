@@ -1,0 +1,290 @@
+<!--page
+{"path": "/build", "title": "Build it yourself: fork Bolo and run it on your Mac | Bolo", "og_title": "Build Bolo yourself", "description": "Bolo is open source. Fork it, build it with Xcode and run your own copy on your Mac in about 15 minutes, step by step or with a coding agent such as Claude Code, Codex or Cursor.", "nav": "", "js": ["build"]}
+-->
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Build it yourself</span>
+      <h1 data-enter>Make your own Bolo.</h1>
+      <p class="lede" data-enter>Bolo is open source. Make your own copy in about 15 minutes.</p>
+      <ul class="build-reqs" data-enter aria-label="What you need">
+        <li>macOS 26 or later</li><li>Apple silicon</li><li>Xcode 26 or later</li><li>No paid Apple account</li>
+      </ul>
+    </header>
+  </div>
+
+  <div class="wrap build">
+    <div class="build-switch" data-enter data-build-switch hidden>
+      <div class="seg glass-inset two" role="tablist" aria-label="How to build Bolo">
+        <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
+        <button type="button" role="tab" id="bt-agent" aria-controls="with-agent" aria-selected="true">With your coding agent</button>
+        <button type="button" role="tab" id="bt-hand" aria-controls="by-hand" aria-selected="false" tabindex="-1">By hand</button>
+      </div>
+    </div>
+
+    <!-- Tab 1: one prompt for a coding agent. Its text comes from src/agent-prompt.txt (the home page copies the same text). -->
+    <section class="build-panel" id="with-agent" role="tabpanel" aria-labelledby="bt-agent" data-build-panel>
+      <h2 class="visually-hidden">With your coding agent</h2>
+      <div class="build-agent glass glass-strong">
+        <div class="build-agent-head">
+          <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+          <div>
+            <h3>Paste this into your coding agent</h3>
+            <p>Claude Code, Codex, Cursor, or any agent that can run Terminal commands. It checks your Mac, forks and builds Bolo, runs the tests and starts it. Anything that needs your password, a sign-in or a system setting, it asks you to do.</p>
+          </div>
+        </div>
+        <!-- Builder: choices here rewrite step 5 of the prompt (build.js). Shown only with JS. -->
+        <form class="builder" data-builder hidden aria-labelledby="builder-title">
+          <div class="builder-head">
+            <h4 id="builder-title">Make it yours <span class="tag neutral">Optional</span></h4>
+            <p>Pick a name, a colour and a key. Your choices go into step 5 of the prompt; leave them and the agent asks you instead.</p>
+          </div>
+          <div class="builder-grid">
+            <div class="field">
+              <label for="b-name">App name</label>
+              <input id="b-name" name="name" type="text" placeholder="Bolo" maxlength="30" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="b-id">Bundle ID</label>
+              <input id="b-id" name="bundle" type="text" placeholder="app.bolo.Bolo" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="b-id-hint">
+              <p class="field-hint" id="b-id-hint" data-id-hint>Reverse-DNS, like com.yourname.dictation.</p>
+            </div>
+            <fieldset class="field field-wide">
+              <legend>Accent colour</legend>
+              <div class="swatches" data-swatches>
+                <label class="swatch sw-blue" title="Blue (default)"><input type="radio" name="accent" value="#0a84ff" checked><span class="visually-hidden">Blue, the default</span></label>
+                <label class="swatch sw-orange" title="Orange"><input type="radio" name="accent" value="#ff8a4c"><span class="visually-hidden">Orange</span></label>
+                <label class="swatch sw-teal" title="Teal"><input type="radio" name="accent" value="#30b0a0"><span class="visually-hidden">Teal</span></label>
+                <label class="swatch sw-violet" title="Violet"><input type="radio" name="accent" value="#8f6bff"><span class="visually-hidden">Violet</span></label>
+                <label class="swatch sw-pink" title="Pink"><input type="radio" name="accent" value="#ff2d55"><span class="visually-hidden">Pink</span></label>
+                <label class="swatch sw-green" title="Green"><input type="radio" name="accent" value="#30d158"><span class="visually-hidden">Green</span></label>
+                <label class="swatch swatch-custom" title="Your own colour"><input type="radio" name="accent" value="custom" data-accent-custom-radio><span class="visually-hidden">Your own colour</span></label>
+                <label class="swatch-picker"><span class="visually-hidden">Choose your own colour</span><input type="color" value="#0a84ff" data-accent-custom></label>
+                <output class="swatch-hex" data-accent-hex>#0a84ff</output>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="b-key">Dictation key</label>
+              <select id="b-key" name="key">
+                <option value="fn">fn (🌐), the default</option>
+                <option value="rightOption">Right Option</option>
+                <option value="rightCommand">Right Command</option>
+                <option value="controlOption">Control + Option</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="b-sign">Signing</label>
+              <select id="b-sign" name="sign">
+                <option value="ask">Decide when we get there</option>
+                <option value="apple">My Apple ID (Apple Development)</option>
+                <option value="self">Self-signed, no Apple account</option>
+                <option value="adhoc">Ad-hoc, I’ll re-allow after rebuilds</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="b-model">Parakeet model (~480 MB)</label>
+              <select id="b-model" name="model">
+                <option value="ask">Ask me later</option>
+                <option value="yes">Yes, for better English</option>
+                <option value="no">No, Apple Speech is fine</option>
+              </select>
+            </div>
+            <div class="field builder-preview" aria-hidden="true" data-preview>
+              <span class="field-label">Preview</span>
+              <div class="preview-pill"><span class="preview-dot"></span><b data-preview-name>Bolo</b><span class="preview-state">Listening…</span><span class="preview-btn">Done</span></div>
+            </div>
+          </div>
+          <div class="builder-foot">
+            <p class="fine" aria-live="polite" data-builder-status>Step 5 asks you what to change.</p>
+            <button type="reset" class="btn btn-glass builder-reset">Reset</button>
+          </div>
+        </form>
+        <template data-prompt-template>{{AGENT_PROMPT_TEMPLATE}}</template>
+        <template data-prompt-mine>{{AGENT_PROMPT_MINE}}</template>
+        <div class="code code-prompt">
+          <div class="code-bar"><span data-prompt-label>Prompt · plain text</span><button type="button" class="code-copy" data-copy-code aria-label="Copy the prompt">Copy</button></div>
+          <pre tabindex="0" aria-label="Setup prompt"><code data-prompt-out>{{AGENT_PROMPT}}</code></pre>
+        </div>
+      </div>
+      <div class="grid build-agent-notes">
+        <div class="card">
+          <h3>What it does</h3>
+          <p>What <a href="#by-hand" data-show-hand>By hand</a> describes: checks, Homebrew and XcodeGen, fork and clone, build and test, signing, first run, and the website if you want it.</p>
+        </div>
+        <div class="card">
+          <h3>What stays with you</h3>
+          <p>Installing Xcode, your password, signing in to GitHub, System Settings, and pushing anything. The prompt tells the agent to ask first.</p>
+        </div>
+        <div class="card">
+          <h3>After it finishes</h3>
+          <p>Give Bolo the Microphone and Accessibility permissions, set the 🌐 key to Do Nothing, then hold <kbd>fn</kbd> and speak.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: the same thing by hand, as a numbered stepper. -->
+    <section class="build-panel" id="by-hand" role="tabpanel" aria-labelledby="bt-hand" data-build-panel>
+      <h2 class="visually-hidden">By hand</h2>
+      <nav class="build-index card" aria-label="Steps">
+        <ol>
+          <li><a href="#step-1">Requirements</a></li>
+          <li><a href="#step-2">Xcode</a></li>
+          <li><a href="#step-3">Homebrew and XcodeGen</a></li>
+          <li><a href="#step-4">Fork or clone</a></li>
+          <li><a href="#step-5">Generate and build</a></li>
+          <li><a href="#step-6">Signing</a></li>
+          <li><a href="#step-7">Run it</a></li>
+          <li><a href="#step-8">Models</a></li>
+          <li><a href="#step-9">Tests</a></li>
+          <li><a href="#step-10">Make it yours</a></li>
+          <li><a href="#step-11">The website</a></li>
+          <li><a href="#step-12">Contribute and sync</a></li>
+        </ol>
+      </nav>
+
+      <ol class="build-steps">
+        <li class="build-step card" id="step-1">
+          <h3>Check the requirements</h3>
+          <p class="build-what">Makes sure this Mac can build and run Bolo.</p>
+          <p>You need macOS 26 or later on an Apple silicon Mac. The first command should print 26 or higher, the second <code>arm64</code>.</p>
+          <div class="code"><pre tabindex="0"><code>sw_vers -productVersion
+uname -m</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the requirement checks">Copy</button></div>
+        </li>
+
+        <li class="build-step card" id="step-2">
+          <h3>Install Xcode and its command-line tools</h3>
+          <p class="build-what">Xcode compiles the app; its command-line tools let Terminal use it.</p>
+          <p>Install <b>Xcode 26 or later</b> from the App Store and open it once, so it finishes installing its components. Then check that Terminal points at it. The first command should print <code>/Applications/Xcode.app/Contents/Developer</code>.</p>
+          <div class="code"><pre tabindex="0"><code>xcode-select -p
+xcodebuild -version</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the Xcode checks">Copy</button></div>
+          <p>If it prints another folder, or <code>xcodebuild</code> asks you to accept the licence, run these (they ask for your password):</p>
+          <div class="code"><pre tabindex="0"><code>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -license accept</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the Xcode setup commands">Copy</button></div>
+        </li>
+
+        <li class="build-step card" id="step-3">
+          <h3>Install Homebrew and XcodeGen</h3>
+          <p class="build-what">XcodeGen writes the Xcode project from <code>app/project.yml</code>.</p>
+          <p>Check for Homebrew. If the command isn’t found, install it with the one-liner on <a href="https://brew.sh">brew.sh</a> and follow what it prints at the end. Then install XcodeGen.</p>
+          <div class="code"><pre tabindex="0"><code>brew --version
+brew install xcodegen</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the Homebrew commands">Copy</button></div>
+        </li>
+
+        <li class="build-step card" id="step-4">
+          <h3>Fork or clone</h3>
+          <p class="build-what">Puts your own copy of the code on GitHub and on this Mac.</p>
+          <p>With the <a href="https://cli.github.com">GitHub CLI</a> (<code>brew install gh</code>, then <code>gh auth login</code>), one command forks and clones. Your fork becomes <code>origin</code>, and the original becomes <code>upstream</code>.</p>
+          <div class="code"><pre tabindex="0"><code>gh repo fork akssmax/bolo --clone</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the fork command">Copy</button></div>
+          <p>Without it: click <b>Fork</b> on <a href="https://github.com/akssmax/bolo" data-github>GitHub</a> and clone your fork, or clone the original just to try it.</p>
+          <div class="code"><pre tabindex="0"><code>git clone https://github.com/akssmax/bolo.git</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the clone command">Copy</button></div>
+        </li>
+
+        <li class="build-step card" id="step-5">
+          <h3>Generate the project and build</h3>
+          <p class="build-what">Turns <code>project.yml</code> into <code>Bolo.xcodeproj</code>, then compiles Bolo.</p>
+          <div class="code"><pre tabindex="0"><code>cd bolo/app
+xcodegen generate</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the generate commands">Copy</button></div>
+          <p><b>In Xcode:</b> <code>open Bolo.xcodeproj</code>, choose the <b>Bolo</b> scheme and press <kbd>⌘</kbd> <kbd>R</kbd>. <b>Or from Terminal:</b></p>
+          <div class="code"><pre tabindex="0"><code>xcodebuild -project Bolo.xcodeproj -scheme Bolo -derivedDataPath build build</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the build command">Copy</button></div>
+          <p class="fine">The first build downloads the FluidAudio Swift package (about 100 MB). Run <code>xcodegen generate</code> again whenever you add or remove files.</p>
+        </li>
+
+        <li class="build-step card" id="step-6">
+          <h3>Sign it, so permissions stick</h3>
+          <p class="build-what">Gives every build the same signature, so macOS remembers Bolo.</p>
+          <p>Builds are ad-hoc signed by default, which needs no account, but macOS then forgets the Accessibility permission after every rebuild. To keep it, add your Apple ID in <b>Xcode › Settings › Accounts</b>, note your Team ID, and create <code>app/Local.xcconfig</code> (git-ignored) from the <code>app</code> folder:</p>
+          <div class="code"><pre tabindex="0"><code>cat &gt; Local.xcconfig &lt;&lt;'EOF'
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM = ABCDE12345
+EOF</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the Local.xcconfig command">Copy</button></div>
+          <p>Replace <code>ABCDE12345</code> with your Team ID, then build again. <b>No Apple account?</b> If your copy has <code>app/scripts/make-signing-cert.sh</code> (it’s on the <code>release-pipeline</code> branch for now), run it once: it adds a “Bolo Self-Signed” identity to your login keychain. Then use that instead:</p>
+          <div class="code"><pre tabindex="0"><code>scripts/make-signing-cert.sh
+printf 'CODE_SIGN_IDENTITY = Bolo Self-Signed\nDEVELOPMENT_TEAM =\n' &gt; Local.xcconfig</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the self-signed commands">Copy</button></div>
+        </li>
+
+        <li class="build-step card" id="step-7">
+          <h3>Run it and set it up</h3>
+          <p class="build-what">Starts Bolo and gives it the two permissions it needs.</p>
+          <div class="code"><pre tabindex="0"><code>open build/Build/Products/Debug/Bolo.app</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the open command">Copy</button></div>
+          <p>Bolo lives in the menu bar (no Dock icon) and opens a setup window.</p>
+          <ol class="steps-list">
+            <li>Allow <b>Microphone</b> when macOS asks.</li>
+            <li>Switch Bolo on in <b>System Settings › Privacy &amp; Security › Accessibility</b>.</li>
+            <li>In <b>System Settings › Keyboard</b>, set <b>Press 🌐 key to</b> to <b>Do Nothing</b>.</li>
+            <li>Click into any text field, hold <kbd>fn</kbd>, speak, and let go.</li>
+          </ol>
+        </li>
+
+        <li class="build-step card" id="step-8">
+          <h3>Pick a speech model</h3>
+          <p class="build-what">Chooses what turns your voice into text.</p>
+          <p>Apple Speech works straight away, with no download. For better English, open the menu-bar icon › <b>Settings…</b> › <b>Models</b> and download <b>Parakeet v2</b> (about 480 MB, once, from Hugging Face). After that it works offline. The <a href="/models">models page</a> compares them.</p>
+        </li>
+
+        <li class="build-step card" id="step-9">
+          <h3>Run the tests</h3>
+          <p class="build-what">Checks the hotkey, cleanup and speech engines still behave.</p>
+          <div class="code"><pre tabindex="0"><code>xcodebuild -project Bolo.xcodeproj -scheme Bolo -derivedDataPath build test</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the test command">Copy</button></div>
+          <p class="fine">Or press <kbd>⌘</kbd> <kbd>U</kbd> in Xcode. The speech integration tests take about 20 seconds.</p>
+        </li>
+
+        <li class="build-step card" id="step-10">
+          <h3>Make it yours</h3>
+          <p class="build-what">Where to change the name, the key and the look.</p>
+          <ul class="build-list">
+            <li><b>Bundle ID:</b> <code>PRODUCT_BUNDLE_IDENTIFIER</code> (<code>app.bolo.Bolo</code>) and <code>bundleIdPrefix</code> in <code>app/project.yml</code>, then <code>xcodegen generate</code>. A new ID is a new app to macOS, with its own permissions.</li>
+            <li><b>Accent colour:</b> <code>boloAccent</code> (blue, <code>#0a84ff</code>) in <code>Views/Components/BoloTheme.swift</code>. The <a href="#with-agent">builder</a> writes the line for you.</li>
+            <li><b>Hotkey:</b> pick fn, Right Option, Right Command or Control + Option in Bolo’s settings. To change the default, edit the <code>?? .fn</code> fallback in <code>App/AppModel.swift</code>; the key handling is in <code>Engine/HotkeyMonitor.swift</code> and <code>Engine/HotkeyMachine.swift</code>.</li>
+            <li><b>Folders</b> in <code>app/Bolo/</code>: <code>Engine/</code> records, transcribes, cleans up and pastes; <code>Engine/Cleanup/</code> holds the cleanup steps; <code>Personalization/</code> your dictionary, snippets and styles; <code>Views/</code> the SwiftUI menu, settings and setup window. (<code>Cleanup/</code> and <code>Personalization/</code> may not be in your copy yet.)</li>
+            <li><b>Brand:</b> edit <code>brand/tools/make_brand.swift</code>, then regenerate the logo, icons and DMG background:</li>
+          </ul>
+          <div class="code"><pre tabindex="0"><code>brand/tools/build.sh</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the brand command">Copy</button></div>
+        </li>
+
+        <li class="build-step card" id="step-11">
+          <h3>Run the website locally</h3>
+          <p class="build-what">Serves this site from your copy, with no install.</p>
+          <p>From the repository’s root folder, then open <a href="http://localhost:8788">localhost:8788</a>. Pages are edited in <code>site/src/pages/</code> and built with <code>python3 site/scripts/build-pages.py</code>; <code>site/README.md</code> has the rest.</p>
+          <div class="code"><pre tabindex="0"><code>python3 -m http.server 8788 -d site/public</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the website command">Copy</button></div>
+        </li>
+
+        <li class="build-step card" id="step-12">
+          <h3>Contribute, and keep your fork in sync</h3>
+          <p class="build-what">Sends changes back, and pulls in new ones.</p>
+          <p>Work on a branch, push it to your fork, and open a pull request:</p>
+          <div class="code"><pre tabindex="0"><code>git switch -c my-change
+git push -u origin my-change
+gh pr create</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the contribute commands">Copy</button></div>
+          <p>To update your copy: if you cloned by hand, add the original as <code>upstream</code> once, then merge its <code>main</code>. With the GitHub CLI, <code>gh repo sync</code> updates your local <code>main</code> from your fork, and <code>gh repo sync <i>you</i>/bolo</code> updates your fork on GitHub from the original.</p>
+          <div class="code"><pre tabindex="0"><code>git remote add upstream https://github.com/akssmax/bolo.git
+git fetch upstream
+git switch main
+git merge upstream/main</code></pre><button type="button" class="code-copy" data-copy-code aria-label="Copy the sync commands">Copy</button></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sec build-trouble" aria-labelledby="trouble-title">
+      <div class="sec-head">
+        <h2 id="trouble-title" data-reveal>Troubleshooting</h2>
+      </div>
+      <div class="faq">
+        <details class="glass" data-reveal><summary><span><code>xcodegen: command not found</code></span></summary><div class="answer">
+          <p>Install it with <code>brew install xcodegen</code>. If <code>brew</code> isn’t found either, Homebrew isn’t on your PATH yet: run the line its installer printed at the end, usually <code>eval "$(/opt/homebrew/bin/brew shellenv)"</code>, and open a new Terminal window.</p>
+        </div></details>
+        <details class="glass" data-reveal><summary>Signing errors</summary><div class="answer">
+          <p>Messages like “No signing certificate ‘Apple Development’ found” or “No Account for Team” come from <code>app/Local.xcconfig</code>. Check the identities you have with <code>security find-identity -v -p codesigning</code>, and that <code>DEVELOPMENT_TEAM</code> is your Team ID from <b>Xcode › Settings › Accounts</b>.</p>
+          <p>To go back to the default ad-hoc signing, delete <code>app/Local.xcconfig</code> and build again.</p>
+        </div></details>
+        <details class="glass" data-reveal><summary>Accessibility is lost after a rebuild</summary><div class="answer">
+          <p>That’s ad-hoc signing: each build looks like a new app to macOS. Set up signing (step 6) so it stops. For the build you have now, open <b>System Settings › Privacy &amp; Security › Accessibility</b>, remove Bolo with <b>–</b>, then add it again with <b>+</b> or switch it on when Bolo asks.</p>
+        </div></details>
+        <details class="glass" data-reveal><summary>The fn key opens the emoji picker</summary><div class="answer">
+          <p>macOS still uses the key. In <b>System Settings › Keyboard</b>, set <b>Press 🌐 key to</b> to <b>Do Nothing</b>. Or choose another key in Bolo’s settings, such as Right Option.</p>
+        </div></details>
+        <details class="glass" data-reveal><summary>The model download fails</summary><div class="answer">
+          <p>Parakeet downloads from Hugging Face once, so it needs a working connection to <code>huggingface.co</code> and about 480 MB free. Try again from <b>Settings… › Models</b>. Until it finishes, Bolo keeps using Apple Speech, which needs no download.</p>
+        </div></details>
+      </div>
+      <p class="fine build-more">Still stuck? Open an issue on <a href="https://github.com/akssmax/bolo/issues" data-github-issues>GitHub</a> with your macOS and Xcode versions and the error.</p>
+    </section>
+  </div>

@@ -6,6 +6,7 @@ Open-source, on-device voice dictation for Mac, an alternative to Wispr Flow. Ho
 - Research and Mac-first plan (doc): https://claude.ai/artifact/Aw8QCG4335SQFe2gJQixcD
 - Liquid Glass mockups (design canvas): https://claude.ai/artifact/XHs93eQ6HGX1U4HqRSQbLU
   - Canvas source: `design/project/` (canvas slug `f54cf58e-43c5-4fb1-a461-dd4acb9f1f59`)
+- Build it yourself (fork, build and run your own copy, by hand or with a coding agent): [`/build` on the website](site/src/pages/build.html)
 
 ## Plan in brief
 - Native Swift/SwiftUI menu-bar app, Liquid Glass on macOS 26 (min macOS 14 TBD).
