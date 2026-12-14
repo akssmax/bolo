@@ -13,7 +13,9 @@ final class Updater: NSObject, SPUStandardUserDriverDelegate {
 
     /// Starts the updater. Skipped in unit tests.
     func start() {
-        guard controller == nil else { return }
+        // Headless and self-test launches never check for updates, so they can't show an alert
+        // or come to the front.
+        guard controller == nil, !Headless.isOn, SelfTest.audioPath == nil else { return }
         controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: self)
     }
 
@@ -29,6 +31,6 @@ final class Updater: NSObject, SPUStandardUserDriverDelegate {
     nonisolated var supportsGentleScheduledUpdateReminders: Bool { true }
 
     nonisolated func standardUserDriverWillHandleShowingUpdate(_ handleShowingUpdate: Bool, forUpdate update: SUAppcastItem, state: SPUUserUpdateState) {
-        Task { @MainActor in NSApp.activate() }
+        Task { @MainActor in if !Headless.isOn { NSApp.activate() } }
     }
 }

@@ -7,6 +7,7 @@
 #
 # Environment overrides (mainly for testing updates locally):
 #   APPCAST_URL    SUFeedURL baked into the app   (default: BOLO_APPCAST_URL from project.yml)
+#   FINDER_LAYOUT  1 = script Finder to lay out the DMG window (opens a Finder window)
 #   DOWNLOAD_BASE  where the DMGs will be hosted  (default: https://github.com/akssmax/bolo/releases/download)
 #                  the enclosure URL is $DOWNLOAD_BASE/v<version>/Bolo-<version>.dmg,
 #                  or $DOWNLOAD_BASE/Bolo-<version>.dmg when FLAT_DOWNLOADS=1
@@ -91,7 +92,9 @@ ln -s /Applications "$STAGE/Applications"
 hdiutil create -quiet -volname "$VOL" -srcfolder "$STAGE" -fs HFS+ -format UDRW -size 300m "$RW"
 MOUNT=$(hdiutil attach -nobrowse -readwrite -noverify -noautoopen "$RW" | awk -F'\t' '/\/Volumes\//{print $NF}')
 
-if [ "${SKIP_LAYOUT:-0}" != 1 ]; then
+# The Finder layout opens a Finder window on the DMG, so it's opt-in: FINDER_LAYOUT=1.
+# Without it the DMG still has the background file and the Applications link, in a plain window.
+if [ "${FINDER_LAYOUT:-0}" = 1 ] && [ "${SKIP_LAYOUT:-0}" != 1 ]; then
     # 660×400 window, 128 pt icons, Bolo at (165, 206) and Applications at (495, 206)
     # (brand/README.md). Needs Finder; skipped with a note if Finder can't be scripted.
     if osascript <<APPLESCRIPT 2>/dev/null
