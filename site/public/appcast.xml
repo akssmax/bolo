@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Bolo</title>
+    <item>
+      <title>Bolo 0.1.0</title>
+      <pubDate>Mon, 14 Dec 2026 20:47:04 -0000</pubDate>
+      <sparkle:version>0.1.0</sparkle:version>
+      <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/akssmax/bolo/releases/download/v0.1.0/Bolo-0.1.0.dmg" sparkle:edSignature="wZu8PtxA9Mioc/QEHjRHo/bYQwF3QyVkZxLPP53sNcafIbFZsFZwdiO3VDkl1IBvu7qwsGYmKAVcFxc5+oQDBg==" length="19415118" type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>
