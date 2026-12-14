@@ -531,3 +531,49 @@ func withTimeout<T: Sendable>(_ limit: Duration, _ operation: @escaping @MainAct
         return first
     }
 }
+
+#if DEBUG
+// MARK: - UI harness (Debug builds only)
+
+extension AppModel {
+    /// Shows the pill with fake live text instead of starting normally, for screenshots:
+    /// `BOLO_PILL_DEMO=longword|words100|hinglish|emoji|meter|handsfree|typing|message`.
+    /// Words arrive one at a time, like real partial results, then the last frame stays up.
+    func runPillDemoIfRequested() -> Bool {
+        guard let demo = ProcessInfo.processInfo.environment["BOLO_PILL_DEMO"] else { return false }
+        let text: String
+        switch demo {
+        case "longword":
+            text = "Supercalifragilisticexpialidocious-pneumonoultramicroscopicsilicovolcanoconiosis-antidisestablishmentarianism"
+        case "words100":
+            text = (1...100).map { "word\($0)" }.joined(separator: " ")
+        case "hinglish":
+            text = "haan bhai kal 4 baje milte hain, matlab office ke paas wala cafe, aur haan Priya ko bhi bol dena ki deck ready rakhe"
+        case "emoji":
+            text = "ship it 🚀 tonight 🎉🎉 and then 🍕 for everyone 👩🏽‍💻👨🏻‍🚀 thanks team 🙏🏼 मिलते हैं कल"
+        case "typing":
+            phase = .transcribing; pill.show(); return true
+        case "message":
+            phase = .message("Copied. Press ⌘V to paste."); pill.show(); return true
+        default:
+            text = ""
+        }
+        recordingStarted = .now
+        phase = .recording(handsFree: demo == "handsfree")
+        pill.show()
+        let words = text.split(separator: " ").map(String.init)
+        Task { @MainActor in
+            for i in 0..<max(words.count, 1) {
+                levels = levels.indices.map { _ in Float.random(in: 0.05...0.9) }
+                if !words.isEmpty {
+                    let all = words[0...i]
+                    liveSettled = all.dropLast(2).joined(separator: " ")
+                    liveVolatile = all.suffix(2).joined(separator: " ")
+                }
+                try? await Task.sleep(for: .milliseconds(words.count > 40 ? 40 : 180))
+            }
+        }
+        return true
+    }
+}
+#endif

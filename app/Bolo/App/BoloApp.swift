@@ -21,7 +21,12 @@ struct BoloApp: App {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        MainActor.assumeIsolated { AppModel.shared.launch() }
+        MainActor.assumeIsolated {
+            #if DEBUG
+            if AppModel.shared.runPillDemoIfRequested() { return }
+            #endif
+            AppModel.shared.launch()
+        }
     }
 }
 
