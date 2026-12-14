@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dictating in any app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.glass{background:rgba(255,255,255,0.16);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,0.42);box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -1px 0 rgba(255,255,255,0.12),0 18px 50px rgba(8,14,40,0.35)}
+.glass-dark{background:rgba(22,26,44,0.42);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 24px 60px rgba(4,8,24,0.45)}
+a{color:#cfe3ff}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; color: #fff; background: #0f1d4a">
+  <!-- wallpaper -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(160deg, #13235e 0%, #1d4f8f 55%, #2a7fa8 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 900px; height: 900px; left: -220px; top: 260px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ff8a4c 0%, rgba(255,138,76,0) 62%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 760px; height: 760px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #5fd6c8 0%, rgba(95,214,200,0) 60%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; left: 620px; top: 420px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #8f6bff 0%, rgba(143,107,255,0) 62%)"></div>
+
+  <!-- menu bar -->
+  <div class="glass" style="position: absolute; left: 0; right: 0; top: 0; height: 34px; border-width: 0 0 1px 0; border-radius: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; box-sizing: border-box; font-size: 13.5px; box-shadow: none">
+    <div style="display: flex; gap: 20px; align-items: center">
+      <span style="font-weight: 700">Notes</span><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Window</span><span>Help</span>
+    </div>
+    <div style="display: flex; gap: 16px; align-items: center">
+      <span style="display: flex; align-items: center; justify-content: center; width: 30px; height: 24px; border-radius: 7px; background: rgba(255,255,255,0.28)">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" role="img" aria-label="Bolo"><path d="M2 5v4M6 2v10M10 4v6M14 1v12"/></svg>
+      </span>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 4.5a10 10 0 0 1 14 0M3.5 7a6.5 6.5 0 0 1 9 0M6 9.4a3 3 0 0 1 4 0"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="#fff" stroke-width="1.3"/><rect x="2.5" y="2.5" width="14" height="7" rx="1.5" fill="#fff"/><path d="M24 4v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Mon 14 Dec  10:42</span>
+    </div>
+  </div>
+
+  <!-- notes window -->
+  <div style="position: absolute; left: 120px; top: 92px; width: 760px; height: 600px; border-radius: 26px; background: rgba(252,252,253,0.94); box-shadow: 0 30px 80px rgba(5,10,30,0.45); overflow: hidden; color: #1d1d1f; display: flex">
+    <div style="width: 220px; background: rgba(236,238,243,0.9); padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+      <div style="display: flex; gap: 8px; margin-bottom: 18px">
+        <span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28c840"></span>
+      </div>
+      <div style="padding: 9px 10px; border-radius: 10px; background: #ffd84d; font-weight: 600">Launch update<div style="font-weight: 400; color: #5a4a00; margin-top: 2px">10:41  Hey team, quick…</div></div>
+      <div style="padding: 9px 10px; border-radius: 10px">Gig setlist<div style="color: #6e6e73; margin-top: 2px">Yesterday</div></div>
+      <div style="padding: 9px 10px; border-radius: 10px">Groceries<div style="color: #6e6e73; margin-top: 2px">Friday</div></div>
+    </div>
+    <div style="flex: 1; padding: 54px 48px; box-sizing: border-box; font-size: 17px; line-height: 1.6">
+      <h1 style="margin: 0 0 18px; font-size: 28px; line-height: 1.15; font-weight: 700">Launch update</h1>
+      <p style="margin: 0 0 14px">Hey team, quick update on the launch.</p>
+      <ol style="margin: 0 0 14px; padding-left: 22px">
+        <li>The Mac build is signed and notarised.</li>
+        <li>Hinglish model lands in the next beta.</li>
+      </ol>
+      <p style="margin: 0">Let's move tomorrow's sync to 4 pm<span style="display: inline-block; width: 2px; height: 20px; background: {{accent}}; margin-left: 2px; vertical-align: -3px"></span></p>
+    </div>
+  </div>
+
+  <!-- menu bar dropdown -->
+  <div class="glass-dark" style="position: absolute; right: 150px; top: 44px; width: 340px; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div>
+        <div style="font-size: 16px; font-weight: 700">Bolo</div>
+        <div style="color: rgba(255,255,255,0.78); margin-top: 2px">Ready · Parakeet v2 · on this Mac</div>
+      </div>
+      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(52,199,89,0.28); border: 1px solid rgba(52,199,89,0.6); font-size: 12px">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: #34c759"></span>Offline OK</span>
+    </div>
+    <div class="glass" style="border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5)">
+      <span>Hold to talk</span>
+      <span style="display: flex; gap: 4px"><kbd style="font: inherit; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.22)">fn</kbd></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <label for="lang" style="color: rgba(255,255,255,0.72); font-size: 12px; padding: 0 4px">Language</label>
+      <div style="display: flex; gap: 6px; padding: 4px; border-radius: 12px; background: rgba(255,255,255,0.1)">
+        <button style="flex: 1; height: 32px; border: 0; border-radius: 9px; font: inherit; color: #fff; background: transparent">English</button>
+        <button id="lang" style="flex: 1; height: 32px; border: 0; border-radius: 9px; font: inherit; font-weight: 600; color: #0b1433; background: rgba(255,255,255,0.92)">Hinglish</button>
+        <button style="flex: 1; height: 32px; border: 0; border-radius: 9px; font: inherit; color: #fff; background: transparent">Auto</button>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px">
+      <div>
+        <div>Clean up with on-device AI</div>
+        <div style="color: rgba(255,255,255,0.72); font-size: 12px; margin-top: 2px">Notes → Clear and tidy</div>
+      </div>
+      <span role="switch" aria-checked="true" aria-label="Clean up with on-device AI" style="width: 42px; height: 26px; border-radius: 13px; background: {{accent}}; position: relative; flex: none"><span style="position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff"></span></span>
+    </div>
+    <div style="height: 1px; background: rgba(255,255,255,0.18)"></div>
+    <div style="color: rgba(255,255,255,0.72); font-size: 12px; padding: 0 4px">Recent</div>
+    <sc-for list="{{recent}}" as="r" hint-placeholder-count="3">
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 6px 4px">
+        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.text}}</span>
+        <span style="color: rgba(255,255,255,0.65); flex: none">{{r.app}}</span>
+      </div>
+    </sc-for>
+    <div style="height: 1px; background: rgba(255,255,255,0.18)"></div>
+    <div style="display: flex; justify-content: space-between; padding: 2px 4px">
+      <a href="Settings.dc.html" style="text-decoration: none">Settings…</a>
+      <span style="color: rgba(255,255,255,0.72)">Quit</span>
+    </div>
+  </div>
+
+  <!-- live transcript bubble -->
+  <div class="glass" style="position: absolute; left: 50%; transform: translateX(-50%); bottom: 132px; width: 560px; border-radius: 20px; padding: 14px 18px; box-sizing: border-box; font-size: 14px; display: flex; flex-direction: column; gap: 6px">
+    <div style="color: rgba(255,255,255,0.75); font-size: 12px">You said</div>
+    <div style="font-size: 15px">"kal ki sync 3 baje… nahi, 4 baje kar do"</div>
+    <div style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 2px">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 7h9M8 4l3 3-3 3"/></svg>
+      Typed as "Let's move tomorrow's sync to 4 pm"</div>
+  </div>
+
+  <!-- dictation pill -->
+  <div class="glass" style="position: absolute; left: 50%; transform: translateX(-50%); bottom: 48px; height: 64px; width: 420px; border-radius: 32px; display: flex; align-items: center; gap: 14px; padding: 0 10px 0 22px; box-sizing: border-box">
+    <span style="width: 10px; height: 10px; border-radius: 50%; background: #ff453a; box-shadow: 0 0 0 5px rgba(255,69,58,0.25); flex: none"></span>
+    <div aria-hidden="true" style="display: flex; align-items: center; gap: 3px; height: 34px; flex: 1">
+      <sc-for list="{{bars}}" as="b" hint-placeholder-count="28">
+        <span style="width: 4px; border-radius: 2px; background: #fff; height: {{b.h}}; opacity: {{b.o}}"></span>
+      </sc-for>
+    </div>
+    <span style="font-variant-numeric: tabular-nums; font-size: 14px; color: rgba(255,255,255,0.9)">0:07</span>
+    <button aria-label="Cancel" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center">
+      <svg width="14" height="14" viewBox="0 0 14 14" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>
+    </button>
+    <button aria-label="Stop and insert" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{accent}}; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0a84ff","options":["#0a84ff","#ff7a45","#30d158","#bf5af2"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const hs = [8,14,22,30,18,26,34,20,12,24,32,28,16,10,22,30,34,24,14,20,28,18,12,8,16,10,6,4];
+    return {
+      accent: this.props.accent ?? '#0a84ff',
+      bars: hs.map((h, i) => ({ h: h + 'px', o: i > 21 ? 0.45 : 1 })),
+      recent: [
+        { text: 'Sounds good, ship it Friday', app: 'Slack' },
+        { text: 'Re: invoice for November', app: 'Mail' },
+        { text: 'fix the null check in parser', app: 'Cursor' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
