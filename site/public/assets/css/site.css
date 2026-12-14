@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Manrope";
-  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612150410") format("woff2");
+  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612150412") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
@@ -1040,3 +1040,4 @@ h3 { letter-spacing: -0.02em; }
 .tile .np-pill { width: 100%; }
 .tile [data-styles] .seg, .tile .seg { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .bento[data-stagger] .tile { opacity: 1; } }
+.tile .dict-pack { margin-top: 0; }
