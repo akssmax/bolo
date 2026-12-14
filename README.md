@@ -14,3 +14,19 @@ Open-source, on-device voice dictation for Mac, an alternative to Wispr Flow. Ho
 - Edge: Indian English and Hinglish (Roman script output).
 - Ship: notarised DMG + Sparkle + Homebrew cask. Licence: MIT (to confirm).
 - Reuse from Steady (`~/Speech-test`): AudioPipeline, LiveTranscriber (SpeechAnalyzer en-IN), Coach (Foundation Models).
+
+## Build
+
+The Mac app lives in `app/` (phase 1: menu-bar app, push-to-talk, Apple Speech and Parakeet, rule cleanup, paste, history). Needs macOS 26+ and Xcode 26+ (built with Xcode 27.2 on macOS 27).
+
+```bash
+cd app
+xcodegen generate        # only after adding/removing files; Bolo.xcodeproj is committed
+open Bolo.xcodeproj      # then ⌘R
+```
+
+Command line: `xcodebuild -project app/Bolo.xcodeproj -scheme Bolo -derivedDataPath app/build build`, tests with `… test`. The first build fetches FluidAudio (Swift package, ~100 MB).
+
+Signing: ad-hoc by default. macOS ties the Accessibility permission to the signature, so with ad-hoc builds you must re-allow Bolo after every rebuild. To keep it, add a git-ignored `app/Local.xcconfig` with `CODE_SIGN_IDENTITY = Apple Development` and `DEVELOPMENT_TEAM = <your team id>`.
+
+First run: Bolo appears in the menu bar (no Dock icon) and opens a setup window. Allow **Microphone**, then switch Bolo on in **System Settings › Privacy & Security › Accessibility**. For the fn key, set **System Settings › Keyboard › Press 🌐 key to › Do Nothing**. Then hold fn in any text field, speak, and let go. Double-tap fn for hands-free (tap again to stop), Esc cancels.

@@ -1,0 +1,447 @@
+import AppKit
+import Observation
+import SwiftData
+
+/// The whole dictation loop: hotkey → record → transcribe → clean up → insert → history.
+@MainActor
+@Observable
+final class AppModel {
+    static let shared = AppModel()
+
+    enum Phase: Equatable {
+        case idle
+        case recording(handsFree: Bool)
+        case transcribing
+        /// A short note in the pill, e.g. "Copied — press ⌘V".
+        case message(String)
+    }
+
+    // MARK: Settings (saved in UserDefaults)
+
+    var language: DictationLanguage {
+        didSet { defaults.set(language.rawValue, forKey: "language"); prepareHinglishIfNeeded() }
+    }
+    var aiCleanup: Bool {
+        didSet { defaults.set(aiCleanup, forKey: "aiCleanup") }
+    }
+    var hotkey: HotkeyChoice {
+        didSet { defaults.set(hotkey.rawValue, forKey: "hotkey"); monitor.choice = hotkey; machine = HotkeyMachine() }
+    }
+    var accent: AppleAccent {
+        didSet {
+            defaults.set(accent.rawValue, forKey: "accent")
+            apple = AppleSpeechTranscriber(accent: accent)
+            prepareApple()
+        }
+    }
+    var englishEngine: SpeechEngine {
+        didSet { defaults.set(englishEngine.rawValue, forKey: "englishEngine") }
+    }
+
+    // MARK: State
+
+    private(set) var phase: Phase = .idle
+    private(set) var levels: [Float] = Array(repeating: 0, count: 28)
+    private(set) var recordingStarted: Date?
+    private(set) var appleStatus = "Setting up…"
+    private(set) var appleReady = false
+    private(set) var parakeetReady = false
+    private(set) var parakeetProgress: Double?
+    private(set) var parakeetStatus = ParakeetTranscriber.isDownloaded ? "Downloaded" : "Not downloaded"
+    private(set) var hotkeyActive = false
+    private(set) var micStatus = Permissions.microphone
+    private(set) var accessibilityStatus = Permissions.accessibility
+    /// The last thing typed, shown in the menu's "You said / Typed as" preview.
+    private(set) var lastRaw: String?
+
+    let container: ModelContainer
+    let isTesting: Bool
+
+    // MARK: Parts
+
+    @ObservationIgnored private let defaults = UserDefaults.standard
+    @ObservationIgnored private let recorder = AudioRecorder()
+    @ObservationIgnored private let monitor = HotkeyMonitor()
+    @ObservationIgnored private let inserter = Inserter()
+    @ObservationIgnored private var machine = HotkeyMachine()
+    @ObservationIgnored private var apple: AppleSpeechTranscriber
+    @ObservationIgnored private var hinglishApple: AppleSpeechTranscriber?
+    @ObservationIgnored private let parakeet = ParakeetTranscriber()
+    @ObservationIgnored private var active: Transcriber?
+    @ObservationIgnored private var beginTask: Task<Bool, Never>?
+    @ObservationIgnored private var fed = 0
+    @ObservationIgnored private var sessionOpen = false
+    @ObservationIgnored private var session = 0
+    @ObservationIgnored private var target: NSRunningApplication?
+    @ObservationIgnored private var messageTask: Task<Void, Never>?
+    @ObservationIgnored private var pollTimer: Timer?
+    @ObservationIgnored lazy var pill = PillController(model: self)
+
+    private init() {
+        let env = ProcessInfo.processInfo.environment
+        isTesting = env["XCTestConfigurationFilePath"] != nil || env["XCTestBundlePath"] != nil
+        language = DictationLanguage(rawValue: defaults.string(forKey: "language") ?? "") ?? .english
+        aiCleanup = defaults.object(forKey: "aiCleanup") as? Bool ?? true
+        hotkey = HotkeyChoice(rawValue: defaults.string(forKey: "hotkey") ?? "") ?? .fn
+        let accent = AppleAccent(rawValue: defaults.string(forKey: "accent") ?? "") ?? .systemDefault
+        self.accent = accent
+        englishEngine = SpeechEngine(rawValue: defaults.string(forKey: "englishEngine") ?? "") ?? .apple
+        apple = AppleSpeechTranscriber(accent: accent)
+        container = isTesting
+            ? try! ModelContainer(for: DictationRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+            : HistoryStore.makeContainer()
+    }
+
+    // MARK: - Launch
+
+    func launch() {
+        guard !isTesting else { return }
+        monitor.choice = hotkey
+        monitor.onEvent = { [weak self] event in self?.handle(event) }
+        recorder.onChunk = { [weak self] _ in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.feed() } }
+        }
+        recorder.onLevel = { [weak self] level in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.push(level: level) } }
+        }
+        refreshPermissions()
+        // Poll permissions so the onboarding window and hotkey react as soon as they're granted.
+        pollTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.refreshPermissions() }
+        }
+        prepareApple()
+        prepareHinglishIfNeeded()
+        if englishEngine == .parakeet || ParakeetTranscriber.isDownloaded {
+            loadParakeet()
+        }
+        if !Permissions.allGranted || !defaults.bool(forKey: "onboarded") {
+            WindowManager.shared.showOnboarding()
+        }
+    }
+
+    func refreshPermissions() {
+        micStatus = Permissions.microphone
+        accessibilityStatus = Permissions.accessibility
+        if accessibilityStatus == .granted, !monitor.isRunning {
+            hotkeyActive = monitor.start()
+        }
+    }
+
+    func finishOnboarding() {
+        defaults.set(true, forKey: "onboarded")
+    }
+
+    // MARK: - Engines
+
+    private func prepareApple() {
+        appleReady = false
+        appleStatus = "Setting up…"
+        let apple = self.apple
+        Task {
+            do {
+                try await apple.prepare { [weak self] fraction, status in
+                    self?.appleStatus = fraction < 1 ? "\(status) \(Int(fraction * 100))%" : status
+                }
+                if apple === self.apple { appleReady = true; appleStatus = "Ready" }
+            } catch {
+                if apple === self.apple { appleStatus = error.localizedDescription }
+            }
+        }
+    }
+
+    private func prepareHinglishIfNeeded() {
+        guard !isTesting, language != .english, accent != .india, hinglishApple == nil else { return }
+        let t = AppleSpeechTranscriber(accent: .india)
+        hinglishApple = t
+        Task { try? await t.prepare { _, _ in } }
+    }
+
+    func loadParakeet() {
+        guard parakeetProgress == nil, !parakeet.isReady else { return }
+        parakeetProgress = 0
+        Task {
+            do {
+                try await parakeet.prepare { [weak self] fraction, status in
+                    self?.parakeetProgress = fraction
+                    self?.parakeetStatus = status
+                }
+                parakeetReady = true
+                parakeetStatus = "Ready"
+                englishEngine = .parakeet
+            } catch {
+                parakeetStatus = "Download failed: \(error.localizedDescription)"
+            }
+            parakeetProgress = nil
+        }
+    }
+
+    func deleteParakeet() {
+        guard phase == .idle else { return }
+        try? ParakeetTranscriber.deleteModel()
+        englishEngine = .apple
+        parakeetReady = false
+        parakeetStatus = "Not downloaded"
+    }
+
+    /// The engine for the next dictation.
+    private var chosenTranscriber: Transcriber {
+        switch language {
+        case .hinglish:
+            if accent == .india { return apple }
+            return hinglishApple?.isReady == true ? hinglishApple! : apple
+        case .english, .auto:
+            if englishEngine == .parakeet, parakeet.isReady { return parakeet }
+            return apple
+        }
+    }
+
+    var engineName: String {
+        if englishEngine == .parakeet, parakeetReady, language != .hinglish { return "Parakeet v2" }
+        return language == .hinglish ? "Apple Speech (en-IN)" : "Apple Speech (\(accent.rawValue))"
+    }
+
+    var statusLine: String {
+        if micStatus != .granted || accessibilityStatus != .granted { return "Needs permissions · open Settings" }
+        switch phase {
+        case .recording: return "Listening…"
+        case .transcribing: return "Typing…"
+        default: break
+        }
+        if !appleReady && !(englishEngine == .parakeet && parakeetReady) { return "Apple Speech: \(appleStatus)" }
+        return "Ready · \(engineName) · on this Mac"
+    }
+
+    // MARK: - Hotkey
+
+    private func handle(_ event: HotkeyMonitor.Event) {
+        let now = ProcessInfo.processInfo.systemUptime
+        let input: HotkeyMachine.Input = switch event {
+        case .down: .down(now)
+        case .up: .up(now)
+        case .space: .space
+        case .otherKey: .otherKey
+        case .escape: .escape
+        }
+        switch machine.handle(input) {
+        case .none: break
+        case .start: startRecording(handsFree: false)
+        case .startHandsFree: startRecording(handsFree: true)
+        case .lockHandsFree:
+            if case .recording = phase { phase = .recording(handsFree: true) }
+        case .stop: stopRecording()
+        case .cancel, .discardTap: cancelRecording()
+        }
+    }
+
+    // MARK: - Recording
+
+    func startRecording(handsFree: Bool) {
+        switch phase {
+        case .recording, .transcribing:
+            return
+        default: break
+        }
+        switch Permissions.microphone {
+        case .granted: break
+        case .notAsked:
+            machine.reset()
+            Task { _ = await Permissions.requestMicrophone(); refreshPermissions() }
+            return
+        case .denied:
+            machine.reset()
+            show(message: "Allow the microphone in System Settings")
+            WindowManager.shared.showOnboarding()
+            return
+        }
+
+        let transcriber = chosenTranscriber
+        guard transcriber.isReady else {
+            machine.reset()
+            show(message: "Speech model is still setting up…")
+            return
+        }
+        do {
+            try recorder.start()
+        } catch {
+            machine.reset()
+            show(message: error.localizedDescription)
+            return
+        }
+
+        session += 1
+        let id = session
+        fed = 0
+        sessionOpen = false
+        active = transcriber
+        target = NSWorkspace.shared.frontmostApplication
+        monitor.listening = true
+        messageTask?.cancel()
+        levels = Array(repeating: 0, count: levels.count)
+        recordingStarted = .now
+        phase = .recording(handsFree: handsFree)
+        pill.show()
+
+        beginTask = Task { [weak self] in
+            do {
+                try await transcriber.begin()
+                guard let self, self.session == id else { return false }
+                self.sessionOpen = true
+                self.feed()
+                return true
+            } catch {
+                return false
+            }
+        }
+    }
+
+    /// Sends newly recorded audio to the transcriber once its session is open.
+    /// Until then, audio waits in the recorder.
+    private func feed() {
+        guard case .recording = phase, sessionOpen, let active else { return }
+        let new = recorder.samples(from: fed)
+        guard !new.isEmpty else { return }
+        fed += new.count
+        active.append(new)
+    }
+
+    private func push(level: Float) {
+        guard case .recording = phase else { return }
+        // Speech sits around 0.02–0.2 RMS; map to 0…1 on a rough log scale.
+        let db = 20 * log10(max(level, 1e-4))
+        let norm = Float(min(max((db + 55) / 45, 0), 1))
+        levels.removeFirst()
+        levels.append(norm)
+    }
+
+    func stopRecording() {
+        guard case .recording = phase, let transcriber = active else { return }
+        machine.reset()
+        recorder.stop()
+        monitor.listening = false
+        phase = .transcribing
+        let id = session
+        let duration = recorder.duration
+        let peak = recorder.peak
+        let target = self.target
+        let language = self.language
+
+        Task {
+            // Silence or a stray tap: nothing to type.
+            if duration < 0.3 || peak < 0.004 {
+                transcriber.cancel()
+                finish(id, message: "Didn't hear anything")
+                return
+            }
+            guard await beginTask?.value == true, session == id else {
+                transcriber.cancel()
+                finish(id, message: "Speech model isn't ready")
+                return
+            }
+            feedRemaining(to: transcriber)
+            let raw: String
+            do {
+                raw = try await withTimeout(.seconds(15)) { try await transcriber.finish() }
+            } catch {
+                transcriber.cancel()
+                finish(id, message: error.localizedDescription)
+                return
+            }
+            guard session == id else { return }
+            guard !raw.isEmpty else {
+                finish(id, message: "Didn't catch any words")
+                return
+            }
+
+            let hinglish = language == .hinglish || (language == .auto && LanguageGuess.isHinglish(raw))
+            var cleaned = TextCleaner.clean(raw)
+            if aiCleanup, !hinglish, let polished = await AICleaner.polish(cleaned) {
+                cleaned = polished
+            }
+            guard session == id, !cleaned.isEmpty else {
+                finish(id, message: "Didn't catch any words")
+                return
+            }
+
+            let outcome = await inserter.insert(cleaned)
+            lastRaw = raw
+            save(raw: raw, cleaned: cleaned, target: target, engine: transcriber.displayName, duration: duration)
+            finish(id, message: outcome.message)
+        }
+    }
+
+    private func feedRemaining(to transcriber: Transcriber) {
+        let new = recorder.samples(from: fed)
+        fed += new.count
+        transcriber.append(new)
+    }
+
+    func cancelRecording() {
+        guard case .recording = phase else {
+            if case .message = phase { return }
+            return
+        }
+        session += 1
+        machine.reset()
+        recorder.stop()
+        monitor.listening = false
+        active?.cancel()
+        active = nil
+        sessionOpen = false
+        phase = .idle
+        pill.hide()
+    }
+
+    private func finish(_ id: Int, message: String?) {
+        guard session == id else { return }
+        active = nil
+        sessionOpen = false
+        if let message {
+            show(message: message)
+        } else {
+            phase = .idle
+            pill.hide()
+        }
+    }
+
+    func show(message: String) {
+        phase = .message(message)
+        pill.show()
+        messageTask?.cancel()
+        messageTask = Task {
+            try? await Task.sleep(for: .seconds(2.8))
+            guard !Task.isCancelled, case .message = phase else { return }
+            phase = .idle
+            pill.hide()
+        }
+    }
+
+    // MARK: - History
+
+    private func save(raw: String, cleaned: String, target: NSRunningApplication?, engine: String, duration: Double) {
+        let record = DictationRecord(rawText: raw, cleanedText: cleaned,
+                                     appName: target?.localizedName ?? "Unknown app",
+                                     appBundleID: target?.bundleIdentifier,
+                                     engine: engine, duration: duration)
+        container.mainContext.insert(record)
+        try? container.mainContext.save()
+    }
+
+    func copyToClipboard(_ text: String) {
+        inserter.copy(text)
+    }
+}
+
+/// Runs `operation`, throwing `TranscriberError.timedOut` if it takes longer than `limit`.
+@MainActor
+func withTimeout<T: Sendable>(_ limit: Duration, _ operation: @escaping @MainActor () async throws -> T) async throws -> T {
+    try await withThrowingTaskGroup(of: T.self) { group in
+        group.addTask { @MainActor in try await operation() }
+        group.addTask {
+            try await Task.sleep(for: limit)
+            throw TranscriberError.timedOut
+        }
+        let first = try await group.next()!
+        group.cancelAll()
+        return first
+    }
+}

@@ -1,0 +1,10 @@
+// Default: ad-hoc signing, so anyone can build Bolo without an Apple account.
+// Ad-hoc builds get a new identity on every build, so macOS forgets the
+// Accessibility permission each time. To keep it, create Local.xcconfig
+// (git-ignored) next to this file with your own team, for example:
+//   CODE_SIGN_IDENTITY = Apple Development
+//   DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"

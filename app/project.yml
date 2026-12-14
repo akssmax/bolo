@@ -1,0 +1,71 @@
+name: Bolo
+options:
+  bundleIdPrefix: app.bolo
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  FluidAudio:
+    url: https://github.com/FluidInference/FluidAudio.git
+    exactVersion: 0.18.7
+targets:
+  Bolo:
+    type: application
+    platform: macOS
+    sources: [Bolo]
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    dependencies:
+      - package: FluidAudio
+    info:
+      path: Bolo/Info.plist
+      properties:
+        CFBundleDisplayName: Bolo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        NSMicrophoneUsageDescription: "Bolo listens only while you hold the dictation key, and turns your speech into text on this Mac. Audio never leaves your Mac."
+        NSSpeechRecognitionUsageDescription: "Bolo uses Apple's on-device speech recognition to turn what you say into text."
+    entitlements:
+      path: Bolo/Bolo.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.bolo.Bolo
+        ENABLE_HARDENED_RUNTIME: NO
+        GENERATE_INFOPLIST_FILE: NO
+  BoloTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [BoloTests]
+    configFiles:
+      Debug: Signing.xcconfig
+      Release: Signing.xcconfig
+    dependencies:
+      - target: Bolo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.bolo.BoloTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Bolo.app/Contents/MacOS/Bolo
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  Bolo:
+    build:
+      targets:
+        Bolo: all
+        BoloTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [BoloTests]
