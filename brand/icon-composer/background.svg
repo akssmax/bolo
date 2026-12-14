@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Bolo icon background">
+  <title>Bolo icon background</title>
+  <defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="337.92" y1="0" x2="686.08" y2="1024"><stop offset="0" stop-color="#13235e"/><stop offset="0.55" stop-color="#1d4f8f"/><stop offset="1" stop-color="#2a7fa8"/></linearGradient><radialGradient id="g2" gradientUnits="userSpaceOnUse" cx="122.88" cy="983.04" r="563.2"><stop offset="0" stop-color="#ff8a4c" stop-opacity="0.62"/><stop offset="1" stop-color="#ff8a4c" stop-opacity="0"/></radialGradient><radialGradient id="g3" gradientUnits="userSpaceOnUse" cx="942.08" cy="61.44" r="512"><stop offset="0" stop-color="#5fd6c8" stop-opacity="0.55"/><stop offset="1" stop-color="#5fd6c8" stop-opacity="0"/></radialGradient><radialGradient id="g4" gradientUnits="userSpaceOnUse" cx="798.72" cy="1024" r="460.8"><stop offset="0" stop-color="#8f6bff" stop-opacity="0.5"/><stop offset="1" stop-color="#8f6bff" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#g1)" d="M0 0L1024 0L1024 1024L0 1024Z"/>
+  <path fill="url(#g2)" d="M0 0L1024 0L1024 1024L0 1024Z"/>
+  <path fill="url(#g3)" d="M0 0L1024 0L1024 1024L0 1024Z"/>
+  <path fill="url(#g4)" d="M0 0L1024 0L1024 1024L0 1024Z"/>
+</svg>
