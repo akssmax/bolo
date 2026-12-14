@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding 6 – Download</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.glass{background:rgba(255,255,255,0.16);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,0.42);box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -1px 0 rgba(255,255,255,0.12),0 18px 50px rgba(8,14,40,0.35)}
+.glass-dark{background:rgba(22,26,44,0.42);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 24px 60px rgba(4,8,24,0.45)}
+a{color:#cfe3ff}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; color: #fff; background: #0f1d4a">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(160deg, #13235e 0%, #1d4f8f 55%, #2a7fa8 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 900px; height: 900px; left: -220px; top: 260px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ff8a4c 0%, rgba(255,138,76,0) 62%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 760px; height: 760px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #5fd6c8 0%, rgba(95,214,200,0) 60%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; left: 620px; top: 420px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #8f6bff 0%, rgba(143,107,255,0) 62%)"></div>
+  <div class="glass" style="position: absolute; left: 0; right: 0; top: 0; height: 34px; border-width: 0 0 1px 0; border-radius: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; box-sizing: border-box; font-size: 13.5px; box-shadow: none">
+    <div style="display: flex; gap: 20px; align-items: center">
+      <span style="font-weight: 700">Bolo</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+    </div>
+    <div style="display: flex; gap: 16px; align-items: center">
+      <span style="display: flex; align-items: center; justify-content: center; width: 30px; height: 24px; border-radius: 7px; "><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" role="img" aria-label="Bolo"><path d="M2 5v4M6 2v10M10 4v6M14 1v12"/></svg></span>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 4.5a10 10 0 0 1 14 0M3.5 7a6.5 6.5 0 0 1 9 0M6 9.4a3 3 0 0 1 4 0"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="#fff" stroke-width="1.3"/><rect x="2.5" y="2.5" width="14" height="7" rx="1.5" fill="#fff"/><path d="M24 4v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Mon 14 Dec  10:26</span>
+    </div>
+  </div>
+
+  <div class="glass-dark" style="position: absolute; left: 270px; top: 130px; width: 900px; height: 680px; border-radius: 30px; background: rgba(18,22,40,0.74); padding: 22px 36px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; font-size: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28c840"></span></div>
+      <div style="display: flex; align-items: center; gap: 6px" aria-label="Step 6 of 8"><span style="width: 8px; height: 8px; border-radius: 4px; background: #fff"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #fff"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #fff"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #fff"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #fff"></span><span style="width: 22px; height: 8px; border-radius: 4px; background: {{accent}}"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.28)"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.28)"></span></div>
+      <span style="width: 52px; text-align: right; color: rgba(255,255,255,0.75); font-size: 12.5px">6 of 8</span>
+    </div>
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700">Getting your speech models</h1>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: rgba(255,255,255,0.82)">They download once, then everything runs on this Mac.</p>
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px">
+  <div class="glass" style="border-radius: 16px; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3); padding: 14px 16px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #1f9d55; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span>
+    <div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">Parakeet v2 · English</div><div style="color: rgba(255,255,255,0.8); margin-top: 2px">480 MB · done in 21 s</div></div>
+    <div style="flex: none; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums"><span style="color: #7ee2a0">Ready</span></div>
+  </div>
+</div>
+  <div class="glass" style="border-radius: 16px; background: rgba(255,255,255,0.13); border-color: {{accent}}; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 0 0 1px {{accent}}; padding: 14px 16px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{accent}}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v10M4.5 8.5L9 13l4.5-4.5M3 15.5h12"/></svg></span>
+    <div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">Whisper Hindi2Hinglish · Hinglish</div><div style="color: rgba(255,255,255,0.8); margin-top: 2px">≈ 0.8 GB</div></div>
+    <div style="flex: none; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">44%</div>
+  </div><div style="margin-top: 10px"><div role="progressbar" aria-valuenow="44" aria-valuemin="0" aria-valuemax="100" aria-label="Download progress" style="height: 8px; border-radius: 4px; background: rgba(255,255,255,0.16); overflow: hidden"><div style="width: 44%; height: 100%; border-radius: 4px; background: {{accent}}"></div></div></div><div style="display: flex; justify-content: space-between; margin-top: 8px; color: rgba(255,255,255,0.82); font-size: 13px; font-variant-numeric: tabular-nums"><span>0.35 of 0.8 GB · 31 MB/s</span><span>about 15 s left</span></div>
+</div>
+  <div class="glass" style="border-radius: 16px; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.24); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3); padding: 14px 16px">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5l1.6 4.4 4.4 1.6-4.4 1.6L9 13.5l-1.6-4.4L3 7.5l4.4-1.6zM14.5 12.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span>
+    <div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 600">Qwen3.5-2B · Hinglish cleanup</div><div style="color: rgba(255,255,255,0.8); margin-top: 2px">≈ 1.1 GB · starts next</div></div>
+    <div style="flex: none; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums"><span style="color: rgba(255,255,255,0.8)">Waiting</span></div>
+  </div>
+</div>
+</div>
+<div style="margin-top: 14px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.08); line-height: 1.4">
+  <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#7ee2a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg><span>English cleanup uses Apple Intelligence, already on your Mac. Nothing to download.</span>
+</div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+      <span style="color: rgba(255,255,255,0.75)">English works now. Hinglish is ready in about a minute.</span>
+      <div style="display: flex; gap: 10px; flex: none"><a href="Onboarding-5-Shortcut.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 12px; text-decoration: none; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.35); color: #fff">Back</a><a href="Onboarding-7-Try-it.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 12px; text-decoration: none; box-sizing: border-box; background: rgba(255,255,255,0.94); color: #0b1433; font-weight: 600">Continue</a></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0a84ff","options":["#0a84ff","#ff7a45","#30d158","#bf5af2"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#0a84ff' };
+  }
+}
+</script>
+</body>
+</html>

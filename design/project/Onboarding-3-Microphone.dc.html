@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding 3 – Microphone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.glass{background:rgba(255,255,255,0.16);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,0.42);box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -1px 0 rgba(255,255,255,0.12),0 18px 50px rgba(8,14,40,0.35)}
+.glass-dark{background:rgba(22,26,44,0.42);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 24px 60px rgba(4,8,24,0.45)}
+a{color:#cfe3ff}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; color: #fff; background: #0f1d4a">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(160deg, #13235e 0%, #1d4f8f 55%, #2a7fa8 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 900px; height: 900px; left: -220px; top: 260px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ff8a4c 0%, rgba(255,138,76,0) 62%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 760px; height: 760px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #5fd6c8 0%, rgba(95,214,200,0) 60%)"></div>
+  <div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; left: 620px; top: 420px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #8f6bff 0%, rgba(143,107,255,0) 62%)"></div>
+  <div class="glass" style="position: absolute; left: 0; right: 0; top: 0; height: 34px; border-width: 0 0 1px 0; border-radius: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; box-sizing: border-box; font-size: 13.5px; box-shadow: none">
+    <div style="display: flex; gap: 20px; align-items: center">
+      <span style="font-weight: 700">Bolo</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+    </div>
+    <div style="display: flex; gap: 16px; align-items: center">
+      <span style="display: flex; align-items: center; justify-content: center; width: 30px; height: 24px; border-radius: 7px; "><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" role="img" aria-label="Bolo"><path d="M2 5v4M6 2v10M10 4v6M14 1v12"/></svg></span>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 4.5a10 10 0 0 1 14 0M3.5 7a6.5 6.5 0 0 1 9 0M6 9.4a3 3 0 0 1 4 0"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="#fff" stroke-width="1.3"/><rect x="2.5" y="2.5" width="14" height="7" rx="1.5" fill="#fff"/><path d="M24 4v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Mon 14 Dec  10:23</span>
+    </div>
+  </div>
+
+  <div class="glass-dark" style="position: absolute; left: 270px; top: 130px; width: 900px; height: 680px; border-radius: 30px; background: rgba(18,22,40,0.74); padding: 22px 36px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; font-size: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f57"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #febc2e"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28c840"></span></div>
+      <div style="display: flex; align-items: center; gap: 6px" aria-label="Step 3 of 8"><span style="width: 8px; height: 8px; border-radius: 4px; background: #fff"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #fff"></span><span style="width: 22px; height: 8px; border-radius: 4px; background: {{accent}}"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.28)"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.28)"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.28)"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.28)"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.28)"></span></div>
+      <span style="width: 52px; text-align: right; color: rgba(255,255,255,0.75); font-size: 12.5px">3 of 8</span>
+    </div>
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="flex: 1; display: flex; gap: 40px; align-items: center">
+  <div class="glass" style="width: 240px; height: 240px; flex: none; border-radius: 48px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.14)"><svg width="96" height="96" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2.5a2.5 2.5 0 0 1 5 0v5a2.5 2.5 0 0 1-5 0zM3.5 8a5.5 5.5 0 0 0 11 0M9 13.5V16"/></svg></div>
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 18px">
+    <h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700">Bolo needs your microphone</h1>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: rgba(255,255,255,0.82)">So it can hear you while you hold the key.</p>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+      <div style="display: flex; gap: 10px; align-items: flex-start; line-height: 1.45"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#7ee2a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg><span>Only listens while you hold fn, or after fn + Space.</span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start; line-height: 1.45"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#7ee2a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg><span>Audio is turned into text on this Mac, then thrown away.</span></div>
+      <div style="display: flex; gap: 10px; align-items: flex-start; line-height: 1.45"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#7ee2a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg><span>No recordings are kept unless you switch that on.</span></div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; margin-top: 6px">
+      <button style="height: 40px; padding: 0 14px; border-radius: 10px; font: inherit; flex: none; white-space: nowrap; border: 0; background: rgba(255,255,255,0.92); color: #0b1433; font-weight: 600">Allow microphone</button>
+      <span style="display: inline-flex; align-items: center; gap: 6px; color: #ffd27a; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ffd27a"></span>Not allowed yet</span>
+    </div>
+  </div>
+</div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+      <span style="color: rgba(255,255,255,0.75)">macOS will ask you to confirm.</span>
+      <div style="display: flex; gap: 10px; flex: none"><a href="Onboarding-2-How-you-speak.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 12px; text-decoration: none; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.35); color: #fff">Back</a><a href="Onboarding-4-Accessibility.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 12px; text-decoration: none; box-sizing: border-box; background: rgba(255,255,255,0.94); color: #0b1433; font-weight: 600">Continue</a></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0a84ff","options":["#0a84ff","#ff7a45","#30d158","#bf5af2"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#0a84ff' };
+  }
+}
+</script>
+</body>
+</html>
