@@ -1,5 +1,5 @@
 /* Models page: "Which models will I download?" picker (by language). */
-import { $, $$, initSeg } from "./util.js?v=202612150156";
+import { $, $$, initSeg } from "./util.js?v=202612150159";
 
 // [name, download MB, made by, source URL, memory while in use]. Memory is from bench/RESULTS.md
 // (M5, 16 GB); Apple's models run in macOS services, so their memory is outside Bolo's process.

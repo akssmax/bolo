@@ -1,6 +1,6 @@
 /* Hinglish page: before/after examples, cleaned live by the same JS cleaner as the home page. */
-import { $, $$, to } from "./util.js?v=202612150156";
-import { clean } from "./cleaner.js?v=202612150156";
+import { $, $$, to } from "./util.js?v=202612150159";
+import { clean } from "./cleaner.js?v=202612150159";
 
 const EXAMPLES = [
   "um kal ki sync 3 baje nahi nahi 4 baje kar do",

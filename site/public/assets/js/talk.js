@@ -1,8 +1,8 @@
 /* Hero demo: hold to talk. The speech is simulated (no microphone, no Web Speech API);
    the cleanup is real (cleaner.js). Hold the button (mouse, touch, Space/Enter, or fn where
    the browser reports it); let go to insert; Esc or a hold under 0.3 s cancels. */
-import { clean } from "./cleaner.js?v=202612150156";
-import { $, $$, motion, reduced } from "./util.js?v=202612150156";
+import { clean } from "./cleaner.js?v=202612150159";
+import { $, $$, motion, reduced } from "./util.js?v=202612150159";
 
 const SCRIPTS = [
   { app: "Messages", to: "Team", raw: "um can we move the sync to 3 pm, actually 4 pm, and uh send the deck to Riya question mark" },

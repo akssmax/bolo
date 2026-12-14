@@ -1,7 +1,7 @@
 /* Home features: tabbed mini-demos of the dictionary, learning from fixes, snippets, command
    mode, paste last and the accent colour. All client-side; nothing is sent anywhere. */
-import { clean } from "./cleaner.js?v=202612150156";
-import { $, $$, to, reduced } from "./util.js?v=202612150156";
+import { clean } from "./cleaner.js?v=202612150159";
+import { $, $$, to, reduced } from "./util.js?v=202612150159";
 
 const pop = (el) => to(el, { opacity: [0.2, 1], y: [6, 0] }, { type: "spring", stiffness: 380, damping: 28 });
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
