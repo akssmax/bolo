@@ -2,7 +2,7 @@
 
 Bolo needs macOS 26 or later on an Apple silicon Mac.
 
-1. Download `Bolo-<version>.dmg` from the Releases page.
+1. Download `Bolo-<version>.dmg` from [Releases](https://github.com/akssmax/bolo/releases).
 2. Open it and drag **Bolo** into **Applications**.
 3. Open Bolo from Applications. The first time, macOS stops it (see below).
 
@@ -67,9 +67,9 @@ app/scripts/make-signing-cert.sh   # once: creates the "Bolo Self-Signed" identi
 app/scripts/release.sh 0.1.0       # builds, signs, packages dist/Bolo-0.1.0.dmg and updates dist/appcast.xml
 ```
 
-`release.sh` uploads nothing. It needs the Sparkle EdDSA private key in your login keychain (run Sparkle's `generate_keys` once; it's in `app/build/SourcePackages/artifacts/sparkle/Sparkle/bin/`). Before the first public release, replace the placeholders:
+`release.sh` uploads nothing. It needs the Sparkle EdDSA private key in your login keychain (run Sparkle's `generate_keys` once; it's in `app/build/SourcePackages/artifacts/sparkle/Sparkle/bin/`). Before the first public release, replace the placeholder:
 
 - `BOLO_APPCAST_URL` in `app/project.yml` (`https://REPLACE_DOMAIN/appcast.xml`): where the app looks for updates.
-- `DOWNLOAD_BASE` in `app/scripts/release.sh` (`https://github.com/REPLACE_ORG/bolo/releases/download`): where the DMGs are hosted.
+- `DOWNLOAD_BASE` in `app/scripts/release.sh` (`https://github.com/akssmax/bolo/releases/download`): where the DMGs are hosted.
 
 Releases are signed with a self-signed certificate. Keep the backup in `.secrets/` (git-ignored) safe: if you lose it, users have to grant permissions again after the next update.

@@ -7,7 +7,7 @@
 #
 # Environment overrides (mainly for testing updates locally):
 #   APPCAST_URL    SUFeedURL baked into the app   (default: BOLO_APPCAST_URL from project.yml)
-#   DOWNLOAD_BASE  where the DMGs will be hosted  (default: https://github.com/REPLACE_ORG/bolo/releases/download)
+#   DOWNLOAD_BASE  where the DMGs will be hosted  (default: https://github.com/akssmax/bolo/releases/download)
 #                  the enclosure URL is $DOWNLOAD_BASE/v<version>/Bolo-<version>.dmg,
 #                  or $DOWNLOAD_BASE/Bolo-<version>.dmg when FLAT_DOWNLOADS=1
 #   DIST           output folder                   (default: <repo>/dist)
@@ -18,7 +18,7 @@ APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="$(cd "$APP_DIR/.." && pwd)"
 DIST="${DIST:-$REPO/dist}"
 IDENTITY="Bolo Self-Signed"
-DOWNLOAD_BASE="${DOWNLOAD_BASE:-https://github.com/REPLACE_ORG/bolo/releases/download}"
+DOWNLOAD_BASE="${DOWNLOAD_BASE:-https://github.com/akssmax/bolo/releases/download}"
 BRAND="$REPO/brand"
 
 VERSION="${1:-$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$APP_DIR/project.yml" | head -1)}"
