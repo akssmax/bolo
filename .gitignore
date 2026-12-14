@@ -1,0 +1,12 @@
+# Signing keys, certificate backups and other secrets: never commit
+.secrets/
+*.p12
+*.pem
+*.key
+
+# Release output
+dist/
+*.dmg
+
+# macOS
+.DS_Store
