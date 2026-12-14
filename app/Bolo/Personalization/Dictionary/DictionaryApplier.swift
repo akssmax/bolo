@@ -267,8 +267,15 @@ enum DictionaryApplier {
                 let longer = max(letters.count, target.letters.count)
                 let lengthGap = abs(letters.count - target.letters.count)
                 guard Double(lengthGap) <= max(2, Double(longer) * 0.35) else { continue }
-                // Plurals and possessives of a dictionary word are left alone ("Parakeets").
-                if letters.count > target.letters.count, letters.starts(with: target.letters) { continue }
+                // A dictionary word with letters after it: plurals and possessives are left alone
+                // ("Parakeets"), and so are longer words ("Priyanka" for "Priya"). One stray
+                // trailing letter on a longer word is a mishearing ("Zerodhar" for "Zerodha").
+                if letters.count > target.letters.count, letters.starts(with: target.letters) {
+                    let extra = letters[target.letters.count...]
+                    let plural = extra.elementsEqual("s".unicodeScalars.map(\.value))
+                        || extra.elementsEqual("es".unicodeScalars.map(\.value))
+                    guard !plural, extra.count == 1, target.letters.count >= 6 else { continue }
+                }
                 let sameSound = soundMask == target.soundMask && sound == target.sound
                 var needed = sameSound ? options.fuzzySimilarityWithSameSound : options.fuzzySimilarity
                 if !single, !sameSound { needed = max(needed, 0.85) }

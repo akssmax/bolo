@@ -103,6 +103,16 @@ final class DictionaryApplierTests: XCTestCase {
         XCTAssertEqual(fix("two parakeets on a branch"), "two parakeets on a branch")
     }
 
+    func testStrayTrailingLetterIsFixed() {
+        let entries = [DictionaryEntry(phrase: "Zerodha"), DictionaryEntry(phrase: "Priya"), DictionaryEntry(phrase: "Nova")]
+        XCTAssertEqual(DictionaryApplier.apply("Move the Zerodhar dashboard", entries: entries), "Move the Zerodha dashboard")
+        // Plurals, possessives, longer names and short words stay.
+        XCTAssertEqual(DictionaryApplier.apply("two Zerodhas and Zerodha's app", entries: entries), "two Zerodhas and Zerodha's app")
+        XCTAssertEqual(DictionaryApplier.apply("ask Priyanka", entries: entries), "ask Priyanka")
+        XCTAssertEqual(DictionaryApplier.apply("ask Novak", entries: entries), "ask Novak")
+        XCTAssertEqual(DictionaryApplier.apply("the Zerodhaxyz build", entries: entries), "the Zerodhaxyz build")
+    }
+
     func testNoEntriesNoChange() {
         XCTAssertEqual(DictionaryApplier.apply("deploy the kubernets config", entries: []), "deploy the kubernets config")
     }
