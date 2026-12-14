@@ -11,7 +11,6 @@
     "html_handling": "drop-trailing-slash",
     // Unknown paths get public/404.html with a 404 status.
     "not_found_handling": "404-page"
-  }
-  // TODO(launch): attach the custom domain, either in the dashboard or here:
-  // "routes": [{ "pattern": "REPLACE_DOMAIN", "custom_domain": true }]
+  },
+  "routes": [{ "pattern": "bolo.akshaysaini.xyz", "custom_domain": true }]
 }

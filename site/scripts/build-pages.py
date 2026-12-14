@@ -26,7 +26,7 @@ import subprocess
 SITE = pathlib.Path(__file__).resolve().parent.parent
 SRC = SITE / "src" / "pages"
 PUB = SITE / "public"
-DOMAIN = "https://REPLACE_DOMAIN"  # TODO(launch): the production domain (also in robots.txt)
+DOMAIN = "https://bolo.akshaysaini.xyz"  # the production domain (also in robots.txt and wrangler.jsonc)
 GITHUB = "https://github.com/akssmax/bolo"  # TODO(launch): keep in sync with assets/js/config.js
 TODAY = datetime.date.today().isoformat()
 V = "?v=000000000000"  # replaced by bump-assets.sh at the end

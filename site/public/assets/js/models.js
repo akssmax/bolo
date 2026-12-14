@@ -1,5 +1,5 @@
 /* Models page: "Which models will I download?" picker (language x macOS version). */
-import { $, $$, initSeg } from "./util.js?v=202612150141";
+import { $, $$, initSeg } from "./util.js?v=202612150142";
 
 // Sizes in MB. Hinglish on macOS 27: Apple Speech's Hindi model writes Roman-script Hinglish there,
 // so Whisper Apex becomes optional. TODO(confirm) before launch, together with the app's defaults.
