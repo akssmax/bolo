@@ -316,7 +316,7 @@ Blockers: none</textarea></label>
             <button type="button" role="tab" aria-selected="true" data-engine="hi">Bolo Hinglish mode</button>
           </div>
           <div class="style-out hinglish-out" role="tabpanel" aria-live="polite" data-engine-out>Kya kar rahe ho bhai, kal milte hain?</div>
-          <p class="fine">Illustration, not real model output. Hinglish runs on Apple’s built-in speech recognition, with nothing to download; a dedicated Bolo Hinglish model is planned. <a href="/hinglish">More on Hinglish →</a></p>
+          <p class="fine">Illustration, not real model output. Hinglish runs on Apple’s built-in speech recognition, with nothing to download. <a href="/hinglish">More on Hinglish →</a></p>
                 </div>
 
         <!-- Accent -->
@@ -461,7 +461,6 @@ Blockers: none</textarea></label>
           <li data-langs="en in"><div><h3>Parakeet v2</h3><p>NVIDIA’s Parakeet, run through FluidAudio on the Neural Engine. English.</p></div><span class="size">about 480 MB</span></li>
           <li data-langs="en in"><div><h3>Apple Speech</h3><p>The speech recognition built into macOS. English.</p></div><span class="size">Built in</span></li>
           <li data-langs="hi"><div><h3>Apple Speech</h3><p>The speech recognition built into macOS. Next, its Hindi recogniser, which writes Hinglish in Roman script.</p></div><span class="size">Built in</span></li>
-          <li data-langs="hi" class="soon"><div><h3>Bolo Hinglish <span class="tag-soon">Coming soon</span></h3><p>A dedicated Roman-script Hinglish model, made for Bolo.</p></div><span class="size">To be announced</span></li>
         </ul>
       </div>
       <p class="more-link" data-reveal><a href="/models">Every model, with sizes and licences →</a></p>
@@ -477,7 +476,7 @@ Blockers: none</textarea></label>
         <details class="glass" data-reveal><summary>Does it work offline?</summary><div class="answer"><p>Yes. Once a speech model is on your Mac, dictation and cleanup work with no internet connection. Apple Speech is built into macOS, so it needs no download.</p></div></details>
         <details class="glass" data-reveal><summary>Which Macs does it run on?</summary><div class="answer"><p>Any Mac with Apple silicon running macOS 26 or later. Intel Macs aren’t supported.</p></div></details>
         <details class="glass" data-reveal><summary>Is there a Windows version?</summary><div class="answer"><p>Not yet. Bolo is a native Mac app today. Windows and web versions are planned for later. Star the project on GitHub to follow along.</p></div></details>
-        <details class="glass" data-reveal><summary>What languages does it understand?</summary><div class="answer"><p>US, British and Indian English, plus Hinglish: Hindi and English mixed, written in Roman script the way people type it (“kal ki sync 4 baje kar do”). Hinglish uses Apple’s built-in speech recognition, with nothing to download, and a dedicated Bolo Hinglish model is planned.</p></div></details>
+        <details class="glass" data-reveal><summary>What languages does it understand?</summary><div class="answer"><p>US, British and Indian English, plus Hinglish: Hindi and English mixed, written in Roman script the way people type it (“kal ki sync 4 baje kar do”). Hinglish uses Apple’s built-in speech recognition, with nothing to download.</p></div></details>
         <details class="glass" data-reveal><summary>How is it different from Apple Dictation?</summary><div class="answer"><p>Bolo is built around push-to-talk: hold <kbd>fn</kbd> in any app, let go, and the text is pasted at your cursor. On top of recognition it cleans up what you said: it removes fillers, handles corrections like “scratch that” and “nahi”, and fixes punctuation.</p><p>It also supports Hinglish in Roman script, and lets you choose the speech model, including Apple’s own built-in speech.</p></div></details>
         <details class="glass" data-reveal><summary>Is my data stored anywhere?</summary><div class="answer"><p>Not by us. Bolo has no servers and no account, so your audio and text are never sent anywhere. Everything is processed on your Mac. When Bolo pastes text, it restores your clipboard afterwards.</p></div></details>
         <details class="glass" data-reveal><summary>Why does macOS ask me to confirm when I first open it?</summary><div class="answer"><p>Bolo is free and open source, but it isn’t notarised by Apple yet. Notarisation needs a paid Apple developer membership, so for now macOS asks you to confirm once that you want to open an app from the internet. After that it opens like any other app.</p><p><a href="/install">See the steps, with pictures</a>. You can also read every line of the code on GitHub, or build it yourself.</p></div></details>

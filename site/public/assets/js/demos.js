@@ -1,7 +1,7 @@
 /* Section demos: cleanup playground, per-app styles, Hinglish comparison,
    privacy network panel, model picker. All client-side; nothing is sent anywhere. */
-import { clean, diffWords } from "./cleaner.js?v=202612150201";
-import { $, $$, motion, reduced, to, initSeg } from "./util.js?v=202612150201";
+import { clean, diffWords } from "./cleaner.js?v=202612150211";
+import { $, $$, motion, reduced, to, initSeg } from "./util.js?v=202612150211";
 
 const pop = (el) => to(el, { opacity: [0.2, 1], y: [6, 0] }, { type: "spring", stiffness: 380, damping: 28 });
 
@@ -117,7 +117,7 @@ export function initNet() {
 const SUMMARY = {
   en: "For English, Bolo runs Parakeet v2 (about 480 MB) or Apple’s built-in speech.",
   in: "For Indian English, Bolo runs Parakeet v2 (about 480 MB) or Apple’s built-in speech.",
-  hi: "For Hinglish, Bolo uses Apple’s built-in speech recognition, so there’s nothing to download. A dedicated Bolo Hinglish model is planned.",
+  hi: "For Hinglish, Bolo uses Apple’s built-in speech recognition, so there’s nothing to download.",
 };
 export function initModels() {
   const root = $("[data-models]");
