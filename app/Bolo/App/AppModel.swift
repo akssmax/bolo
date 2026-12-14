@@ -139,7 +139,7 @@ final class AppModel {
     @ObservationIgnored private var session = 0
     @ObservationIgnored private var target: NSRunningApplication?
     @ObservationIgnored private var messageTask: Task<Void, Never>?
-    @ObservationIgnored private var pollTimer: Timer?
+    @ObservationIgnored private var poller: ActivityPoller?
     @ObservationIgnored lazy var pill = PillController(model: self)
 
     private init() {
@@ -179,13 +179,18 @@ final class AppModel {
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.push(level: level) } }
         }
         refreshPermissions()
-        // Poll permissions so the onboarding window and hotkey react as soon as they're granted.
-        pollTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated {
+        // Poll permissions so the onboarding window and hotkey react as soon as they're granted,
+        // and the memory readout while a window shows it. Nothing runs at idle once set up.
+        poller = ActivityPoller(
+            needsPolling: { [weak self] in
+                guard let self else { return false }
+                return micStatus != .granted || accessibilityStatus != .granted || !hotkeyActive
+            },
+            tick: { [weak self] in
                 self?.refreshPermissions()
                 self?.refreshMemory()
-            }
-        }
+            })
+        poller?.start()
         prepareApple()
         prepareHinglishIfNeeded()
         if englishEngine == .parakeet || ParakeetTranscriber.isDownloaded {
@@ -197,16 +202,20 @@ final class AppModel {
     }
 
     func refreshPermissions() {
-        micStatus = Permissions.microphone
-        accessibilityStatus = Permissions.accessibility
+        // Only assign on change: every assignment re-renders the views that read it.
+        let mic = Permissions.microphone, ax = Permissions.accessibility
+        if mic != micStatus { micStatus = mic }
+        if ax != accessibilityStatus { accessibilityStatus = ax }
         if accessibilityStatus == .granted, !monitor.isRunning {
             hotkeyActive = monitor.start()
         }
     }
 
     func refreshMemory() {
-        appMemory = MemoryUsage.current()
-        appleServiceMemory = MemoryUsage.appleSpeechService()
+        let app = MemoryUsage.current(), service = MemoryUsage.appleSpeechService()
+        // Activity Monitor resolution (1 MB): smaller changes would only cause re-renders.
+        if app.map({ $0 >> 20 }) != appMemory.map({ $0 >> 20 }) { appMemory = app }
+        if service >> 20 != appleServiceMemory >> 20 { appleServiceMemory = service }
     }
 
     func finishOnboarding() {
