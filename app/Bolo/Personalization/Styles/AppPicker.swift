@@ -99,7 +99,7 @@ struct AppIconView: View {
                 .overlay {
                     Text(name.prefix(1).uppercased())
                         .font(.system(size: size * 0.46, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.boloAccent.readableGlyph)
                 }
                 .accessibilityHidden(true)
         }

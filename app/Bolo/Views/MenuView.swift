@@ -144,7 +144,7 @@ struct MenuView: View {
             } label: {
                 Text("Set up").frame(maxWidth: .infinity)
             }
-            .buttonStyle(.glassProminent)
+            .boloProminentButton()
             .controlSize(.large)
         }
         .padding(14)

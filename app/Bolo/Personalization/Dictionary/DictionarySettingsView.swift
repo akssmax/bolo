@@ -86,7 +86,7 @@ struct DictionarySettingsView: View {
                     .focused($phraseFocused)
                 field("Sounds like (optional)", text: $newSoundsLike, prompt: "e.g. cooper netties")
                 Button("Add word", action: add)
-                    .buttonStyle(.glassProminent)
+                    .boloProminentButton()
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
                     .disabled(newPhrase.trimmingCharacters(in: .whitespaces).isEmpty)

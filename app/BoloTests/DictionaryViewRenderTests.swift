@@ -47,7 +47,31 @@ final class DictionaryViewRenderTests: XCTestCase {
     }
 
     func testRenderAccentPicker() throws {
-        try render(Form { SettingsCard("Appearance") { SettingsRow("Accent colour", icon: "paintpalette.fill") { AccentThemePicker() } } }
-            .formStyle(.grouped), size: CGSize(width: 560, height: 140), name: "accent-picker.png")
+        let store = AccentTheme.store
+        let saved = (store.theme, store.customHex)
+        defer { store.theme = saved.0; store.customHex = saved.1 }
+        for (theme, dark) in [(AccentTheme.blue, false), (.blue, true), (.teal, false), (.violet, true)] {
+            store.theme = theme
+            let page = Form {
+                SettingsCard("Appearance") {
+                    SettingsRow("Accent colour", icon: "paintpalette.fill") { AccentThemePicker() }
+                    SettingsRow("Use system accent colour", icon: "macwindow", iconTint: .gray) {
+                        Toggle("", isOn: .constant(false)).toggleStyle(.switch).labelsHidden()
+                    }
+                }
+                SettingsCard("Preview") {
+                    HStack {
+                        Toggle("", isOn: .constant(true)).toggleStyle(.switch).labelsHidden()
+                        Button("Add word") {}.boloProminentButton()
+                        Link("A link", destination: URL(string: "https://example.com")!)
+                        LevelMeter(levels: [0.2, 0.6, 0.9, 0.4, 0.7, 0.3, 0.5]).frame(width: 60, height: 34)
+                    }
+                }
+            }
+            .formStyle(.grouped)
+            .boloTint()
+            try render(page, size: CGSize(width: 620, height: 280),
+                       name: "accent-\(theme.rawValue)-\(dark ? "dark" : "light").png", dark: dark)
+        }
     }
 }

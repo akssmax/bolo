@@ -172,7 +172,7 @@ struct SnippetsSettingsView: View {
                 }
                 Spacer()
                 Button("Save") { save() }
-                    .buttonStyle(.glassProminent)
+                    .boloProminentButton()
                     .keyboardShortcut("s", modifiers: .command)
                     .disabled(draft.cue.trimmingCharacters(in: .whitespaces).isEmpty || draft.text.isEmpty || !isDirty)
             }

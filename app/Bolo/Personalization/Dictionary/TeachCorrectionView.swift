@@ -48,7 +48,7 @@ struct TeachCorrectionView: View {
                 .font(.caption)
                 Spacer()
                 Button("Teach Bolo", action: teach)
-                    .buttonStyle(.glassProminent)
+                    .boloProminentButton()
                     .disabled(heard.trimmingCharacters(in: .whitespaces).isEmpty || write.trimmingCharacters(in: .whitespaces).isEmpty)
             }
         }

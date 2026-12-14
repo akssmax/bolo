@@ -91,7 +91,7 @@ struct OnboardingView: View {
                 } label: {
                     Text("Done").padding(.horizontal, 10)
                 }
-                .buttonStyle(.glassProminent)
+                .boloProminentButton()
                 .controlSize(.large)
                 .keyboardShortcut(.defaultAction)
             }
@@ -177,7 +177,7 @@ struct PermissionRow: View {
             Spacer()
             if status != .granted {
                 Button(status == .notAsked && title == "Microphone" ? "Allow" : "Open System Settings", action: action)
-                    .buttonStyle(.glassProminent)
+                    .boloProminentButton()
             }
         }
     }

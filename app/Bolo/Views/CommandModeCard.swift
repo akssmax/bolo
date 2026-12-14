@@ -180,7 +180,7 @@ struct CommandModeCard: View {
     private var buttons: some View {
         HStack(spacing: 8) {
             Button("Replace") { model.onReplace() }
-                .buttonStyle(.glassProminent)
+                .boloProminentButton()
             Button("Copy") { model.onCopy() }
                 .buttonStyle(.glass)
             Button("Try again") { model.onTryAgain() }

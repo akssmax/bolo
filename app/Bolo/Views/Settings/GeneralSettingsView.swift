@@ -76,9 +76,15 @@ struct GeneralSettingsView: View {
             }
         }
 
-        SettingsCard("Appearance", footer: "Used for switches, buttons and highlights in Bolo's windows, menu and pill.") {
+        SettingsCard("Appearance", footer: "Used for switches, buttons, highlights and the pill's waveform. Type a hex value or click the rainbow for any colour.") {
             SettingsRow("Accent colour", icon: "paintpalette.fill", iconTint: .boloAccent) {
                 AccentThemePicker()
+            }
+            SettingsRow("Use system accent colour", subtitle: "Follow the colour chosen in System Settings › Appearance.",
+                        icon: "macwindow", iconTint: .gray) {
+                Toggle("Use system accent colour", isOn: Bindable(AccentTheme.store).usesSystemAccent)
+                    .labelsHidden()
+                    .toggleStyle(.switch)
             }
         }
 

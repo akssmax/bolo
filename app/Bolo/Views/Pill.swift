@@ -153,7 +153,7 @@ private struct RecordingPill: View {
                     .font(.system(size: 15, weight: .bold))
                     .frame(width: 44, height: 44)
             }
-            .buttonStyle(.glassProminent)
+            .boloProminentButton()
             .buttonBorderShape(.circle)
             .accessibilityLabel("Stop and insert")
         }
@@ -234,7 +234,7 @@ struct LevelMeter: View {
         HStack(alignment: .center, spacing: 3) {
             ForEach(levels.indices, id: \.self) { i in
                 Capsule()
-                    .fill(.primary)
+                    .fill(Color.boloAccent)
                     .frame(width: 4, height: 4 + CGFloat(levels[i]) * 26)
             }
         }

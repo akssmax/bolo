@@ -108,11 +108,11 @@ struct HistorySettingsView: View {
                         .padding(.horizontal, 12)
                         .padding(.vertical, 9)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(isSelected ? Color.accentColor.opacity(0.18) : .clear,
+                        .background(isSelected ? Color.boloAccent.opacity(0.18) : .clear,
                                     in: .rect(cornerRadius: 8))
                         .overlay {
                             if isSelected {
-                                RoundedRectangle(cornerRadius: 8).strokeBorder(Color.accentColor.opacity(0.5))
+                                RoundedRectangle(cornerRadius: 8).strokeBorder(Color.boloAccent.opacity(0.5))
                             }
                         }
                         .contentShape(Rectangle())

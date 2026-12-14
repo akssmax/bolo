@@ -116,7 +116,7 @@ struct IconTile: View {
     var body: some View {
         Image(systemName: symbol)
             .font(.system(size: size * 0.52, weight: .semibold))
-            .foregroundStyle(.white)
+            .foregroundStyle(tint.readableGlyph)
             .frame(width: size, height: size)
             .background(tint.gradient, in: .rect(cornerRadius: size * 0.26))
             .accessibilityHidden(true)
