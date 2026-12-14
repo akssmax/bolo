@@ -158,6 +158,10 @@ struct HotkeyMachine {
         switch state {
         case .holding, .holdingLocked, .stopping:
             state = .suppressed // the key is still down
+        case .afterTap:
+            // A discarded short tap: AppModel cancels the throwaway recording and calls
+            // reset(). Keep waiting for the second tap, or double-tap could never start.
+            break
         default:
             state = .idle
         }

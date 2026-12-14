@@ -31,6 +31,22 @@ final class HotkeyMachineTests: XCTestCase {
         XCTAssertEqual(m.state, .idle)
     }
 
+    /// AppModel cancels the throwaway recording after the first tap and calls reset().
+    /// That must not forget the tap, or double-tap never reaches hands-free.
+    func testDoubleTapSurvivesResetAfterDiscardedTap() {
+        var m = HotkeyMachine()
+        XCTAssertEqual(m.handle(.down(0)), .start)
+        XCTAssertEqual(m.handle(.up(0.1)), .discardTap)
+        m.reset()
+        XCTAssertEqual(m.handle(.down(0.3)), .startHandsFree)
+        XCTAssertEqual(m.handle(.up(0.4)), .none)
+        XCTAssertTrue(m.isHandsFree)
+        XCTAssertEqual(m.handle(.down(4)), .stop)
+        m.reset() // stopRecording() resets while the key is still down
+        XCTAssertEqual(m.handle(.up(4.1)), .none)
+        XCTAssertEqual(m.state, .idle)
+    }
+
     func testSlowSecondTapIsANewHold() {
         var m = HotkeyMachine()
         _ = m.handle(.down(0))
