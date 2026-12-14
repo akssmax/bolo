@@ -305,7 +305,7 @@ def model_card(ic, name, badges, desc, size, speed_n, speed_label, button, selec
     if dashed:
         style = "border-radius: 16px; border: 1px dashed rgba(255,255,255,0.35); background: rgba(255,255,255,0.04)"
     tbg = ACC if selected else "rgba(255,255,255,0.16)"
-    return f"""<div {cls}style="{style}; padding: 12px 14px; display: flex; align-items: center; gap: 14px">
+    return f"""<div {cls}style="{style}; padding: 10px 14px; display: flex; align-items: center; gap: 14px">
   {tile(ic, 40, tbg)}
   <div style="flex: 1; min-width: 0">
     <div style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600">{name} {" ".join(badges)}</div>
@@ -325,12 +325,13 @@ def s_models():
                    "English (US, UK, India). Comes with macOS 26.", "System", 4, "Very fast", btn("Use", "ghost")),
         model_card(I["language"], "Whisper Hindi2Hinglish Apex", [badge("Installed", "green"), badge("Hinglish")],
                    "Types Hindi–English mix in Roman script.", "≈ 0.8 GB", 3, "Fast", btn("Delete", "ghost")),
+        model_card(I["spark"], "Bolo Hinglish", [badge("Coming soon", "orange")],
+                   "Our own Roman-script model: “kya scene hai”.", "—", 0, "In training", "", dashed=True),
         model_card(I["globe"], "Whisper small", [badge("Fallback")],
                    "Older Macs, or when the others can't load.", "216 MB", 3, "Fast", btn("Download")),
     ])
     which = group(
-        row("English", popup("Parakeet v2", 200), first=True),
-        row("Hinglish", popup("Whisper Hindi2Hinglish", 200)),
+        row("English", f'<span style="display: flex; align-items: center; gap: 18px">{popup("Parakeet v2", 170)}<span>Hinglish</span>{popup("Whisper Hindi2Hinglish", 220)}</span>', first=True),
     )
     clean = group(
         row("English cleanup", popup("Apple Intelligence (built in)", 240), "Apple's on-device model. No download.", first=True),
