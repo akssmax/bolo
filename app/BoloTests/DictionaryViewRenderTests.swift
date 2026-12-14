@@ -74,4 +74,14 @@ final class DictionaryViewRenderTests: XCTestCase {
                        name: "accent-\(theme.rawValue)-\(dark ? "dark" : "light").png", dark: dark)
         }
     }
+
+    func testRenderPrivacyAboutModels() throws {
+        let model = AppModel.shared
+        for (name, view) in [("privacy", AnyView(SettingsPage { PrivacySettingsView() })),
+                             ("about", AnyView(SettingsPage { AboutSettingsView() })),
+                             ("models", AnyView(SettingsPage { ModelsSettingsView() }))] {
+            try render(view.environment(model).modelContainer(model.container).boloTint(),
+                       size: CGSize(width: 640, height: 900), name: "settings-\(name).png", dark: false)
+        }
+    }
 }

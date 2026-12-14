@@ -95,8 +95,8 @@ private struct SettingsDetail: View {
         case .languageStyle: LanguageStyleSectionView()
         case .dictionary: DictionarySectionView()
         case .snippets: SnippetsSectionView()
-        case .privacy: SettingsPage { PrivacyPlaceholderView() }
-        case .about: SettingsPage { AboutPlaceholderView() }
+        case .privacy: SettingsPage { PrivacySettingsView() }
+        case .about: SettingsPage { AboutSettingsView() }
         }
     }
 }

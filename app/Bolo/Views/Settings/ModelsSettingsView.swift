@@ -9,12 +9,20 @@ struct ModelsSettingsView: View {
         SettingsCard("Speech recognition") {
             ParakeetRow()
             AppleSpeechCard()
-            ModelCard(name: "Bolo Hinglish",
-                      detail: "Our own Roman-script model: “kya scene hai”. Until then Hinglish uses Apple Speech (English, India).",
-                      icon: "sparkles",
-                      pills: [("Coming soon", .brand)],
-                      size: "—") {
-                Text("In training").font(.system(size: 12)).foregroundStyle(.secondary)
+            ModelCard(name: "Dictionary boost for Parakeet",
+                      detail: "Optional. Checks your dictionary words against the audio for Parakeet. Adds about 0.1 s and 80 MB while on.",
+                      icon: "book.closed",
+                      pills: model.parakeetVocabularyDownloaded ? [("Installed", .good)] : [("Optional", .neutral)],
+                      size: "98 MB") {
+                if model.parakeetVocabularyDownloaded {
+                    Toggle("Use my dictionary with Parakeet", isOn: $model.useDictionaryWithParakeet)
+                        .toggleStyle(.switch)
+                        .labelsHidden()
+                } else if let progress = model.parakeetVocabularyProgress {
+                    ProgressView(value: progress).frame(width: 90)
+                } else {
+                    Button("Download") { model.downloadParakeetVocabularyModel() }
+                }
             }
         }
 
@@ -30,7 +38,7 @@ struct ModelsSettingsView: View {
                     Text("Apple Speech").foregroundStyle(.secondary)
                 }
             }
-            SettingsRow("Hinglish", icon: "character.bubble", iconTint: .orange) {
+            SettingsRow("Hinglish", subtitle: "On this Mac, nothing to download.", icon: "character.bubble", iconTint: .orange) {
                 Text("Apple Speech · English (India)").foregroundStyle(.secondary)
             }
         }
