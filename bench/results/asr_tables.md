@@ -1,6 +1,6 @@
 ### US English (LibriSpeech test-clean) — 40 clips, 5.0 min
 
-| Model | WER | × real time | End-of-audio → text | Peak RAM (RSS) | Footprint | Load (warm) |
+| Model | WER | × real time | End-of-audio → text | Peak RAM (RSS) | Footprint | Load (this run) |
 |---|---:|---:|---:|---:|---:|---:|
 | parakeet-v2 | 1.1% | 152× | 0.06 s | 475 MB | 75 MB | 12.29 s |
 | apple-en-US | 1.2% | 66× | 0.18 s | 100 MB | – | 0.05 s |
@@ -10,7 +10,7 @@
 
 ### British English (VCTK, England accents) — 40 clips, 2.96 min
 
-| Model | WER | × real time | End-of-audio → text | Peak RAM (RSS) | Footprint | Load (warm) |
+| Model | WER | × real time | End-of-audio → text | Peak RAM (RSS) | Footprint | Load (this run) |
 |---|---:|---:|---:|---:|---:|---:|
 | parakeet-v2 | 0.4% | 106× | – | 503 MB | 65 MB | 13.17 s |
 | whisper-turbo-632 | 0.4% | 9× | – | 730 MB | 290 MB | 136.85 s |
@@ -20,7 +20,7 @@
 
 ### Indian English (Svarah) — 40 clips, 4.58 min
 
-| Model | WER | × real time | End-of-audio → text | Peak RAM (RSS) | Footprint | Load (warm) |
+| Model | WER | × real time | End-of-audio → text | Peak RAM (RSS) | Footprint | Load (this run) |
 |---|---:|---:|---:|---:|---:|---:|
 | parakeet-v2 | 6.2% | 150× | 0.06 s | 99 MB | 68 MB | 0.12 s |
 | whisper-turbo-632 | 7.7% | 13× | 0.71 s | 730 MB | 310 MB | 129.79 s |

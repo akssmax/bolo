@@ -93,7 +93,7 @@ def main():
             md.append("| Model | WER (romanised) | WER (loose) | CER | Devanagari out | × real time | End-of-audio → text | Peak RAM (RSS) |")
             md.append("|---|---:|---:|---:|---:|---:|---:|---:|")
         else:
-            md.append("| Model | WER | × real time | End-of-audio → text | Peak RAM (RSS) | Footprint | Load (warm) |")
+            md.append("| Model | WER | × real time | End-of-audio → text | Peak RAM (RSS) | Footprint | Load (this run) |")
             md.append("|---|---:|---:|---:|---:|---:|---:|")
         for r in rs:
             lat = f"{r['eoa_latency_sec']:.2f} s" if r["eoa_latency_sec"] is not None else "–"
