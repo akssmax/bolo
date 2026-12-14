@@ -46,6 +46,12 @@ private struct GeneralSettings: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            Section("Live text") {
+                Toggle("Show words in the pill while you speak", isOn: $model.livePreview)
+                Text("A preview from Apple Speech. With Parakeet, Apple Speech runs alongside just for the preview, and Parakeet still writes the final text. What gets typed is the cleaned version.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             Section("Cleanup") {
                 Toggle("Clean up with on-device AI (English)", isOn: $model.aiCleanup)
                 Text("Fillers (um, uh, you know, matlab, yaar), “scratch that” and “no, I meant …” are always handled by rules. The AI pass uses Apple Intelligence on this Mac and is skipped for Hinglish.")

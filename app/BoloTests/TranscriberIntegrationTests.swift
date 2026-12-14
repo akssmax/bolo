@@ -48,4 +48,21 @@ final class TranscriberIntegrationTests: XCTestCase {
         print("Apple: \(text) (\(Int(Date().timeIntervalSince(start) * 1000)) ms)")
         XCTAssertTrue(text.lowercased().contains("meeting"), text)
     }
+
+    func testAppleSpeechStreamsLiveWords() async throws {
+        let t = AppleSpeechTranscriber(accent: .us)
+        do { try await t.prepare { _, _ in } } catch { throw XCTSkip("Apple Speech unavailable: \(error)") }
+        var updates: [String] = []
+        t.onPartial = { settled, volatile in updates.append(settled + "|" + volatile) }
+        let samples = try spokenSamples("Let's move tomorrow's meeting to four in the afternoon.")
+        try await t.begin()
+        for i in stride(from: 0, to: samples.count, by: 1600) {
+            t.append(Array(samples[i..<min(i + 1600, samples.count)]))
+            try await Task.sleep(for: .milliseconds(100)) // real time, as from the mic
+        }
+        _ = try await t.finish()
+        try await Task.sleep(for: .milliseconds(100))
+        print("Partials: \(updates.count) — \(updates.prefix(6))")
+        XCTAssertTrue(updates.contains { !$0.hasSuffix("|") }, "expected live words before the end")
+    }
 }

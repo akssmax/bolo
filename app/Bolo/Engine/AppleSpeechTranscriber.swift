@@ -13,7 +13,25 @@ final class AppleSpeechTranscriber: Transcriber {
     private var locale: Locale?
 
     /// A started analyser waiting for audio.
+    /// Delivers words as they're heard: (settled text, words still being worked out).
+    final class PartialSink: @unchecked Sendable {
+        private let lock = NSLock()
+        private var _handler: (@MainActor (String, String) -> Void)?
+        var handler: (@MainActor (String, String) -> Void)? {
+            get { lock.withLock { _handler } }
+            set { lock.withLock { _handler = newValue } }
+        }
+        func send(_ settled: String, _ volatile: String) {
+            guard let handler else { return }
+            Task { @MainActor in handler(settled, volatile) }
+        }
+    }
+
+    /// Set before `begin()` to get live words for the next session; cleared after it ends.
+    var onPartial: (@MainActor (String, String) -> Void)?
+
     private struct Session {
+        let partials: PartialSink
         let analyzer: SpeechAnalyzer
         let continuation: AsyncStream<AnalyzerInput>.Continuation
         let results: Task<String, Error>
@@ -68,10 +86,12 @@ final class AppleSpeechTranscriber: Transcriber {
         if let ready {
             current = ready
             self.ready = nil
+            ready.partials.handler = onPartial
         } else {
             warmUp()
             guard let task = preparing else { throw TranscriberError.notReady }
             current = try await task.value
+            current?.partials.handler = onPartial
         }
         preparing = nil
     }
@@ -109,6 +129,7 @@ final class AppleSpeechTranscriber: Transcriber {
     func finish() async throws -> String {
         guard let session = current else { throw TranscriberError.notReady }
         current = nil
+        session.partials.handler = nil
         session.continuation.finish()
         defer { warmUp() }
         try await session.analyzer.finalizeAndFinishThroughEndOfInput()
@@ -118,6 +139,7 @@ final class AppleSpeechTranscriber: Transcriber {
     func cancel() {
         guard let session = current else { return }
         current = nil
+        session.partials.handler = nil
         session.continuation.finish()
         session.results.cancel()
         Task { await session.analyzer.cancelAndFinishNow() }
@@ -127,7 +149,7 @@ final class AppleSpeechTranscriber: Transcriber {
     // MARK: - Setup
 
     private func makeModule(locale: Locale) -> SpeechTranscriber {
-        SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [])
+        SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [.volatileResults, .fastResults], attributeOptions: [])
     }
 
     private nonisolated static func makeSession(module: SpeechTranscriber) async throws -> Session {
@@ -135,10 +157,17 @@ final class AppleSpeechTranscriber: Transcriber {
         let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [module]) ?? inputFormat
         try await analyzer.prepareToAnalyze(in: format)
         let (stream, continuation) = AsyncStream<AnalyzerInput>.makeStream()
+        let partials = PartialSink()
         let results = Task<String, Error> {
             var pieces: [String] = []
-            for try await result in module.results where result.isFinal {
-                pieces.append(String(result.text.characters))
+            for try await result in module.results {
+                let text = String(result.text.characters).trimmingCharacters(in: .whitespaces)
+                if result.isFinal {
+                    if !text.isEmpty { pieces.append(text) }
+                    partials.send(pieces.joined(separator: " "), "")
+                } else {
+                    partials.send(pieces.joined(separator: " "), text)
+                }
             }
             return pieces.joined(separator: " ")
                 .replacingOccurrences(of: "  ", with: " ")
@@ -146,6 +175,6 @@ final class AppleSpeechTranscriber: Transcriber {
         }
         try await analyzer.start(inputSequence: stream)
         let converter = format == inputFormat ? nil : AVAudioConverter(from: inputFormat, to: format)
-        return Session(analyzer: analyzer, continuation: continuation, results: results, format: format, converter: converter)
+        return Session(partials: partials, analyzer: analyzer, continuation: continuation, results: results, format: format, converter: converter)
     }
 }

@@ -37,12 +37,19 @@ final class AppModel {
     var englishEngine: SpeechEngine {
         didSet { defaults.set(englishEngine.rawValue, forKey: "englishEngine") }
     }
+    /// Show words in the pill while you speak. The pasted text is still the cleaned version.
+    var livePreview: Bool {
+        didSet { defaults.set(livePreview, forKey: "livePreview") }
+    }
 
     // MARK: State
 
     private(set) var phase: Phase = .idle
     private(set) var levels: [Float] = Array(repeating: 0, count: 28)
     private(set) var recordingStarted: Date?
+    /// Live words for the pill: settled text, and the last few words still being worked out.
+    private(set) var liveSettled = ""
+    private(set) var liveVolatile = ""
     private(set) var appleStatus = "Setting up…"
     private(set) var appleReady = false
     private(set) var parakeetReady = false
@@ -77,6 +84,10 @@ final class AppModel {
     @ObservationIgnored private var beginTask: Task<Bool, Never>?
     @ObservationIgnored private var fed = 0
     @ObservationIgnored private var sessionOpen = false
+    /// When Parakeet does the real transcription, Apple Speech runs alongside only for the live text.
+    @ObservationIgnored private var preview: AppleSpeechTranscriber?
+    @ObservationIgnored private var previewFed = 0
+    @ObservationIgnored private var previewOpen = false
     @ObservationIgnored private var session = 0
     @ObservationIgnored private var target: NSRunningApplication?
     @ObservationIgnored private var messageTask: Task<Void, Never>?
@@ -92,6 +103,7 @@ final class AppModel {
         let accent = AppleAccent(rawValue: defaults.string(forKey: "accent") ?? "") ?? .systemDefault
         self.accent = accent
         englishEngine = SpeechEngine(rawValue: defaults.string(forKey: "englishEngine") ?? "") ?? .apple
+        livePreview = defaults.object(forKey: "livePreview") as? Bool ?? true
         apple = AppleSpeechTranscriber(accent: accent)
         container = isTesting
             ? try! ModelContainer(for: DictationRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
@@ -309,6 +321,9 @@ final class AppModel {
         messageTask?.cancel()
         levels = Array(repeating: 0, count: levels.count)
         recordingStarted = .now
+        liveSettled = ""
+        liveVolatile = ""
+        startLivePreview(for: transcriber, session: id)
         phase = .recording(handsFree: handsFree)
         pill.show()
 
@@ -325,10 +340,48 @@ final class AppModel {
         }
     }
 
+    private func startLivePreview(for transcriber: Transcriber, session id: Int) {
+        let handler: @MainActor (String, String) -> Void = { [weak self] settled, volatile in
+            guard let self, self.session == id, case .recording = self.phase else { return }
+            self.liveSettled = settled
+            self.liveVolatile = volatile
+        }
+        for t in [apple, hinglishApple].compactMap({ $0 }) { t.onPartial = nil }
+        guard livePreview else { return }
+        if let appleMain = transcriber as? AppleSpeechTranscriber {
+            appleMain.onPartial = handler
+            return
+        }
+        guard apple.isReady else { return }
+        let preview = apple
+        preview.onPartial = handler
+        self.preview = preview
+        previewFed = 0
+        previewOpen = false
+        Task { [weak self] in
+            guard (try? await preview.begin()) != nil, let self, self.session == id, self.preview === preview else { return }
+            self.previewOpen = true
+            self.feed()
+        }
+    }
+
+    private func stopLivePreview() {
+        preview?.cancel()
+        preview?.onPartial = nil
+        preview = nil
+        previewOpen = false
+    }
+
     /// Sends newly recorded audio to the transcriber once its session is open.
     /// Until then, audio waits in the recorder.
     private func feed() {
-        guard case .recording = phase, sessionOpen, let active else { return }
+        guard case .recording = phase else { return }
+        if previewOpen, let preview {
+            let new = recorder.samples(from: previewFed)
+            previewFed += new.count
+            preview.append(new)
+        }
+        guard sessionOpen, let active else { return }
         let new = recorder.samples(from: fed)
         guard !new.isEmpty else { return }
         fed += new.count
@@ -349,6 +402,7 @@ final class AppModel {
         machine.reset()
         recorder.stop()
         monitor.listening = false
+        stopLivePreview()
         phase = .transcribing
         let id = session
         let duration = recorder.duration
@@ -415,6 +469,7 @@ final class AppModel {
         machine.reset()
         recorder.stop()
         monitor.listening = false
+        stopLivePreview()
         active?.cancel()
         active = nil
         sessionOpen = false

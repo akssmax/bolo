@@ -71,8 +71,14 @@ struct PillView: View {
                 .frame(width: 10, height: 10)
                 .background(Circle().fill(Color.red.opacity(0.25)).frame(width: 20, height: 20))
                 .accessibilityLabel("Recording")
-            LevelMeter(levels: model.levels)
-                .frame(height: 34)
+            if model.liveSettled.isEmpty && model.liveVolatile.isEmpty {
+                LevelMeter(levels: model.levels)
+                    .frame(height: 34)
+            } else {
+                LevelMeter(levels: Array(model.levels.suffix(7)))
+                    .frame(width: 46, height: 30)
+                LiveTicker(settled: model.liveSettled, volatile: model.liveVolatile)
+            }
             VStack(alignment: .trailing, spacing: 0) {
                 if let start = model.recordingStarted {
                     Text(timerInterval: start...Date.distantFuture, countsDown: false)
@@ -109,7 +115,7 @@ struct PillView: View {
         }
         .padding(.leading, 22)
         .padding(.trailing, 10)
-        .frame(width: 420, height: 64)
+        .frame(width: 460, height: 64)
         .glassEffect(.regular, in: .capsule)
     }
 
@@ -144,5 +150,37 @@ struct LevelMeter: View {
         .frame(maxWidth: .infinity)
         .animation(.linear(duration: 0.08), value: levels)
         .accessibilityHidden(true)
+    }
+}
+
+/// Option A: the words you're saying, on one line inside the pill. Newest words sit on the
+/// right; older ones slide off the left under a fade. Words still being worked out are dimmed.
+struct LiveTicker: View {
+    let settled: String
+    let volatile: String
+
+    private var text: AttributedString {
+        var a = AttributedString(settled)
+        if !volatile.isEmpty {
+            var v = AttributedString((settled.isEmpty ? "" : " ") + volatile)
+            v.foregroundColor = .secondary
+            a += v
+        }
+        return a
+    }
+
+    var body: some View {
+        Text(text)
+            .font(.system(size: 14.5))
+            .lineLimit(1)
+            .fixedSize()
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .clipped()
+            .mask(
+                LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.22)],
+                               startPoint: .leading, endPoint: .trailing)
+            )
+            .animation(.easeOut(duration: 0.12), value: settled + volatile)
+            .accessibilityLabel(settled + " " + volatile)
     }
 }
