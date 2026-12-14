@@ -19,6 +19,7 @@
 		75F051412F742310D3A62A74 /* Transcriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = D687805633F85208095D384E /* Transcriber.swift */; };
 		799C2F16A8285F901679CEE5 /* HotkeyMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FC66F5161F37A6496D61473 /* HotkeyMonitor.swift */; };
 		79BC61861711A4800665F0E2 /* Pill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78D0F6FD6D2B762FE0AB168F /* Pill.swift */; };
+		7CC48F5663CE7EFEA7E9DDB7 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = F39B69C03B2EAD9F5375BFC7 /* AppIcon.icon */; };
 		812D697FC4E3BDA2BB455FE3 /* MemoryUsageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51D69155A02CF9D69D0A3197 /* MemoryUsageTests.swift */; };
 		81A9886F7A625DEA77B7AFC3 /* TranscriberIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1AC131B82420817AE0F5AC /* TranscriberIntegrationTests.swift */; };
 		89B0722A29039014CA316397 /* ParakeetTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47801A743EB4FC5CC3172FC5 /* ParakeetTranscriber.swift */; };
@@ -67,11 +68,12 @@
 		D737C2154556770A70524581 /* BoloTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BoloTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DAAF2D51B573491E7C1E64C5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		EB6F884BE5C1E2ECC8EC0B52 /* Bolo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bolo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F39B69C03B2EAD9F5375BFC7 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		F6F5D8602702F20B8DFB0984 /* TextCleaner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextCleaner.swift; sourceTree = "<group>"; };
 		F74DFF09FF12286AE4908030 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F82DA7DE21B822236BAD86E6 /* HotkeyMachineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyMachineTests.swift; sourceTree = "<group>"; };
 		FBEA5CAD3CE7E945A06B23D8 /* Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions.swift; sourceTree = "<group>"; };
-		"TEMP_7473DAAB-59FA-4CA9-8F0F-3A0D6161E2AA" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		"TEMP_1FC5A5C5-5637-4947-8434-6331294C94D6" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -127,6 +129,7 @@
 		848A200199479B85F85A3529 /* Bolo */ = {
 			isa = PBXGroup;
 			children = (
+				F39B69C03B2EAD9F5375BFC7 /* AppIcon.icon */,
 				F74DFF09FF12286AE4908030 /* Assets.xcassets */,
 				2583510F395154C8336E6460 /* Bolo.entitlements */,
 				DAAF2D51B573491E7C1E64C5 /* Info.plist */,
@@ -175,10 +178,10 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		"TEMP_057056E6-7979-47C5-9D81-20DCACE2A47B" /* app */ = {
+		"TEMP_9274EF0A-95C5-4E7C-B116-93D2380F1238" /* app */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_7473DAAB-59FA-4CA9-8F0F-3A0D6161E2AA" /* Signing.xcconfig */,
+				"TEMP_1FC5A5C5-5637-4947-8434-6331294C94D6" /* Signing.xcconfig */,
 			);
 			path = app;
 			sourceTree = "<group>";
@@ -271,6 +274,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7CC48F5663CE7EFEA7E9DDB7 /* AppIcon.icon in Resources */,
 				3C6BF862775AAF1D697020FF /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -327,7 +331,7 @@
 /* Begin XCBuildConfiguration section */
 		0DD0F397A517B42DF7F332C4 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_7473DAAB-59FA-4CA9-8F0F-3A0D6161E2AA" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_1FC5A5C5-5637-4947-8434-6331294C94D6" /* Signing.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
@@ -345,7 +349,7 @@
 		};
 		1565FB6B003197ECCD31C723 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_7473DAAB-59FA-4CA9-8F0F-3A0D6161E2AA" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_1FC5A5C5-5637-4947-8434-6331294C94D6" /* Signing.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
@@ -421,7 +425,7 @@
 		};
 		6BD463F80BEE0BEE0B116185 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_7473DAAB-59FA-4CA9-8F0F-3A0D6161E2AA" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_1FC5A5C5-5637-4947-8434-6331294C94D6" /* Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Bolo/Bolo.entitlements;
@@ -505,7 +509,7 @@
 		};
 		B4B768F79676BD954BD8EEBE /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_7473DAAB-59FA-4CA9-8F0F-3A0D6161E2AA" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_1FC5A5C5-5637-4947-8434-6331294C94D6" /* Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Bolo/Bolo.entitlements;

@@ -25,14 +25,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// The "Wave to caret" mark from brand/menubar, as a template image so it tints with the
+/// menu bar. A filled pill while recording (hold or hands-free); same 22×18 pt canvas, so the
+/// status item never changes width.
 struct MenuBarIcon: View {
     let phase: AppModel.Phase
 
     var body: some View {
         switch phase {
-        case .recording: Image(systemName: "waveform.circle.fill")
-        case .transcribing: Image(systemName: "ellipsis.circle")
-        default: Image(systemName: "waveform")
+        case .recording, .transcribing:
+            Image("MenuBarIconActive").accessibilityLabel("Bolo, listening")
+        default:
+            Image("MenuBarIcon").accessibilityLabel("Bolo")
         }
     }
 }
