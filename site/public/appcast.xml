@@ -3,6 +3,23 @@
   <channel>
     <title>Bolo</title>
     <item>
+      <title>Bolo 0.1.1</title>
+      <description><![CDATA[
+<h2>Bolo 0.1.1</h2>
+<ul>
+  <li><b>AI and dev words:</b> an optional starter pack in Settings › Dictionary. Bolo gets names like Claude Code, MCP server, GitHub, Kubernetes and JSON right. A lone “cloud” stays “cloud”. It's off until you switch it on, and your own words always win.</li>
+  <li><b>Hands-free fix:</b> double-tap to dictate hands-free works again.</li>
+  <li><b>Corrections:</b> “3 pm, no wait, 4 pm” now works with Apple Speech too.</li>
+  <li>Quieter background runs: test and measurement launches no longer check for updates or come to the front.</li>
+</ul>
+      ]]></description>
+      <pubDate>Mon, 14 Dec 2026 22:44:32 -0000</pubDate>
+      <sparkle:version>0.1.1</sparkle:version>
+      <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/akssmax/bolo/releases/download/v0.1.1/Bolo-0.1.1.dmg" sparkle:edSignature="8qTUEcrk89e8ELjf2PMvfwwtvgmm4gYJnSg8VlhNoRowgsQmPAfZEEsxtNEUJFHrIz+x3vyWKRPC00Fb9K9kBQ==" length="19414548" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Bolo 0.1.0</title>
       <pubDate>Mon, 14 Dec 2026 20:47:04 -0000</pubDate>
       <sparkle:version>0.1.0</sparkle:version>
