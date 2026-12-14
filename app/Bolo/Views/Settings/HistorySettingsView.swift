@@ -154,6 +154,12 @@ struct HistorySettingsView: View {
             }
             quote("You said", record.rawText, italic: true)
             quote("Bolo typed", record.cleanedText, italic: false)
+            TeachCorrectionView(learner: model.learner) { correction in
+                fixPast(correction)
+            }
+            .id(record.persistentModelID) // fresh fields for each dictation
+            .padding(14)
+            .background(.background.secondary, in: .rect(cornerRadius: 12))
             Text("Kept only on this Mac. Right-click a dictation to copy or delete it.")
                 .font(.system(size: 11.5))
                 .foregroundStyle(.secondary)
@@ -175,6 +181,20 @@ struct HistorySettingsView: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.background.secondary, in: .rect(cornerRadius: 12))
+    }
+
+    /// "Also fix my past dictations": rewrites what Bolo typed in every saved dictation.
+    private func fixPast(_ correction: HistoryCorrection) -> Int {
+        var changed = 0
+        for record in records {
+            if let fixed = CorrectionLearner.rewrite(record.cleanedText, heard: correction.heard, write: correction.write),
+               fixed != record.cleanedText {
+                record.cleanedText = fixed
+                changed += 1
+            }
+        }
+        if changed > 0 { try? context.save() }
+        return changed
     }
 
     private func delete(_ record: DictationRecord) {

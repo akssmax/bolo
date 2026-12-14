@@ -6,6 +6,10 @@ import UniformTypeIdentifiers
 /// Add words, see what Bolo learned, delete with undo, import/export a plain-text list.
 struct DictionarySettingsView: View {
     var store: DictionaryStore = .shared
+    /// Off inside Settings, where the window's title bar already says "Dictionary".
+    var showsTitle = true
+    /// Extra settings shown under "Learn from my corrections" (the app's engine switches).
+    var accessory: AnyView?
 
     @Environment(\.undoManager) private var undoManager
     @State private var newPhrase = ""
@@ -29,6 +33,7 @@ struct DictionarySettingsView: View {
             header
             addBar
             learnToggle(isOn: $store.learnFromCorrections)
+            if let accessory { accessory }
             filterBar
             table
             if let message = store.lastError {
@@ -36,7 +41,7 @@ struct DictionarySettingsView: View {
             }
         }
         .padding(20)
-        .frame(minWidth: 600, minHeight: 440, alignment: .top)
+        .frame(minWidth: 560, minHeight: 440, alignment: .top)
         .overlay(alignment: .bottom) { undoOverlay }
         .animation(.snappy, value: undoBanner?.id)
         .sheet(item: $editing) { entry in
@@ -50,9 +55,11 @@ struct DictionarySettingsView: View {
 
     private var header: some View {
         HStack(alignment: .lastTextBaseline) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Dictionary").font(.title2.bold())
-                Text("Names and words Bolo should always get right.").foregroundStyle(.secondary)
+            if showsTitle {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Dictionary").font(.title2.bold())
+                    Text("Names and words Bolo should always get right.").foregroundStyle(.secondary)
+                }
             }
             Spacer()
             Menu {

@@ -5,7 +5,6 @@ import SwiftUI
 // line there per section when its view lands:
 //
 //   LanguageStylePlaceholderView → StylesSettingsView
-//   DictionaryPlaceholderView    → DictionarySettingsView
 //   SnippetsPlaceholderView      → SnippetsSettingsView
 //   PrivacyPlaceholderView       → (privacy settings)
 //   AboutPlaceholderView         → (about page)
@@ -16,16 +15,6 @@ struct LanguageStylePlaceholderView: View {
             ("Spelling and phrasing", "US, UK or Indian English: “We'll organise the colour review. Budget: ₹2 lakh.”"),
             ("Hinglish default mode", "English, Hinglish or Auto, picked per app."),
             ("Per-app styles", "Formal in Mail, casual in Slack and WhatsApp, code in Cursor."),
-        ])
-    }
-}
-
-struct DictionaryPlaceholderView: View {
-    var body: some View {
-        ComingSoonCard(icon: SettingsSection.dictionary.icon, items: [
-            ("Your words", "Names, brands and jargon Bolo should always spell right."),
-            ("Learns from your fixes", "Correct a word once and Bolo remembers it."),
-            ("Import and export", "A plain-text list you can keep anywhere."),
         ])
     }
 }

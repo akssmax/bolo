@@ -35,4 +35,14 @@ final class DictionaryViewRenderTests: XCTestCase {
         try render(TeachCorrectionView(learner: CorrectionLearner(store: store), heard: "cuban eats").padding(),
                    size: CGSize(width: 460, height: 240), name: "teach-correction.png")
     }
+
+    func testRenderSettingsSections() throws {
+        let model = AppModel.shared
+        try render(DictionarySectionView().environment(model), size: CGSize(width: 680, height: 640), name: "settings-dictionary.png")
+        let context = model.container.mainContext
+        context.insert(DictationRecord(rawText: "deploy it on cuban eats tomorrow", cleanedText: "Deploy it on Cuban eats tomorrow.",
+                                       appName: "Slack", appBundleID: "com.tinyspeck.slackmacgap", engine: "Parakeet v2", duration: 3))
+        try render(HistorySettingsView().environment(model).modelContainer(model.container),
+                   size: CGSize(width: 680, height: 640), name: "settings-history.png")
+    }
 }
