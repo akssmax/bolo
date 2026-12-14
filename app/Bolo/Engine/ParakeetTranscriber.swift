@@ -11,6 +11,9 @@ final class ParakeetTranscriber: Transcriber {
     private(set) var isReady = false
     private var manager: AsrManager?
     private var samples: [Float] = []
+    /// Dictionary boosting (opt-in, needs the 98 MB CTC model). Set by the app when the user
+    /// turns on "Use my dictionary with Parakeet"; nil means plain Parakeet.
+    var vocabulary: ParakeetVocabulary?
 
     static var modelDirectory: URL { AsrModels.defaultCacheDirectory(for: .v2) }
 
@@ -75,7 +78,11 @@ final class ParakeetTranscriber: Transcriber {
         else { audio.append(contentsOf: [Float](repeating: 0, count: 4_800)) }
         var state = TdtDecoderState.make(decoderLayers: await manager.decoderLayerCount)
         let result = try await manager.transcribe(audio, decoderState: &state)
-        return result.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        var text = result.text
+        if let vocabulary, vocabulary.isConfigured {
+            text = await vocabulary.rescore(result, audio: audio)
+        }
+        return text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     func cancel() {

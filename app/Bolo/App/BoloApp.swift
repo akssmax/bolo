@@ -22,6 +22,10 @@ struct BoloApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         MainActor.assumeIsolated {
+            if let path = SelfTest.audioPath {
+                Task { await SelfTest.run(path) }
+                return
+            }
             #if DEBUG
             if AppModel.shared.runPillDemoIfRequested() || UIDemo.runIfRequested() { return }
             #endif

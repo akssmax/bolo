@@ -30,6 +30,22 @@ final class AppleSpeechTranscriber: Transcriber {
     /// Set before `begin()` to get live words for the next session; cleared after it ends.
     var onPartial: (@MainActor (String, String) -> Void)?
 
+    /// Dictionary words to bias recognition towards. Only `DictationTranscriber` honours them,
+    /// and it recognises worse than `SpeechTranscriber` (bench: en-US 1.3% → 8.7% WER, en-IN
+    /// 8.9% → 13.7%, Hinglish written in Devanagari), so the app leaves this empty unless the
+    /// user turns on "Use my dictionary with Apple Speech". Never set it on a Hinglish
+    /// transcriber. A change replaces the pre-warmed session before the next dictation.
+    var vocabulary: [String] = [] {
+        didSet {
+            guard vocabulary != oldValue, current == nil, !beginning else { return }
+            discardPrepared()
+            warmUp()
+        }
+    }
+    /// The vocabulary the pre-warmed session was built with.
+    private var preparedVocabulary: [String] = []
+    private var beginning = false
+
     private struct Session {
         let partials: PartialSink
         let analyzer: SpeechAnalyzer
@@ -77,12 +93,27 @@ final class AppleSpeechTranscriber: Transcriber {
     /// Sets up the next session in the background.
     func warmUp() {
         guard isReady, ready == nil, preparing == nil, let locale else { return }
-        preparing = Task { try await Self.makeSession(module: makeModule(locale: locale)) }
+        let hints = vocabulary
+        preparedVocabulary = hints
+        let speech = makeModule(locale: locale)
+        preparing = Task {
+            if !hints.isEmpty {
+                do {
+                    return try await Self.makeDictationSession(locale: locale, hints: hints)
+                } catch {
+                    // No Dictation asset or locale: plain recognition still works.
+                }
+            }
+            return try await Self.makeSession(module: speech)
+        }
     }
 
     func begin() async throws {
         guard isReady else { throw TranscriberError.notReady }
         cancel()
+        beginning = true
+        defer { beginning = false }
+        if preparing != nil, preparedVocabulary != vocabulary { discardPrepared() }
         if let ready {
             current = ready
             self.ready = nil
@@ -152,17 +183,54 @@ final class AppleSpeechTranscriber: Transcriber {
         SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [.volatileResults, .fastResults], attributeOptions: [])
     }
 
+    /// Drops the pre-warmed session (e.g. its vocabulary is out of date).
+    private func discardPrepared() {
+        guard let task = preparing else { return }
+        preparing = nil
+        Task {
+            guard let session = try? await task.value else { return }
+            session.continuation.finish()
+            session.results.cancel()
+            await session.analyzer.cancelAndFinishNow()
+        }
+    }
+
+    /// A session on `DictationTranscriber` with the dictionary as contextual strings.
+    private nonisolated static func makeDictationSession(locale: Locale, hints: [String]) async throws -> Session {
+        guard let supported = await DictationTranscriber.supportedLocale(equivalentTo: locale) else {
+            throw TranscriberError.unsupportedLocale(locale.identifier)
+        }
+        let module = DictationTranscriber(locale: supported, contentHints: [], transcriptionOptions: [.punctuation],
+                                          reportingOptions: [.volatileResults], attributeOptions: [])
+        if let request = try await AssetInventory.assetInstallationRequest(supporting: [module]) {
+            try await request.downloadAndInstall()
+        }
+        let texts = module.results.map { (String($0.text.characters), $0.isFinal) }
+        return try await makeSession(module: module, results: texts) { analyzer in
+            try await SpeechAnalyzerVocabulary.apply(hints, to: analyzer)
+        }
+    }
+
     private nonisolated static func makeSession(module: SpeechTranscriber) async throws -> Session {
+        let texts = module.results.map { (String($0.text.characters), $0.isFinal) }
+        return try await makeSession(module: module, results: texts, configure: nil)
+    }
+
+    private nonisolated static func makeSession<Results: AsyncSequence & Sendable>(
+        module: any SpeechModule, results texts: Results,
+        configure: (@Sendable (SpeechAnalyzer) async throws -> Void)?
+    ) async throws -> Session where Results.Element == (String, Bool) {
         let analyzer = SpeechAnalyzer(modules: [module])
+        try await configure?(analyzer)
         let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [module]) ?? inputFormat
         try await analyzer.prepareToAnalyze(in: format)
         let (stream, continuation) = AsyncStream<AnalyzerInput>.makeStream()
         let partials = PartialSink()
         let results = Task<String, Error> {
             var pieces: [String] = []
-            for try await result in module.results {
-                let text = String(result.text.characters).trimmingCharacters(in: .whitespaces)
-                if result.isFinal {
+            for try await (raw, isFinal) in texts {
+                let text = raw.trimmingCharacters(in: .whitespaces)
+                if isFinal {
                     if !text.isEmpty { pieces.append(text) }
                     partials.send(pieces.joined(separator: " "), "")
                 } else {

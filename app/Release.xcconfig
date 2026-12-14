@@ -1,0 +1,10 @@
+// Release builds: signed with the self-signed "Bolo Self-Signed" identity that
+// scripts/make-signing-cert.sh creates. No Apple Developer account needed. The identity
+// stays the same across releases, so macOS keeps Bolo's Microphone and Accessibility
+// permissions when it updates. Not notarised: see docs/INSTALL.md for first launch.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = Bolo Self-Signed
+DEVELOPMENT_TEAM =
+OTHER_CODE_SIGN_FLAGS = --timestamp=none
+// Ship without get-task-allow (debugger attach), which Xcode otherwise adds to plain builds.
+CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO
