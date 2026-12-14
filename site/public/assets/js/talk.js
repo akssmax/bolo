@@ -1,8 +1,8 @@
 /* Hero demo: hold to talk. The speech is simulated (no microphone, no Web Speech API);
    the cleanup is real (cleaner.js). Hold the button (mouse, touch, Space/Enter, or fn where
    the browser reports it); let go to insert; Esc or a hold under 0.3 s cancels. */
-import { clean } from "./cleaner.js?v=202612150211";
-import { $, $$, motion, reduced } from "./util.js?v=202612150211";
+import { clean } from "./cleaner.js?v=202612150410";
+import { $, $$, motion, reduced } from "./util.js?v=202612150410";
 
 const SCRIPTS = [
   { app: "Messages", to: "Team", raw: "um can we move the sync to 3 pm, actually 4 pm, and uh send the deck to Riya question mark" },
@@ -10,7 +10,7 @@ const SCRIPTS = [
   { app: "WhatsApp", to: "Rohan", raw: "kal ki meeting 3 baje… nahi, 4 baje kar do yaar" },
   { app: "Notes", to: "Tonight", raw: "groceries for tonight colon first tomatoes second paneer and third um rice" },
   { app: "Mail", to: "Priya", raw: "sure, here's a time to talk colon insert my booking link",
-    snippet: [/\binsert my booking link\b/i, "example.com/book"] },
+    snippet: [/\binsert my booking link\b/i, "pick any 30 minutes that suit you at example.com/book"] },
 ];
 const MIN_HOLD = 300;   // ms; shorter holds cancel, like a tap in the app
 const WORD_MS = 150;    // pace of the simulated speech

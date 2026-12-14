@@ -1,83 +1,79 @@
-/* Home features: tabbed mini-demos of the dictionary, learning from fixes, snippets, command
-   mode, paste last and the accent colour. All client-side; nothing is sent anywhere. */
-import { clean } from "./cleaner.js?v=202612150211";
-import { $, $$, to, reduced } from "./util.js?v=202612150211";
+/* Home features bento: live mini-demos of the dictionary, command mode, snippets, paste last,
+   learning from fixes, Hinglish and the accent colour (per-app styles live in demos.js).
+   All client-side; nothing is sent anywhere. Motion drives the entrance, hover lift and the
+   morphs; under reduced motion every state is shown at once. */
+import { clean } from "./cleaner.js?v=202612150410";
+import { $, $$, to, motion, reduced, SOFT } from "./util.js?v=202612150410";
 
 const pop = (el) => to(el, { opacity: [0.2, 1], y: [6, 0] }, { type: "spring", stiffness: 380, damping: 28 });
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** Append text to el, wrapping every case-insensitive hit of `words` in <mark>. */
-function marked(el, text, words) {
-  el.replaceChildren();
-  const list = words.filter(Boolean);
-  if (!list.length) { el.textContent = text; return; }
-  const re = new RegExp(`(${list.map(esc).sort((a, b) => b.length - a.length).join("|")})`, "gi");
-  text.split(re).forEach((part, i) => {
-    if (i % 2) { const m = document.createElement("mark"); m.textContent = part; el.append(m); }
-    else if (part) el.append(part);
-  });
+const wait = (ms) => new Promise((r) => setTimeout(r, reduced() ? 0 : ms));
+/** Run fn the first time el scrolls into view (at once without IntersectionObserver). */
+function once(el, fn) {
+  if (!("IntersectionObserver" in window)) return fn();
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: 0.35 });
+  io.observe(el);
 }
 
 /* The last thing a demo "typed", for Paste last. */
 let lastDictation = "So the launch is on Thursday, and tell Riya?";
 const remember = (t) => { lastDictation = t; document.dispatchEvent(new CustomEvent("fx:dictated")); };
 
-/* ---------- Tabs ---------- */
-function initTabs(root) {
-  const tabs = $$('[role="tab"]', $(".fx-tabs", root));
-  const select = (t, focus) => {
-    for (const o of tabs) {
-      const on = o === t;
-      o.setAttribute("aria-selected", String(on));
-      o.tabIndex = on ? 0 : -1;
-      document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
-    }
-    if (focus) t.focus({ preventScroll: true });
-    // Keep the chosen tab in view when the strip scrolls sideways (narrow screens).
-    const strip = t.parentElement, a = strip.getBoundingClientRect(), b = t.getBoundingClientRect();
-    if (b.left < a.left || b.right > a.right)
-      strip.scrollBy({ left: b.left - a.left - (a.width - b.width) / 2, behavior: reduced() ? "auto" : "smooth" });
-    pop(document.getElementById(t.getAttribute("aria-controls")));
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => select(t));
-    t.addEventListener("keydown", (e) => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (!d && e.key !== "Home" && e.key !== "End") return;
-      e.preventDefault();
-      const n = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + d + tabs.length) % tabs.length;
-      select(tabs[n], true);
-    });
-  });
-}
-
-/* ---------- Dictionary ---------- */
+/* ---------- Dictionary: the misheard words morph into yours ---------- */
 function initDict(root) {
   const list = $("[data-dict-list]", root), form = $("[data-dict-form]", root);
   const said = $("[data-dict-said]", root), out = $("[data-dict-out]", root);
   const chips = $$("[data-say]", root);
   const words = [{ w: "Zerodha", s: "zero dha" }, { w: "Kubernetes", s: "cuban eats" }];
-  let say = chips[0].dataset.say;
+  let say = chips[0].dataset.say, run = 0;
 
-  const render = () => {
+  const render = async (animate) => {
+    const my = ++run, hits = [];
     let t = say;
-    for (const { w, s } of words) t = t.replace(new RegExp(`\\b${esc(s).replace(/\s+/g, "\\s*")}\\b`, "gi"), w);
+    words.forEach(({ w, s }) => {
+      t = t.replace(new RegExp(`\\b${esc(s).replace(/\s+/g, "\\s*")}\\b`, "gi"), (m) => { hits.push({ heard: m, w }); return ` xqz${hits.length - 1} `; });
+    });
     const typed = clean(t);
     said.textContent = `“${say}”`;
-    marked(out, typed, words.map((x) => x.w));
-    return typed;
+    out.replaceChildren();
+    const morphs = [];
+    typed.split(/(xqz\d+)/i).forEach((part) => {
+      const m = part.match(/^xqz(\d+)$/i);
+      if (!m) { if (part) out.append(part); return; }
+      const h = hits[+m[1]];
+      const span = document.createElement("span"); span.className = "morph";
+      const s = document.createElement("s"); s.textContent = h.heard;
+      const mk = document.createElement("mark"); mk.textContent = h.w;
+      span.append(s, mk); out.append(span); morphs.push(span);
+    });
+    const final = typed.replace(/xqz(\d+)/gi, (_, i) => hits[+i].w);
+    if (!animate || !morphs.length || reduced()) { morphs.forEach((m) => m.classList.add("done")); return final; }
+    out.setAttribute("aria-busy", "true");
+    await wait(650);
+    if (my !== run) return final;
+    morphs.forEach((m) => m.classList.add("done"));
+    const M = motion();
+    if (M) M.animate($$("mark", out), { opacity: [0, 1], scale: [0.6, 1], y: [6, 0] }, { type: "spring", stiffness: 420, damping: 22, delay: M.stagger(0.08) });
+    out.removeAttribute("aria-busy");
+    return final;
   };
   const draw = () => {
     list.replaceChildren(...words.map((x, i) => {
       const li = document.createElement("li");
       const b = document.createElement("b"); b.textContent = x.w;
-      const s = document.createElement("span"); s.textContent = `sounds like “${x.s}”`;
+      const s = document.createElement("span"); s.textContent = `“${x.s}”`;
       const rm = document.createElement("button");
       rm.type = "button"; rm.className = "fx-x"; rm.textContent = "✕";
       rm.setAttribute("aria-label", `Remove ${x.w}`);
-      rm.addEventListener("click", () => { words.splice(i, 1); draw(); render(); form.elements.word.focus(); });
+      rm.addEventListener("click", () => { words.splice(i, 1); draw(); render(true); form.elements.word.focus(); });
       li.append(b, s, rm);
       return li;
     }));
+  };
+  const pick = (c) => {
+    chips.forEach((o) => o.setAttribute("aria-pressed", String(o === c)));
+    say = c.dataset.say;
+    render(true).then(remember);
   };
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -87,25 +83,17 @@ function initDict(root) {
     const at = words.findIndex((x) => x.w.toLowerCase() === w.toLowerCase());
     if (at >= 0) words.splice(at, 1);
     words.push({ w, s });
-    // The third chip says whatever the newest word sounds like.
     chips[2].dataset.say = `ask ${s} to review the deck`;
     chips[2].textContent = w;
     form.reset();
     draw();
-    chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chips[2])));
-    say = chips[2].dataset.say;
-    remember(render());
-    pop(out);
+    pick(chips[2]);
   });
-  chips.forEach((c) => c.addEventListener("click", () => {
-    chips.forEach((o) => o.setAttribute("aria-pressed", String(o === c)));
-    say = c.dataset.say;
-    remember(render());
-    pop(out);
-  }));
-  // Until a word is added, the third chip shows what happens without a dictionary entry.
+  chips.forEach((c) => c.addEventListener("click", () => pick(c)));
   draw();
-  render();
+  render(false);
+  // Play the morph once when the tile comes into view (quietly: nothing was asked for yet).
+  once(root, () => { out.setAttribute("aria-live", "off"); render(true).then(() => out.setAttribute("aria-live", "polite")); });
 }
 
 /* ---------- Learns from your fixes ---------- */
@@ -121,9 +109,8 @@ function initLearn(root) {
   let n = 0;
 
   const show = () => {
-    const raw = HEARD[n % HEARD.length];
     box.replaceChildren();
-    raw.split(/(\s+)/).forEach((tok) => {
+    HEARD[n % HEARD.length].split(/(\s+)/).forEach((tok) => {
       if (/^\s+$/.test(tok)) { box.append(tok); return; }
       const [, word, punct] = tok.match(/^([\p{L}\p{N}'-]+)(.*)$/u) || [, tok, ""];
       const fixed = learned.get(word.toLowerCase());
@@ -131,7 +118,7 @@ function initLearn(root) {
       b.type = "button"; b.className = "fx-word";
       b.textContent = fixed || word;
       if (fixed) b.classList.add("is-fixed");
-      b.setAttribute("aria-label", `${fixed || word}${fixed ? ", fixed by your dictionary" : ""}. Edit`);
+      b.setAttribute("aria-label", `${fixed || word}${fixed ? ", fixed from what you taught Bolo" : ""}. Edit`);
       b.addEventListener("click", () => edit(b, word));
       box.append(b);
       if (punct) box.append(punct);
@@ -151,7 +138,7 @@ function initLearn(root) {
       const v = input.value.trim().replace(/[^\p{L}\p{N}'-]/gu, "");
       if (keep && v && v !== b.textContent) {
         learned.set(heard.toLowerCase(), v);
-        toast.textContent = `Learned “${v}”. Bolo will write it this way from now on.`;
+        toast.textContent = `Learned “${v}”.`;
         hint.textContent = "Now dictate the next one";
         pop(toast);
       }
@@ -167,33 +154,69 @@ function initLearn(root) {
   };
   next.addEventListener("click", () => {
     n++;
-    toast.textContent = learned.size ? "Your fixes were applied as Bolo typed." : "";
+    toast.textContent = learned.size ? "Your fixes, applied as Bolo typed." : "";
     remember(show());
+    const M = motion();
+    if (M) M.animate($$(".is-fixed", box), { scale: [0.7, 1] }, { type: "spring", stiffness: 420, damping: 20 });
     pop(box);
   });
   show();
 }
 
-/* ---------- Snippets ---------- */
-function initSnip(root) {
-  const cue = $("[data-snip-cue]", root), text = $("[data-snip-text]", root);
-  const say = $("[data-snip-say]", root), echo = $("[data-snip-cue-echo]", root), out = $("[data-snip-out]", root);
-  const fill = (s) => {
-    const d = new Date();
-    return s.replace(/\{\s*(date|time|day)\s*\}/gi, (_, k) => {
-      k = k.toLowerCase();
-      if (k === "date") return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-      if (k === "time") return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-      return d.toLocaleDateString(undefined, { weekday: "long" });
-    });
-  };
-  cue.addEventListener("input", () => { echo.textContent = cue.value.trim() || "…"; });
-  say.addEventListener("click", () => {
-    const typed = fill(text.value);
-    out.textContent = typed || "(The snippet is empty.)";
-    remember(typed);
-    pop(out);
+/* ---------- Snippets: the cue unfolds into the block ---------- */
+const SNIPPET = "Standup, {day} {date}\nYesterday: finished the onboarding copy\nToday: review the pricing page\nBlockers: none";
+function fillTokens(s) {
+  const d = new Date();
+  return s.replace(/\{\s*(date|time|day)\s*\}/gi, (_, k) => {
+    k = k.toLowerCase();
+    if (k === "date") return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    if (k === "time") return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    return d.toLocaleDateString(undefined, { weekday: "long" });
   });
+}
+function initSnip(root) {
+  const say = $("[data-snip-say]", root), out = $("[data-snip-out]", root);
+  const play = () => {
+    const text = fillTokens(SNIPPET);
+    out.replaceChildren(...text.split("\n").map((l) => { const s = document.createElement("span"); s.textContent = l; return s; }));
+    const M = motion();
+    if (M) M.animate($$("span", out), { opacity: [0, 1], x: [-10, 0] }, { ...SOFT, delay: M.stagger(0.09) });
+    return text;
+  };
+  say.addEventListener("click", () => remember(play()));
+  once(root, () => { out.setAttribute("aria-live", "off"); play(); setTimeout(() => out.setAttribute("aria-live", "polite"), 50); });
+}
+
+/* ---------- Hinglish: Roman text appears as it's spoken ---------- */
+const HI = ["kya kar rahe ho bhai comma kal milte hain question mark", "kal ki sync 3 baje… nahi, 4 baje kar do", "deck ready hai comma bas review baaki hai yaar"];
+function initHi(root) {
+  const btn = $("[data-hi-play]", root), label = $("[data-hi-label]", root), out = $("[data-hi-out]", root);
+  let n = 0, run = 0;
+  const play = async () => {
+    const my = ++run, raw = HI[n++ % HI.length];
+    out.setAttribute("aria-busy", "true");
+    out.classList.add("is-live"); out.replaceChildren();
+    label.textContent = "Listening…";
+    for (const w of raw.split(" ")) {
+      if (my !== run) return;
+      const s = document.createElement("span"); s.textContent = w + " ";
+      out.append(s);
+      to(s, { opacity: [0, 1], y: [8, 0] }, { type: "spring", stiffness: 500, damping: 30 });
+      await wait(170);
+    }
+    await wait(250);
+    if (my !== run) return;
+    const text = clean(raw);
+    out.classList.remove("is-live");
+    out.textContent = text;
+    out.removeAttribute("aria-busy");
+    pop(out);
+    label.textContent = "Speak another";
+    remember(text);
+  };
+  btn.addEventListener("click", play);
+  out.textContent = clean(HI[0]);
+  once(root, () => { out.setAttribute("aria-live", "off"); play().then(() => out.setAttribute("aria-live", "polite")); });
 }
 
 /* ---------- Command mode ---------- */
@@ -236,9 +259,11 @@ function initCmd(root) {
     said.textContent = SAID[c.dataset.cmd];
     before.textContent = sel.trim();
     after.textContent = result;
+    const opening = card.hidden;
     card.hidden = false; empty.hidden = true;
     live.textContent = `After: ${result}`;
-    pop(card);
+    if (opening) to(card, { opacity: [0, 1], y: [14, 0], scale: [0.97, 1] }, { type: "spring", stiffness: 360, damping: 26 });
+    else to(after, { opacity: [0.2, 1], x: [8, 0] }, { type: "spring", stiffness: 400, damping: 28 });
   }));
   $("[data-cmd-replace]", root).addEventListener("click", () => {
     const [a, b] = range;
@@ -249,6 +274,7 @@ function initCmd(root) {
     card.hidden = true; empty.hidden = false;
     empty.textContent = "Replaced. Select some text and try another edit.";
     live.textContent = "Replaced the selection.";
+    pop(ta);
     remember(result);
   });
   $("[data-cmd-close]", root).addEventListener("click", () => {
@@ -257,33 +283,43 @@ function initCmd(root) {
   });
 }
 
-/* ---------- Paste last (⌃⌘V) ---------- */
+/* ---------- Paste last (⌃⌘V): the keycaps press and the text types itself ---------- */
 function initPaste(root) {
   const last = $("[data-paste-last]", root), field = $("[data-paste-field]", root);
   const btn = $("[data-paste-btn]", root), status = $("[data-paste-status]", root);
-  let caret = field.value.length;
-  const sync = () => { last.textContent = lastDictation; };
-  ["select", "keyup", "mouseup", "input", "focus"].forEach((e) => field.addEventListener(e, () => { caret = field.selectionEnd; }));
-  const paste = () => {
+  let caret = field.value.length, typing = 0;
+  const showLast = () => { last.textContent = lastDictation; status.replaceChildren("Last: “", last, "”"); };
+  ["select", "keyup", "mouseup", "input", "focus"].forEach((e) => field.addEventListener(e, () => { if (!typing) caret = field.selectionEnd; }));
+  const paste = async () => {
+    const my = ++typing;
+    const M = motion();
+    if (M) M.animate($$("kbd", btn), { y: [0, 4, 0] }, { duration: 0.28, delay: M.stagger(0.05) });
     const v = field.value, at = Math.min(caret, v.length);
-    const pad = at && !/\s$/.test(v.slice(0, at)) ? " " : "";
-    field.value = v.slice(0, at) + pad + lastDictation + v.slice(at);
-    caret = at + pad.length + lastDictation.length;
+    const text = (at && !/\s$/.test(v.slice(0, at)) ? " " : "") + lastDictation;
+    const head = v.slice(0, at), tail = v.slice(at);
+    status.textContent = "Typing your last dictation again…";
+    if (!reduced()) for (let i = 1; i < text.length; i += 2) {
+      if (my !== typing) return;
+      field.value = head + text.slice(0, i) + tail;
+      await new Promise((r) => setTimeout(r, 12));
+    }
+    field.value = head + text + tail;
+    caret = at + text.length;
+    typing = 0;
     field.focus();
     field.setSelectionRange(caret, caret);
     status.textContent = "Typed your last dictation again.";
-    pop(field);
   };
   field.addEventListener("keydown", (e) => {
     if (e.ctrlKey && e.metaKey && (e.key === "v" || e.key === "V" || e.code === "KeyV")) { e.preventDefault(); paste(); }
   });
   btn.addEventListener("click", paste);
-  document.addEventListener("fx:dictated", sync);
-  sync();
+  document.addEventListener("fx:dictated", () => { if (!typing) showLast(); });
+  showLast();
 }
 
 /* ---------- Accent: presets, any hex, or the Mac's own accent (like Settings › Appearance) ---------- */
-function initAccent(root, fx) {
+function initAccent(root, grid) {
   const radios = $$('input[name="fx-acc"]', root), customRadio = $("[data-acc-custom-radio]", root);
   const color = $("[data-acc-color]", root), hex = $("[data-acc-hex]", root), sys = $("[data-acc-system]", root);
   const set = $("[data-acc-set]", root);
@@ -291,8 +327,9 @@ function initAccent(root, fx) {
   const SYSTEM = CSS.supports("color", "AccentColor") ? "AccentColor" : "#0a84ff";
   let current = "#0a84ff";
   const apply = () => {
-    fx.style.setProperty("--acc", sys.checked ? SYSTEM : current);
+    grid.style.setProperty("--acc", sys.checked ? SYSTEM : current);
     set.classList.toggle("is-off", sys.checked);
+    hex.closest(".hexfield").classList.toggle("is-off", sys.checked);
     if (document.activeElement !== hex) { hex.value = current; hex.removeAttribute("aria-invalid"); }
     color.value = current;
   };
@@ -315,14 +352,34 @@ function initAccent(root, fx) {
   apply();
 }
 
+/* ---------- Bento entrance and hover lift ---------- */
+function initBento(grid) {
+  const M = motion();
+  if (!M) return;
+  const tiles = $$("[data-tile]", grid);
+  grid.setAttribute("data-stagger", ""); // CSS hides the tiles until they animate in
+  let shown = false;
+  const reveal = () => { grid.removeAttribute("data-stagger"); };
+  M.inView(grid, () => {
+    if (shown) return; shown = true;
+    const anim = M.animate(tiles, { opacity: [0, 1], y: [28, 0], scale: [0.97, 1] }, { ...SOFT, delay: M.stagger(0.06) });
+    anim.then(reveal, reveal);
+    // Safety net, as in fx.js: never leave a tile invisible if animation frames don't run.
+    setTimeout(() => { reveal(); tiles.forEach((t) => { t.style.opacity = "1"; t.style.transform = "none"; }); }, 2400);
+  }, { amount: 0.05 });
+  const sp = { type: "spring", stiffness: 380, damping: 26 };
+  M.hover(tiles, (el) => { M.animate(el, { y: -4 }, sp); return () => M.animate(el, { y: 0 }, sp); });
+  M.press(".snip-cue, .keycaps", (el) => { M.animate(el, { scale: 0.95 }, sp); return () => M.animate(el, { scale: 1 }, sp); });
+}
+
 export function initFeatures() {
-  const fx = $("[data-fx]");
-  if (!fx) return;
-  initTabs(fx);
+  const grid = $("[data-bento]");
+  if (!grid) return;
   const parts = [["[data-fx-dict]", initDict], ["[data-fx-learn]", initLearn], ["[data-fx-snip]", initSnip],
-    ["[data-fx-cmd]", initCmd], ["[data-fx-paste]", initPaste], ["[data-fx-accent]", (r) => initAccent(r, fx)]];
+    ["[data-fx-hi]", initHi], ["[data-fx-cmd]", initCmd], ["[data-fx-paste]", initPaste], ["[data-fx-accent]", (r) => initAccent(r, grid)]];
   for (const [sel, init] of parts) {
-    const r = $(sel, fx);
+    const r = $(sel, grid);
     if (r) try { init(r); } catch (err) { console.error(err); }
   }
+  try { initBento(grid); } catch (err) { console.error(err); grid.removeAttribute("data-stagger"); }
 }
