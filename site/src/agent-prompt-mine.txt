@@ -4,8 +4,9 @@
      named Bolo, so the build commands still work.
    - Bundle ID (default app.bolo.Bolo): PRODUCT_BUNDLE_IDENTIFIER in app/project.yml, and
      <same ID>.tests for BoloTests. A new ID is a new app to macOS, with its own permissions.
-   - Accent colour (default blue #0a84ff): boloAccent in app/Bolo/Views/Components/BoloTheme.swift.
-     If Bolo's settings already have an accent picker, I can use that instead.
+   - Default accent colour (blue #0a84ff): AccentTheme.defaultHex in
+     app/Bolo/Views/Components/BoloTheme.swift. It becomes "Default" for anyone who hasn't picked
+     a colour. Anyone can still change it later in Settings › General › Appearance › Accent colour.
    - Default dictation key: fn (default), Right Option, Right Command or Control + Option. It's the
      `?? .fn` fallback in app/Bolo/App/AppModel.swift (.fn, .rightOption, .rightCommand, .controlOption).
    - Signing (step 7), and whether to download the Parakeet model (step 9).

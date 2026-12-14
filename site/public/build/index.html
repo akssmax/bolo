@@ -15,7 +15,7 @@
 <meta property="og:title" content="Build Bolo yourself">
 <meta property="og:description" content="Bolo is open source. Fork it, build it with Xcode and run your own copy on your Mac in about 15 minutes, step by step or with a coding agent such as Claude Code, Codex or Cursor.">
 <meta property="og:url" content="https://bolo.akshaysaini.xyz/build">
-<meta property="og:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150153">
+<meta property="og:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150156">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
@@ -23,19 +23,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Build Bolo yourself">
 <meta name="twitter:description" content="Bolo is open source. Fork it, build it with Xcode and run your own copy on your Mac in about 15 minutes, step by step or with a coding agent such as Claude Code, Codex or Cursor.">
-<meta name="twitter:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150153">
+<meta name="twitter:image" content="https://bolo.akshaysaini.xyz/assets/social-preview.png?v=202612150156">
 <meta name="twitter:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
 
-<link rel="icon" href="/assets/icons/favicon.svg?v=202612150153" type="image/svg+xml">
-<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150153" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150153">
+<link rel="icon" href="/assets/icons/favicon.svg?v=202612150156" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150156" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150156">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150153" as="font" type="font/woff2" crossorigin>
-<script src="/assets/js/theme-init.js?v=202612150153"></script>
-<link rel="stylesheet" href="/assets/css/site.css?v=202612150153">
-<script src="/assets/js/config.js?v=202612150153" defer></script>
-<script src="/assets/js/site.js?v=202612150153" type="module"></script>
-<script src="/assets/js/build.js?v=202612150153" type="module"></script>
+<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150156" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/theme-init.js?v=202612150156"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612150156">
+<script src="/assets/js/config.js?v=202612150156" defer></script>
+<script src="/assets/js/site.js?v=202612150156" type="module"></script>
+<script src="/assets/js/build.js?v=202612150156" type="module"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -44,8 +44,8 @@
 <header class="site-header">
   <div class="nav-capsule glass">
     <a class="brand" href="/" aria-label="Bolo home">
-      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150153" alt="" width="83" height="32">
-      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150153" alt="" width="83" height="32">
+      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150156" alt="" width="83" height="32">
+      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150156" alt="" width="83" height="32">
     </a>
     <nav class="nav" aria-label="Main">
       <ul>
@@ -261,8 +261,9 @@ Rules:
      named Bolo, so the build commands still work.
    - Bundle ID (default app.bolo.Bolo): PRODUCT_BUNDLE_IDENTIFIER in app/project.yml, and
      &lt;same ID&gt;.tests for BoloTests. A new ID is a new app to macOS, with its own permissions.
-   - Accent colour (default blue #0a84ff): boloAccent in app/Bolo/Views/Components/BoloTheme.swift.
-     If Bolo's settings already have an accent picker, I can use that instead.
+   - Default accent colour (blue #0a84ff): AccentTheme.defaultHex in
+     app/Bolo/Views/Components/BoloTheme.swift. It becomes "Default" for anyone who hasn't picked
+     a colour. Anyone can still change it later in Settings › General › Appearance › Accent colour.
    - Default dictation key: fn (default), Right Option, Right Command or Control + Option. It's the
      `?? .fn` fallback in app/Bolo/App/AppModel.swift (.fn, .rightOption, .rightCommand, .controlOption).
    - Signing (step 7), and whether to download the Parakeet model (step 9).
@@ -298,8 +299,9 @@ Rules:
      named Bolo, so the build commands still work.
    - Bundle ID (default app.bolo.Bolo): PRODUCT_BUNDLE_IDENTIFIER in app/project.yml, and
      &lt;same ID&gt;.tests for BoloTests. A new ID is a new app to macOS, with its own permissions.
-   - Accent colour (default blue #0a84ff): boloAccent in app/Bolo/Views/Components/BoloTheme.swift.
-     If Bolo's settings already have an accent picker, I can use that instead.
+   - Default accent colour (blue #0a84ff): AccentTheme.defaultHex in
+     app/Bolo/Views/Components/BoloTheme.swift. It becomes "Default" for anyone who hasn't picked
+     a colour. Anyone can still change it later in Settings › General › Appearance › Accent colour.
    - Default dictation key: fn (default), Right Option, Right Command or Control + Option. It's the
      `?? .fn` fallback in app/Bolo/App/AppModel.swift (.fn, .rightOption, .rightCommand, .controlOption).
    - Signing (step 7), and whether to download the Parakeet model (step 9).
@@ -463,7 +465,7 @@ printf 'CODE_SIGN_IDENTITY = Bolo Self-Signed\nDEVELOPMENT_TEAM =\n' &gt; Local.
           <p class="build-what">Where to change the name, the key and the look.</p>
           <ul class="build-list">
             <li><b>Bundle ID:</b> <code>PRODUCT_BUNDLE_IDENTIFIER</code> (<code>app.bolo.Bolo</code>) and <code>bundleIdPrefix</code> in <code>app/project.yml</code>, then <code>xcodegen generate</code>. A new ID is a new app to macOS, with its own permissions.</li>
-            <li><b>Accent colour:</b> <code>boloAccent</code> (blue, <code>#0a84ff</code>) in <code>Views/Components/BoloTheme.swift</code>. The <a href="#with-agent">builder</a> writes the line for you.</li>
+            <li><b>Accent colour:</b> anyone can pick one in Settings › General › Appearance › Accent colour. To change the default for your copy, set <code>AccentTheme.defaultHex</code> (blue, <code>#0a84ff</code>) in <code>Views/Components/BoloTheme.swift</code>, or add <code>BoloAccentColor</code> (for example <code>"#ff8a4c"</code>) under <code>info › properties</code> in <code>app/project.yml</code>. The <a href="#with-agent">builder</a> writes the line for you.</li>
             <li><b>Hotkey:</b> pick fn, Right Option, Right Command or Control + Option in Bolo’s settings. To change the default, edit the <code>?? .fn</code> fallback in <code>App/AppModel.swift</code>; the key handling is in <code>Engine/HotkeyMonitor.swift</code> and <code>Engine/HotkeyMachine.swift</code>.</li>
             <li><b>Folders</b> in <code>app/Bolo/</code>: <code>Engine/</code> records, transcribes, cleans up and pastes; <code>Engine/Cleanup/</code> holds the cleanup steps; <code>Personalization/</code> your dictionary, snippets and styles; <code>Views/</code> the SwiftUI menu, settings and setup window. (<code>Cleanup/</code> and <code>Personalization/</code> may not be in your copy yet.)</li>
             <li><b>Brand:</b> edit <code>brand/tools/make_brand.swift</code>, then regenerate the logo, icons and DMG background:</li>
@@ -519,8 +521,8 @@ git merge upstream/main</code></pre><button type="button" class="code-copy" data
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150153" alt="Bolo" width="78" height="30">
-        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150153" alt="Bolo" width="78" height="30">
+        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150156" alt="Bolo" width="78" height="30">
+        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150156" alt="Bolo" width="78" height="30">
         <p class="hindi"><span lang="hi">बोलो</span> — Hindi for “speak”.</p>
         <p>Free, private voice dictation for Mac. Requires macOS 26 and Apple silicon.</p>
       </div>

@@ -1,5 +1,5 @@
 /* Build page: the two tabs (agent / by hand) and a copy button on every code block. */
-import { $, $$, initSeg } from "./util.js?v=202612150153";
+import { $, $$, initSeg } from "./util.js?v=202612150156";
 
 /* ---------- Tabs. Without JS both panels show, one after the other. ---------- */
 const bar = $("[data-build-switch]");
@@ -64,7 +64,7 @@ if (form && tpl && mineTpl && out) {
     if (c.bundle !== DEF.bundle) L.push(`   - Bundle ID: ${c.bundle}. Set PRODUCT_BUNDLE_IDENTIFIER for the Bolo target in app/project.yml,\n     and ${c.bundle}.tests for BoloTests.`);
     if (c.accent !== DEF.accent) {
       const [r, g, b] = rgb(c.accent);
-      L.push(`   - Accent colour: ${c.accent}. In app/Bolo/Views/Components/BoloTheme.swift set\n     static let boloAccent = Color(red: ${r} / 255, green: ${g} / 255, blue: ${b} / 255)\n     If Bolo's settings already have an accent picker, make ${c.accent} its default too.`);
+      L.push(`   - Default accent colour: ${c.accent}. In app/Bolo/Views/Components/BoloTheme.swift, in enum AccentTheme, set\n     static let defaultHex = "${c.accent}"\n     It becomes "Default" in Settings › General › Appearance › Accent colour; people can still pick another.`);
     }
     if (c.key !== DEF.key) L.push(`   - Default dictation key: ${KEYS[c.key]}. In app/Bolo/App/AppModel.swift change the \`?? .fn\`\n     fallback to \`?? .${c.key}\`. Skip the 🌐 key setting in step 9.`);
     const code = L.length > 0;
