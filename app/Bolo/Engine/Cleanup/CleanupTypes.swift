@@ -81,7 +81,7 @@ enum CleanupWords {
 
     /// Words that may follow a number as its unit in a corrected span ("3 pm", "4 baje", "50 rupees").
     static let numberSuffixes: Set<String> = [
-        "am", "pm", "a.m.", "p.m.", "o'clock", "baje", "bajey", "percent", "%", "rupees", "rupee", "rs",
+        "am", "pm", "a.m.", "p.m.", "a.m", "p.m", "o'clock", "baje", "bajey", "percent", "%", "rupees", "rupee", "rs",
         "dollars", "dollar", "bucks", "pounds", "euros", "lakh", "lakhs", "crore", "crores", "thousand",
         "hundred", "million", "billion", "k", "minutes", "minute", "mins", "hours", "hour", "hrs", "days", "day",
         "weeks", "week", "months", "month", "years", "year", "people", "pax", "tickets", "seats", "units",

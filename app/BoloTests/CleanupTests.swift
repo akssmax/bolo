@@ -37,6 +37,16 @@ final class CleanupTests: XCTestCase {
         ])
     }
 
+    /// Apple Speech punctuates as it goes, so a spoken correction arrives as its own sentence.
+    func testCorrectionsInPunctuatedTranscripts() {
+        check([
+            ("Let's move tomorrow's meeting to 3 PM. No, wait. 4 p.m.", "Let's move tomorrow's meeting to 4 p.m."),
+            ("Let's meet at 3 pm, no wait, 4 pm.", "Let's meet at 4 pm."),
+            ("Send it to John. Sorry, Sarah.", "Send it to Sarah."),
+            ("The call is on Monday. No, I meant Tuesday.", "The call is on Tuesday."),
+        ])
+    }
+
     func testNonCorrectiveUsesAreKept() {
         check([
             ("I actually enjoyed it", "I actually enjoyed it."),
