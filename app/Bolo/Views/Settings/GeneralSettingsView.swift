@@ -1,14 +1,14 @@
 import SwiftUI
 
 /// Settings › General (mockup: Settings.dc.html). Same controls and bindings as before,
-/// in glass cards.
+/// in a grouped Form.
 struct GeneralSettingsView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         @Bindable var model = model
         SettingsCard("Shortcuts", footer: "Hold to dictate, let go to type. Double-tap for hands-free, then tap once to stop. Hold and press Space to switch to hands-free. Esc cancels.") {
-            SettingsRow("Dictation key", subtitle: "The key you hold to talk.", icon: "keyboard") {
+            SettingsRow("Dictation key", subtitle: "The key you hold to talk.") {
                 Picker("Dictation key", selection: $model.hotkey) {
                     ForEach(HotkeyChoice.allCases) { Text($0.label).tag($0) }
                 }
@@ -25,19 +25,22 @@ struct GeneralSettingsView: View {
                 KeyCaps(["esc"])
             }
             if model.hotkey == .fn {
-                SettingsRow("Globe key", subtitle: "Set System Settings › Keyboard › “Press 🌐 key to” to “Do Nothing”.",
-                            icon: "globe", iconTint: .orange) {
+                SettingsRow("Globe key", subtitle: "Set System Settings › Keyboard › “Press 🌐 key to” to “Do Nothing”.") {
                     Button("Open") { Permissions.openKeyboardSettings() }
-                        .buttonStyle(.glass)
                 }
             }
         }
 
         SettingsCard("Language", footer: "Hinglish uses Apple Speech (English, India) for now and is never translated. A dedicated Hinglish model is planned.") {
             SettingsRow("Language", subtitle: "Auto picks per app.", icon: "character.bubble") {
-                SegmentedGlass(selection: $model.language, options: DictationLanguage.allCases, compact: true) { $0.label }
+                Picker("Language", selection: $model.language) {
+                    ForEach(DictationLanguage.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
             }
-            SettingsRow("Apple Speech accent", icon: "waveform") {
+            SettingsRow("Apple Speech accent", icon: "waveform", iconTint: .indigo) {
                 Picker("Apple Speech accent", selection: $model.accent) {
                     ForEach(AppleAccent.allCases) { Text($0.label).tag($0) }
                 }
@@ -49,14 +52,14 @@ struct GeneralSettingsView: View {
         SettingsCard("Live text and cleanup") {
             SettingsRow("Show words in the pill while you speak",
                         subtitle: "A preview from Apple Speech. With Parakeet, Apple Speech runs alongside just for the preview, and Parakeet still writes the final text. What gets typed is the cleaned version.",
-                        icon: "text.word.spacing") {
+                        icon: "text.word.spacing", iconTint: .teal) {
                 Toggle("Show words in the pill while you speak", isOn: $model.livePreview)
                     .labelsHidden()
                     .toggleStyle(.switch)
             }
             SettingsRow("Clean up with on-device AI (English)",
                         subtitle: "Fillers (um, uh, you know, matlab, yaar), “scratch that” and “no, I meant …” are always handled by rules. The AI pass uses Apple Intelligence on this Mac and is skipped for Hinglish.",
-                        icon: "sparkles") {
+                        icon: "sparkles", iconTint: .purple) {
                 Toggle("Clean up with on-device AI (English)", isOn: $model.aiCleanup)
                     .labelsHidden()
                     .toggleStyle(.switch)
@@ -64,15 +67,14 @@ struct GeneralSettingsView: View {
         }
 
         SettingsCard("Permissions") {
-            SettingsRow("Microphone", subtitle: "Only listens while you hold the key.", icon: "mic") {
+            SettingsRow("Microphone", subtitle: "Only listens while you hold the key.", icon: "mic.fill", iconTint: .red) {
                 StatusBadge(text: model.micStatus.label, ok: model.micStatus == .granted)
             }
-            SettingsRow("Accessibility", subtitle: "Notices the key and types into the app you're in.", icon: "accessibility") {
+            SettingsRow("Accessibility", subtitle: "Notices the key and types into the app you're in.", icon: "accessibility", iconTint: .blue) {
                 StatusBadge(text: model.accessibilityStatus.label, ok: model.accessibilityStatus == .granted)
             }
-            SettingsRow("Setup", subtitle: "Permissions, speech model and a quick test.", icon: "checklist") {
+            SettingsRow("Setup", subtitle: "Permissions, speech model and a quick test.", icon: "checklist", iconTint: .gray) {
                 Button("Open setup…") { WindowManager.shared.showOnboarding() }
-                    .buttonStyle(.glass)
             }
         }
     }

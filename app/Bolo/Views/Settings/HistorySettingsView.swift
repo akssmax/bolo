@@ -26,41 +26,39 @@ struct HistorySettingsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            SectionHeader(title: SettingsSection.history.title, subtitle: SettingsSection.history.subtitle) {
-                Text("\(records.count) dictations")
-            }
-            HStack(spacing: 10) {
-                HStack(spacing: 6) {
-                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                    TextField("Search what you said", text: $query)
-                        .textFieldStyle(.plain)
-                }
-                .padding(.horizontal, 10)
-                .frame(height: 30)
-                .glassEffect(.regular, in: .rect(cornerRadius: 9))
-                .frame(maxWidth: 300)
-                Toggle("Show what you said", isOn: $showRaw)
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
-                Spacer()
-                Button("Clear all", role: .destructive) { confirmClear = true }
-                    .buttonStyle(.glass)
-                    .disabled(records.isEmpty)
-            }
+        Group {
             if records.isEmpty {
                 empty
             } else {
-                HStack(alignment: .top, spacing: 14) {
-                    list.frame(width: 300)
-                    if let selected { detail(selected) }
+                HStack(alignment: .top, spacing: 16) {
+                    list
+                        .frame(minWidth: 220, idealWidth: 280, maxWidth: 300)
+                        .frame(minHeight: 0, maxHeight: .infinity)
+                    if let selected {
+                        ScrollView { detail(selected) }
+                            .frame(minHeight: 0, maxHeight: .infinity)
+                    }
                 }
+                .padding(20)
             }
         }
-        .padding(.horizontal, 32)
-        .padding(.top, 8)
-        .padding(.bottom, 20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .searchable(text: $query, placement: .toolbar, prompt: "Search what you said")
+        .toolbar {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Toggle(isOn: $showRaw) {
+                    Label("Show what you said", systemImage: "text.quote")
+                }
+                .help("Show what you said under each dictation")
+                Button(role: .destructive) {
+                    confirmClear = true
+                } label: {
+                    Label("Clear all", systemImage: "trash")
+                }
+                .help("Delete all \(records.count) dictations")
+                .disabled(records.isEmpty)
+            }
+        }
         .confirmationDialog("Delete all \(records.count) dictations?", isPresented: $confirmClear) {
             Button("Delete All", role: .destructive) {
                 try? context.delete(model: DictationRecord.self)
@@ -72,17 +70,11 @@ struct HistorySettingsView: View {
     }
 
     private var empty: some View {
-        VStack(spacing: 8) {
-            IconTile("clock.arrow.circlepath", size: 44)
-            Text("Nothing yet").font(.system(size: 15, weight: .semibold))
+        ContentUnavailableView {
+            Label("Nothing yet", systemImage: "clock.arrow.circlepath")
+        } description: {
             Text("Hold \(model.hotkey.keyCaps.joined(separator: " ")) and speak. Your dictations show up here, kept only on this Mac.")
-                .font(.system(size: 13))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
         }
-        .padding(40)
-        .frame(maxWidth: .infinity)
-        .glassCard()
     }
 
     private var list: some View {
@@ -116,11 +108,11 @@ struct HistorySettingsView: View {
                         .padding(.horizontal, 12)
                         .padding(.vertical, 9)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(isSelected ? Color.boloAccent.opacity(0.18) : Color.primary.opacity(0.05),
-                                    in: .rect(cornerRadius: 10))
+                        .background(isSelected ? Color.accentColor.opacity(0.18) : .clear,
+                                    in: .rect(cornerRadius: 8))
                         .overlay {
                             if isSelected {
-                                RoundedRectangle(cornerRadius: 10).strokeBorder(Color.boloAccent.opacity(0.5))
+                                RoundedRectangle(cornerRadius: 8).strokeBorder(Color.accentColor.opacity(0.5))
                             }
                         }
                         .contentShape(Rectangle())
@@ -132,9 +124,9 @@ struct HistorySettingsView: View {
                     }
                 }
             }
-            .padding(8)
+            .padding(6)
         }
-        .glassCard(cornerRadius: 16)
+        .background(.background.secondary, in: .rect(cornerRadius: 12))
     }
 
     private func detail(_ record: DictationRecord) -> some View {
@@ -142,7 +134,7 @@ struct HistorySettingsView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("\(record.date.formatted(date: .abbreviated, time: .shortened)) in \(record.appName)")
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.title3.bold())
                     Text("\(record.engine) · \(Int(record.duration.rounded())) seconds")
                         .font(.system(size: 12.5))
                         .foregroundStyle(.secondary)
@@ -153,18 +145,15 @@ struct HistorySettingsView: View {
                 } label: {
                     Label("Copy", systemImage: "doc.on.doc")
                 }
-                .buttonStyle(.glass)
                 Button(role: .destructive) {
                     delete(record)
                 } label: {
                     Image(systemName: "trash")
                 }
-                .buttonStyle(.glass)
                 .help("Delete")
             }
             quote("You said", record.rawText, italic: true)
             quote("Bolo typed", record.cleanedText, italic: false)
-            Spacer(minLength: 0)
             Text("Kept only on this Mac. Right-click a dictation to copy or delete it.")
                 .font(.system(size: 11.5))
                 .foregroundStyle(.secondary)
@@ -185,7 +174,7 @@ struct HistorySettingsView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassCard()
+        .background(.background.secondary, in: .rect(cornerRadius: 12))
     }
 
     private func delete(_ record: DictationRecord) {

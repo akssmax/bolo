@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Debug-only harness for screenshots. Opens a window instead of starting dictation:
 ///
-///     BOLO_UI_DEMO=settings|onboarding|menu  BOLO_APPEARANCE=light|dark  Bolo -settingsSection models
+///     BOLO_UI_DEMO=settings|onboarding|menu  BOLO_APPEARANCE=light|dark  BOLO_SETTINGS_SECTION=models
 ///
 /// `menu` shows the menu dropdown in a plain glass panel (the real one needs a click on the
 /// status item).
@@ -22,7 +22,13 @@ enum UIDemo {
         guard let demo = env["BOLO_UI_DEMO"] else { return false }
         let model = AppModel.shared
         switch demo {
-        case "settings": WindowManager.shared.showSettings()
+        case "settings":
+            WindowManager.shared.showSettings()
+            // BOLO_WINDOW_SIZE=760x560 resizes the window, e.g. to check the minimum size.
+            if let size = env["BOLO_WINDOW_SIZE"]?.split(separator: "x").compactMap({ Double($0) }), size.count == 2,
+               let window = NSApp.windows.first(where: { $0.isVisible && $0.styleMask.contains(.titled) }) {
+                window.setContentSize(NSSize(width: size[0], height: size[1]))
+            }
         case "onboarding": WindowManager.shared.showOnboarding()
         case "menu":
             let root = MenuView()

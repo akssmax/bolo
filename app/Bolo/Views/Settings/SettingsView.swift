@@ -37,7 +37,7 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         switch self {
         case .general: "gearshape"
         case .models: "square.3.layers.3d"
-        case .languageStyle: "translate"
+        case .languageStyle: "character.bubble"
         case .dictionary: "book.closed"
         case .snippets: "chevron.left.forwardslash.chevron.right"
         case .history: "clock.arrow.circlepath"
@@ -47,7 +47,9 @@ enum SettingsSection: String, CaseIterable, Identifiable {
     }
 }
 
-/// Settings window: a glass sidebar with eight sections and the privacy badge.
+/// Settings window: the system sidebar (NavigationSplitView + List(.sidebar)) with eight
+/// sections and a quiet privacy footer; each section is a grouped Form, titled in the toolbar
+/// like System Settings.
 struct SettingsView: View {
     @State private var selection: SettingsSection = Self.initialSection
 
@@ -63,28 +65,20 @@ struct SettingsView: View {
     var body: some View {
         NavigationSplitView {
             List(SettingsSection.allCases, selection: Binding($selection)) { section in
-                Label {
-                    Text(section.title)
-                } icon: {
-                    Image(systemName: section.icon).foregroundStyle(.primary)
-                }
-                .tag(section)
+                Label(section.title, systemImage: section.icon)
+                    .tag(section)
             }
             .listStyle(.sidebar)
-            .safeAreaInset(edge: .bottom) {
-                PrivacyBadge()
-                    .padding(10)
-            }
-            .frame(minWidth: 220)
-            .navigationSplitViewColumnWidth(min: 220, ideal: 220, max: 280)
+            .safeAreaInset(edge: .bottom) { PrivacyFooter() }
+            .frame(minWidth: 210)
+            .navigationSplitViewColumnWidth(min: 210, ideal: 215)
             .toolbar(removing: .sidebarToggle)
         } detail: {
             SettingsDetail(section: selection)
                 .navigationTitle(selection.title)
-                .toolbar(removing: .title)
-                .toolbar(.hidden, for: .windowToolbar)
+                .navigationSubtitle(selection.subtitle)
         }
-        .frame(minWidth: 820, minHeight: 560)
+        .frame(minWidth: 760, minHeight: 560)
     }
 }
 
@@ -94,52 +88,39 @@ private struct SettingsDetail: View {
     let section: SettingsSection
 
     var body: some View {
-        Group {
-            switch section {
-            case .general: SettingsPage(section) { GeneralSettingsView() }
-            case .models: SettingsPage(section) { ModelsSettingsView() }
-            case .history: HistorySettingsView()
-            case .languageStyle: SettingsPage(section) { LanguageStylePlaceholderView() }
-            case .dictionary: SettingsPage(section) { DictionaryPlaceholderView() }
-            case .snippets: SettingsPage(section) { SnippetsPlaceholderView() }
-            case .privacy: SettingsPage(section) { PrivacyPlaceholderView() }
-            case .about: SettingsPage(section) { AboutPlaceholderView() }
-            }
+        switch section {
+        case .general: SettingsPage { GeneralSettingsView() }
+        case .models: SettingsPage { ModelsSettingsView() }
+        case .history: HistorySettingsView()
+        case .languageStyle: SettingsPage { LanguageStylePlaceholderView() }
+        case .dictionary: SettingsPage { DictionaryPlaceholderView() }
+        case .snippets: SettingsPage { SnippetsPlaceholderView() }
+        case .privacy: SettingsPage { PrivacyPlaceholderView() }
+        case .about: SettingsPage { AboutPlaceholderView() }
         }
-        .background(GlassBackdrop())
     }
 }
 
-/// A scrolling section page: header, then cards, at a readable width.
-struct SettingsPage<Content: View, Accessory: View>: View {
-    let section: SettingsSection
-    @ViewBuilder var accessory: Accessory
+/// A section page: a grouped Form, the native macOS settings look. Put `SettingsCard`s in it.
+struct SettingsPage<Content: View>: View {
     @ViewBuilder var content: Content
 
-    init(_ section: SettingsSection, @ViewBuilder accessory: () -> Accessory, @ViewBuilder content: () -> Content) {
-        self.section = section
-        self.accessory = accessory()
-        self.content = content()
-    }
-
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                SectionHeader(title: section.title, subtitle: section.subtitle) { accessory }
-                content
-            }
-            .frame(maxWidth: 760, alignment: .leading)
-            .padding(.horizontal, 32)
-            .padding(.top, 8)
-            .padding(.bottom, 32)
-            .frame(maxWidth: .infinity)
-        }
-        .scrollContentBackground(.hidden)
+        Form { content }
+            .formStyle(.grouped)
     }
 }
 
-extension SettingsPage where Accessory == EmptyView {
-    init(_ section: SettingsSection, @ViewBuilder content: () -> Content) {
-        self.init(section, accessory: { EmptyView() }, content: content)
+/// "Nothing leaves your Mac", small and quiet at the foot of the sidebar.
+private struct PrivacyFooter: View {
+    var body: some View {
+        Label("Nothing leaves your Mac", systemImage: "lock.fill")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 12)
+            .help("Speech and cleanup run on this Mac. Nothing is uploaded.")
+            .accessibilityElement(children: .combine)
     }
 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A speech or cleanup model, as a glass card (mockup: Settings-Models.dc.html):
+/// A speech or cleanup model (mockup: Settings-Models.dc.html), as a Form row:
 /// icon tile, name with status pills, one-line description, size, speed and an action.
 struct ModelCard<Action: View, Footer: View>: View {
     let name: String
@@ -11,54 +11,79 @@ struct ModelCard<Action: View, Footer: View>: View {
     /// 1–5 bars, with a word under them ("Fastest").
     var speed: (Int, String)?
     var highlighted = false
+    /// Draw its own rounded box (outside a Form, e.g. onboarding). In a Form it's a plain row.
+    var boxed = false
     @ViewBuilder var action: Action
     @ViewBuilder var footer: Footer
 
+    /// Below this width the size, speed and button move under the description.
+    private static var stackBelow: CGFloat { 520 }
+    @State private var width: CGFloat = 600
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 14) {
-                IconTile(icon, tint: highlighted ? .boloAccent : .primary, size: 36)
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 6) {
-                        Text(name).font(.system(size: 14.5, weight: .semibold))
-                        ForEach(pills, id: \.0) { StatusPill($0.0, tone: $0.1) }
-                    }
-                    Text(detail)
-                        .font(.system(size: 12.5))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+            if width < Self.stackBelow {
+                HStack(alignment: .top, spacing: 12) { tile; info }
+                HStack(spacing: 14) {
+                    meta
+                    Spacer(minLength: 0)
+                    action
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if let size {
-                    Text(size)
-                        .font(.system(size: 13, weight: .medium).monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .frame(minWidth: 56, alignment: .trailing)
+                .padding(.leading, 44)
+            } else {
+                HStack(spacing: 12) {
+                    tile
+                    info
+                    meta
+                    action.frame(minWidth: 64, alignment: .trailing)
                 }
-                if let speed {
-                    SpeedBars(level: speed.0, label: speed.1)
-                }
-                action
-                    .frame(minWidth: 72, alignment: .trailing)
             }
             footer
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .glassCard(tint: highlighted ? Color.boloAccent.opacity(0.08) : nil)
-        .overlay {
-            if highlighted {
-                RoundedRectangle(cornerRadius: 14).strokeBorder(Color.boloAccent.opacity(0.45), lineWidth: 1)
+        .padding(.vertical, boxed ? 12 : 4)
+        .padding(.horizontal, boxed ? 14 : 0)
+        .background {
+            if boxed { RoundedRectangle(cornerRadius: 12).fill(.background.secondary) }
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+    }
+
+    private var tile: some View {
+        IconTile(icon, tint: highlighted ? .boloAccent : .gray, size: 32)
+    }
+
+    private var info: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 6) {
+                Text(name).fontWeight(.semibold)
+                ForEach(pills, id: \.0) { StatusPill($0.0, tone: $0.1) }
             }
+            Text(detail)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private var meta: some View {
+        if let size {
+            Text(size)
+                .font(.callout.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .fixedSize()
+        }
+        if let speed {
+            SpeedBars(level: speed.0, label: speed.1)
         }
     }
 }
 
 extension ModelCard where Footer == EmptyView {
     init(name: String, detail: String, icon: String, pills: [(String, StatusPill.Tone)] = [], size: String? = nil,
-         speed: (Int, String)? = nil, highlighted: Bool = false, @ViewBuilder action: () -> Action) {
+         speed: (Int, String)? = nil, highlighted: Bool = false, boxed: Bool = false, @ViewBuilder action: () -> Action) {
         self.init(name: name, detail: detail, icon: icon, pills: pills, size: size, speed: speed,
-                  highlighted: highlighted, action: action, footer: { EmptyView() })
+                  highlighted: highlighted, boxed: boxed, action: action, footer: { EmptyView() })
     }
 }
 
@@ -95,10 +120,10 @@ struct AppleSpeechCard: View {
                   pills: [("Built in", .neutral), model.appleReady ? ("Ready", .good) : (model.appleStatus, .warning)],
                   size: "System",
                   speed: (4, "Very fast"),
-                  highlighted: showsUse && inUse && model.parakeetReady) {
+                  highlighted: inUse,
+                  boxed: !showsUse) {
             if showsUse, model.parakeetReady, model.englishEngine != .apple {
                 Button("Use") { model.englishEngine = .apple }
-                    .buttonStyle(.glass)
             } else if showsUse, model.parakeetReady {
                 StatusPill("In use", tone: .info)
             }
@@ -121,23 +146,24 @@ struct ParakeetRow: View {
                          pills: pills,
                          size: "480 MB",
                          speed: (5, "Fastest"),
-                         highlighted: inUse && showsManage) {
+                         highlighted: inUse,
+                         boxed: !showsManage) {
             if model.parakeetReady {
                 if showsManage {
                     HStack(spacing: 6) {
-                        if model.englishEngine != .parakeet {
+                        if model.englishEngine == .parakeet {
+                        StatusPill("In use", tone: .info)
+                    } else {
                             Button("Use") { model.englishEngine = .parakeet }
-                                .buttonStyle(.glass)
                         }
                         Button("Delete", role: .destructive) { model.deleteParakeet() }
-                            .buttonStyle(.glass)
                     }
                 } else {
                     StatusPill("Installed", tone: .good)
                 }
             } else if model.parakeetProgress == nil {
                 Button("Download") { model.loadParakeet() }
-                    .buttonStyle(.glassProminent)
+                    .buttonStyle(.borderedProminent)
             }
         } footer: {
             if let progress = model.parakeetProgress {

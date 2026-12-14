@@ -98,24 +98,3 @@ struct SegmentedGlass<T: Hashable>: View {
         .fixedSize(horizontal: compact, vertical: false)
     }
 }
-
-/// "Nothing leaves your Mac · Speech and cleanup run on this Mac."
-struct PrivacyBadge: View {
-    var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Label {
-                Text("Nothing leaves your Mac").font(.system(size: 12, weight: .semibold))
-            } icon: {
-                Image(systemName: "lock.fill").font(.system(size: 10)).foregroundStyle(Color.boloOrange)
-            }
-            Text("Speech and cleanup run on this Mac.")
-                .font(.system(size: 11.5))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassEffect(.regular, in: .rect(cornerRadius: 12))
-        .accessibilityElement(children: .combine)
-    }
-}

@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// A rounded glass card that stacks rows with hairline dividers between them.
+/// One group of settings: a `Section` of a grouped `Form`, with an optional header and footer.
+/// The Form draws the rounded box and the dividers, as in System Settings.
 ///
 ///     SettingsCard("Shortcuts") {
 ///         SettingsRow("Talk", subtitle: "Hold to dictate") { KeyCaps(["fn"]) }
-///         SettingsRow("Hands-free") { … }
 ///     }
 struct SettingsCard<Content: View>: View {
     var label: String?
@@ -18,25 +18,16 @@ struct SettingsCard<Content: View>: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if let label { CardLabel(label) }
-            VStack(spacing: 0) {
-                Group(subviews: content) { rows in
-                    ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
-                        if index > 0 {
-                            Divider().padding(.leading, 16)
-                        }
-                        row
-                    }
-                }
-            }
-            .glassCard()
+        Section {
+            content
+        } header: {
+            if let label { Text(label) }
+        } footer: {
             if let footer {
                 Text(footer)
-                    .font(.system(size: 12))
+                    .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 4)
             }
         }
     }
@@ -71,10 +62,9 @@ struct SettingsRow<Trailing: View>: View {
             if let icon { IconTile(icon, tint: iconTint) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(size: 13.5, weight: .medium))
                 if let subtitle {
                     Text(subtitle)
-                        .font(.system(size: 12))
+                        .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -82,10 +72,8 @@ struct SettingsRow<Trailing: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             trailing
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, subtitle == nil ? 11 : 10)
-        .frame(minHeight: 48)
-        .accessibilityElement(children: .combine)
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .contain)
     }
 }
 
@@ -101,24 +89,25 @@ struct ValueRow: View {
     let value: String
     var subtitle: String?
     var icon: String?
+    var iconTint: Color = .gray
 
     var body: some View {
-        SettingsRow(title, subtitle: subtitle, icon: icon) {
+        SettingsRow(title, subtitle: subtitle, icon: icon, iconTint: iconTint) {
             Text(value)
-                .font(.system(size: 13.5).monospacedDigit())
+                .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.trailing)
         }
     }
 }
 
-/// A rounded square holding an SF Symbol, for rows and model cards.
+/// A filled rounded square holding a white SF Symbol, like System Settings' row icons.
 struct IconTile: View {
     let symbol: String
     var tint: Color = .boloAccent
-    var size: CGFloat = 28
+    var size: CGFloat = 22
 
-    init(_ symbol: String, tint: Color = .boloAccent, size: CGFloat = 28) {
+    init(_ symbol: String, tint: Color = .boloAccent, size: CGFloat = 22) {
         self.symbol = symbol
         self.tint = tint
         self.size = size
@@ -126,11 +115,10 @@ struct IconTile: View {
 
     var body: some View {
         Image(systemName: symbol)
-            .font(.system(size: size * 0.5, weight: .medium))
-            .foregroundStyle(tint)
+            .font(.system(size: size * 0.52, weight: .semibold))
+            .foregroundStyle(.white)
             .frame(width: size, height: size)
-            .background(tint.opacity(0.14), in: .rect(cornerRadius: size * 0.28))
-            .overlay(RoundedRectangle(cornerRadius: size * 0.28).strokeBorder(.primary.opacity(0.08)))
+            .background(tint.gradient, in: .rect(cornerRadius: size * 0.26))
             .accessibilityHidden(true)
     }
 }

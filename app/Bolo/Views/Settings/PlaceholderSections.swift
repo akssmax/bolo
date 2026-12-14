@@ -41,27 +41,19 @@ struct SnippetsPlaceholderView: View {
 
 struct PrivacyPlaceholderView: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 14) {
-                IconTile("lock.shield", tint: .boloOrange, size: 40)
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Nothing leaves your Mac").font(.system(size: 17, weight: .bold))
-                    HStack(spacing: 6) {
-                        ForEach(["Speech recognised on this Mac", "Cleanup on this Mac", "No account, no cloud", "Works offline"], id: \.self) {
-                            StatusPill($0, tone: .good, icon: "checkmark")
-                        }
-                    }
-                }
+        SettingsCard {
+            SettingsRow("Nothing leaves your Mac", icon: "lock.fill", iconTint: .boloOrange) {
+                EmptyView()
             }
-            .padding(18)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .glassCard(cornerRadius: 16)
-            ComingSoonCard(icon: SettingsSection.privacy.icon, items: [
-                ("Keep history for", "Choose how long dictations stay on this Mac."),
-                ("Delete all history", "For now, use Clear all in History."),
-                ("Screen context", "Off by default. Reads words near your cursor so names come out right."),
-            ])
+            ForEach(["Speech recognised on this Mac", "Cleanup on this Mac", "No account, no cloud", "Works offline"], id: \.self) {
+                Label($0, systemImage: "checkmark").foregroundStyle(.secondary)
+            }
         }
+        ComingSoonCard(icon: SettingsSection.privacy.icon, items: [
+            ("Keep history for", "Choose how long dictations stay on this Mac."),
+            ("Delete all history", "For now, use Clear all in History."),
+            ("Screen context", "Off by default. Reads words near your cursor so names come out right."),
+        ])
     }
 }
 
@@ -74,7 +66,8 @@ struct AboutPlaceholderView: View {
     }
 
     var body: some View {
-        HStack(spacing: 16) {
+        Section {
+          HStack(spacing: 16) {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
                 .frame(width: 72, height: 72)
@@ -87,8 +80,9 @@ struct AboutPlaceholderView: View {
                 Text("Free, open-source dictation for Mac. Speech and cleanup run on your Mac.")
                     .foregroundStyle(.secondary)
             }
+          }
+          .padding(.vertical, 4)
         }
-        .padding(.vertical, 4)
         ComingSoonCard(icon: SettingsSection.about.icon, items: [
             ("Licence and source", "Links to the code and how to report an issue."),
             ("Built with", "FluidAudio, Parakeet, Apple Speech and Foundation Models, with their licences."),
@@ -102,25 +96,15 @@ struct ComingSoonCard: View {
     let items: [(String, String)]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 12) {
-                IconTile(icon, tint: .boloOrange, size: 32)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Coming in the next build").font(.system(size: 14.5, weight: .semibold))
-                    Text("Here's what this section will hold.")
-                        .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
+        SettingsCard {
+            SettingsRow("Coming in the next build", subtitle: "Here's what this section will hold.",
+                        icon: icon, iconTint: .boloOrange) {
                 StatusPill("Coming soon", tone: .brand)
             }
-            .padding(16)
             ForEach(items, id: \.0) { item in
-                Divider().padding(.leading, 16)
                 SettingsRow(item.0, subtitle: item.1)
-                    .foregroundStyle(.primary.opacity(0.75))
+                    .foregroundStyle(.secondary)
             }
         }
-        .glassCard()
     }
 }

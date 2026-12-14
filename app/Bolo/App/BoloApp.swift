@@ -60,7 +60,7 @@ final class WindowManager {
     }
 
     func showSettings() {
-        show(id: "settings", title: "Bolo Settings", size: NSSize(width: 980, height: 700)) {
+        show(id: "settings", title: "Bolo Settings", size: NSSize(width: 860, height: 640)) {
             SettingsView()
         }
     }
