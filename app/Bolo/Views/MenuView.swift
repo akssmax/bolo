@@ -81,6 +81,20 @@ struct MenuView: View {
 
             Divider()
 
+            if let memory = model.memoryLine {
+                HStack {
+                    Text("Memory")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Text(memory)
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                }
+                .font(.caption)
+                .padding(.horizontal, 4)
+                .help("Physical memory, as Activity Monitor shows it. Apple Speech runs in a system service outside Bolo.")
+            }
+
             HStack {
                 Button("Settings…") {
                     dismiss()

@@ -51,6 +51,12 @@ final class AppModel {
     private(set) var hotkeyActive = false
     private(set) var micStatus = Permissions.microphone
     private(set) var accessibilityStatus = Permissions.accessibility
+    /// Bolo's memory footprint (as Activity Monitor shows it), refreshed every second.
+    private(set) var appMemory: UInt64?
+    /// Apple's speech service, which runs outside Bolo.
+    private(set) var appleServiceMemory: UInt64 = 0
+    /// How much loading Parakeet added to Bolo's footprint.
+    private(set) var parakeetMemory: UInt64?
     /// The last thing typed, shown in the menu's "You said / Typed as" preview.
     private(set) var lastRaw: String?
 
@@ -107,7 +113,10 @@ final class AppModel {
         refreshPermissions()
         // Poll permissions so the onboarding window and hotkey react as soon as they're granted.
         pollTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.refreshPermissions() }
+            MainActor.assumeIsolated {
+                self?.refreshPermissions()
+                self?.refreshMemory()
+            }
         }
         prepareApple()
         prepareHinglishIfNeeded()
@@ -125,6 +134,11 @@ final class AppModel {
         if accessibilityStatus == .granted, !monitor.isRunning {
             hotkeyActive = monitor.start()
         }
+    }
+
+    func refreshMemory() {
+        appMemory = MemoryUsage.current()
+        appleServiceMemory = MemoryUsage.appleSpeechService()
     }
 
     func finishOnboarding() {
@@ -161,9 +175,13 @@ final class AppModel {
         parakeetProgress = 0
         Task {
             do {
+                let before = MemoryUsage.current() ?? 0
                 try await parakeet.prepare { [weak self] fraction, status in
                     self?.parakeetProgress = fraction
                     self?.parakeetStatus = status
+                }
+                if let after = MemoryUsage.current(), after > before {
+                    parakeetMemory = after - before
                 }
                 parakeetReady = true
                 parakeetStatus = "Ready"
@@ -180,6 +198,7 @@ final class AppModel {
         try? ParakeetTranscriber.deleteModel()
         englishEngine = .apple
         parakeetReady = false
+        parakeetMemory = nil
         parakeetStatus = "Not downloaded"
     }
 
@@ -198,6 +217,18 @@ final class AppModel {
     var engineName: String {
         if englishEngine == .parakeet, parakeetReady, language != .hinglish { return "Parakeet v2" }
         return language == .hinglish ? "Apple Speech (en-IN)" : "Apple Speech (\(accent.rawValue))"
+    }
+
+    /// One line for the menu, e.g. "Bolo 140 MB, incl. Parakeet ~85 MB".
+    var memoryLine: String? {
+        guard let app = appMemory else { return nil }
+        var line = "Bolo \(MemoryUsage.format(app))"
+        if engineName == "Parakeet v2", let p = parakeetMemory {
+            line += ", incl. Parakeet ~\(MemoryUsage.format(p))"
+        } else if appleServiceMemory > 0, engineName != "Parakeet v2" {
+            line += " · Apple speech service \(MemoryUsage.format(appleServiceMemory))"
+        }
+        return line
     }
 
     var statusLine: String {

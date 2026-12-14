@@ -85,6 +85,14 @@ private struct ModelSettings: View {
                     Button("Delete Parakeet model", role: .destructive) { model.deleteParakeet() }
                 }
             }
+            Section("Memory") {
+                LabeledContent("Bolo, total", value: model.appMemory.map(MemoryUsage.format) ?? "–")
+                LabeledContent("Parakeet v2 model", value: model.parakeetMemory.map { "~" + MemoryUsage.format($0) } ?? (model.parakeetReady ? "–" : "Not loaded"))
+                LabeledContent("Apple speech service", value: model.appleServiceMemory > 0 ? MemoryUsage.format(model.appleServiceMemory) : "Idle")
+                Text("Physical memory, as Activity Monitor's Memory column shows it. Parakeet runs inside Bolo, mostly on the Neural Engine. Apple Speech runs in a macOS service (localspeechrecognition) that other apps can share. Updates every second.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             Section("Cleanup engine") {
                 LabeledContent("Apple Foundation Models", value: AICleaner.isAvailable ? "Available" : "Not available")
                 Text("Models download from Hugging Face once, then work offline. Speech and cleanup never leave your Mac.")
