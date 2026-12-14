@@ -42,7 +42,7 @@ final class CommandCardController {
         panel.isOpaque = false
         panel.hasShadow = false
         panel.hidesOnDeactivate = false
-        host = CommandCardHostingView(rootView: AnyView(CommandModeCard().environment(model)))
+        host = CommandCardHostingView(rootView: AnyView(CommandModeCard().environment(model).boloTint()))
         host.sizingOptions = [.intrinsicContentSize]
         panel.contentView = host
         host.onSizeChange = { [weak self] in self?.fit() }

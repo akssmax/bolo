@@ -76,6 +76,12 @@ struct GeneralSettingsView: View {
             }
         }
 
+        SettingsCard("Appearance", footer: "Used for switches, buttons and highlights in Bolo's windows, menu and pill.") {
+            SettingsRow("Accent colour", icon: "paintpalette.fill", iconTint: .boloAccent) {
+                AccentThemePicker()
+            }
+        }
+
         SettingsCard("Permissions") {
             SettingsRow("Microphone", subtitle: "Only listens while you hold the key.", icon: "mic.fill", iconTint: .red) {
                 StatusBadge(text: model.micStatus.label, ok: model.micStatus == .granted)

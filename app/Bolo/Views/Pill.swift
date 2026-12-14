@@ -23,7 +23,7 @@ final class PillController {
         panel.hasShadow = false
         panel.hidesOnDeactivate = false
         panel.isMovableByWindowBackground = false
-        host = PillHostingView(rootView: AnyView(PillView().environment(model)))
+        host = PillHostingView(rootView: AnyView(PillView().environment(model).boloTint()))
         host.sizingOptions = [.intrinsicContentSize]
         panel.contentView = host
         host.onSizeChange = { [weak self] in self?.fit() }

@@ -12,6 +12,7 @@ struct BoloApp: App {
             MenuView()
                 .environment(model)
                 .modelContainer(model.container)
+                .boloTint()
         } label: {
             MenuBarIcon(phase: model.phase)
         }
@@ -79,6 +80,7 @@ final class WindowManager {
         let root = content()
             .environment(model)
             .modelContainer(model.container)
+            .boloTint()
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: size),
                               styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                               backing: .buffered, defer: false)

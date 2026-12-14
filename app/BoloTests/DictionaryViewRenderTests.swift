@@ -45,4 +45,9 @@ final class DictionaryViewRenderTests: XCTestCase {
         try render(HistorySettingsView().environment(model).modelContainer(model.container),
                    size: CGSize(width: 680, height: 640), name: "settings-history.png")
     }
+
+    func testRenderAccentPicker() throws {
+        try render(Form { SettingsCard("Appearance") { SettingsRow("Accent colour", icon: "paintpalette.fill") { AccentThemePicker() } } }
+            .formStyle(.grouped), size: CGSize(width: 560, height: 140), name: "accent-picker.png")
+    }
 }
