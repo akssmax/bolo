@@ -9,10 +9,15 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
+    # Release placeholder: where Sparkle looks for updates. Replace before the first public release.
+    BOLO_APPCAST_URL: "https://REPLACE_DOMAIN/appcast.xml"
 packages:
   FluidAudio:
     url: https://github.com/FluidInference/FluidAudio.git
     exactVersion: 0.18.7
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.11.0
 targets:
   Bolo:
     type: application
@@ -20,9 +25,10 @@ targets:
     sources: [Bolo]
     configFiles:
       Debug: Signing.xcconfig
-      Release: Signing.xcconfig
+      Release: Release.xcconfig
     dependencies:
       - package: FluidAudio
+      - package: Sparkle
     info:
       path: Bolo/Info.plist
       properties:
@@ -34,16 +40,26 @@ targets:
         LSUIElement: true
         NSMicrophoneUsageDescription: "Bolo listens only while you hold the dictation key, and turns your speech into text on this Mac. Audio never leaves your Mac."
         NSSpeechRecognitionUsageDescription: "Bolo uses Apple's on-device speech recognition to turn what you say into text."
+        SUFeedURL: $(BOLO_APPCAST_URL)
+        SUPublicEDKey: "vGVokwRyHap4pi/9EKDwLIrhdyljeoB1FxVoJP5WR6M="
     entitlements:
       path: Bolo/Bolo.entitlements
       properties:
         com.apple.security.device.audio-input: true
+        # Hardened Runtime's library validation only accepts frameworks with the app's Team ID.
+        # A self-signed identity has no Team ID, so without this the app can't load its own
+        # embedded Sparkle.framework. Remove once Bolo is signed with a Developer ID.
+        com.apple.security.cs.disable-library-validation: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.bolo.Bolo
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ENABLE_HARDENED_RUNTIME: NO
         GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          ENABLE_HARDENED_RUNTIME: NO
+        Release:
+          ENABLE_HARDENED_RUNTIME: YES
   BoloTests:
     type: bundle.unit-test
     platform: macOS

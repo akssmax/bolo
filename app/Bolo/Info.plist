@@ -30,5 +30,9 @@
 	<string>Bolo listens only while you hold the dictation key, and turns your speech into text on this Mac. Audio never leaves your Mac.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Bolo uses Apple's on-device speech recognition to turn what you say into text.</string>
+	<key>SUFeedURL</key>
+	<string>$(BOLO_APPCAST_URL)</string>
+	<key>SUPublicEDKey</key>
+	<string>vGVokwRyHap4pi/9EKDwLIrhdyljeoB1FxVoJP5WR6M=</string>
 </dict>
 </plist>

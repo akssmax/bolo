@@ -102,6 +102,11 @@ struct MenuView: View {
                 }
                 .keyboardShortcut(",")
                 Spacer()
+                Button("Check for Updates…") {
+                    dismiss()
+                    Updater.shared.checkForUpdates()
+                }
+                Spacer()
                 Button("Quit") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
             }

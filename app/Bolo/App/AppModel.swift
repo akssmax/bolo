@@ -114,6 +114,7 @@ final class AppModel {
 
     func launch() {
         guard !isTesting else { return }
+        Updater.shared.start()
         monitor.choice = hotkey
         monitor.onEvent = { [weak self] event in self?.handle(event) }
         recorder.onChunk = { [weak self] _ in
