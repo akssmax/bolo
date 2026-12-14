@@ -32,7 +32,7 @@ Instruments: the app emits Points of Interest signposts (`PerfSignposts`): `Reco
 | Audio stop | < 1 ms | `AVAudioEngine.stop` |
 | Parakeet `finish()` | 48–101 ms (3–12 s clips) | first call after load ~60 ms, no warm-up needed |
 | Apple Speech `finish()` | 26–144 ms | `begin()` is 0.01 ms: the pre-opened analyzer session works |
-| Rules (`TextCleaner`) | 0.64 ms per dictation | |
+| Rules (`TextCleaner`) | 0.64 ms per dictation (0.27 ms with the new pipeline rules on main 48d893b) | |
 | Foundation Models polish, model warm | 720–850 ms | ~85% of the wait |
 | Foundation Models polish, model cold (after ~6 min unused) | 1,837 / 2,094 ms | |
 | Paste | AX lookup + ⌘V; then a fixed 250 ms wait before the clipboard is restored and the pill hides | not timed in real apps (no-focus rule) |
@@ -108,12 +108,14 @@ CLS is 0 and TBT is 0 ms everywhere, so the 95+ mobile target is already met.
 
 ## Lands after other merges
 
-- Once the personalisation `AICleaner` (with its own `prewarm(_:)`) is merged, switch `ModelWarmup.prewarmCleanup()` to `AICleaner.prewarm(request)`, so the prewarmed instructions match the request's prompt.
-- `bench/perf` links `Personalization/Dictionary` (ParakeetTranscriber needs `ParakeetVocabulary`). When the `Engine/Cleanup/` modules land, `AICleaner` will need them: add `ln -s ../../../../app/Bolo/Engine/Cleanup Cleanup` in `bench/perf/Sources/perfbench`, as cleanbench does.
+- **Rebased onto `main` at 48d893b.** That `main` already has the cleanup pipeline, snippets, styles and the dictionary. The key-down prewarm now calls the pipeline's own `AICleaner.prewarm(CleanupRequest(level: cleanupLevel))`, and only when AI cleanup is on, the level isn't `.none` and the language isn't Hinglish.
+- **Still to do after the merge:** the prewarm doesn't know the target app's style and vocabulary at key down, so it warms the model and the base instructions only. That's the expensive part when the model is cold (1.6–2.1 s → 0.7–0.9 s). Warming the exact prompt would need `AppContext` at key down. `contextTask` already reads it then, so it could chain off that later.
+- **Signposts:** the cleanup interval now covers the whole `process()` (snippet → rules → Foundation Models → styles → dictionary): signpost `Cleanup`.
+- **Linking for perfbench:** `bench/perf` links `Engine/Cleanup/` and the non-view files of `Personalization/Dictionary/`. New dependencies of `AICleaner` or `ParakeetTranscriber` need linking there too.
 
 ## Verification
 
-- **Tests:** `xcodebuild test` (Debug, the scheme's test config) ran 99 tests: 0 failures, 1 skipped. A Release test run hung before the runner connected, both times, in this environment.
+- **Tests:** `xcodebuild test` (Debug, the scheme's test config) on the rebased branch (main 48d893b + perf) ran 200 tests: 0 failures, 2 skipped. A Release test run hung before the runner connected, both times, in this environment.
 - **Builds:** the Release build with all three commits compiled. The idle numbers come from that build's headless launch.
 - **Site:** I didn't touch any file in `site/`. The site session is editing it, and the score is already 99–100. The numbers above are for `main` at the time of measuring.
 - **Not measured:** the pill/HUD's rendering cost while recording, key-press → recording-start time, and paste timing in real apps. All three need the mic or a focused app.
