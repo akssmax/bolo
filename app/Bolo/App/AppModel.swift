@@ -24,6 +24,10 @@ final class AppModel {
     var aiCleanup: Bool {
         didSet { defaults.set(aiCleanup, forKey: "aiCleanup") }
     }
+    /// How much cleanup changes what you said: None, Light (default) or Medium.
+    var cleanupLevel: CleanupLevel {
+        didSet { defaults.set(cleanupLevel.rawValue, forKey: "cleanupLevel") }
+    }
     var hotkey: HotkeyChoice {
         didSet { defaults.set(hotkey.rawValue, forKey: "hotkey"); monitor.choice = hotkey; machine = HotkeyMachine() }
     }
@@ -94,6 +98,17 @@ final class AppModel {
     @ObservationIgnored private let inserter = Inserter()
     /// The personal dictionary (Personalization/Dictionary).
     @ObservationIgnored let dictionary = DictionaryStore.shared
+    /// Voice shortcuts ("my address"). Saved in Application Support.
+    let snippets = SnippetStore()
+    /// Language & style: spelling variant, per-category and per-app styles and modes.
+    let styles = StyleSettingsStore()
+    /// The app and (for browsers) the site being dictated into, read off the main thread while
+    /// you speak.
+    @ObservationIgnored private var contextTask: Task<AppContext, Never>?
+    /// The language for the current dictation: the app's own mode in Language & style, else the menu's.
+    @ObservationIgnored private var recordingLanguage: DictationLanguage = .english
+    /// The last dictation's cleanup, kept for "Undo AI edit" (`undoText`).
+    @ObservationIgnored private(set) var lastCleanup: CleanupOutcome?
     /// Learns dictionary words from the user's own fixes after Bolo types.
     @ObservationIgnored lazy var learner: CorrectionLearner = {
         let learner = CorrectionLearner(store: dictionary)
@@ -132,6 +147,7 @@ final class AppModel {
         isTesting = env["XCTestConfigurationFilePath"] != nil || env["XCTestBundlePath"] != nil
         language = DictationLanguage(rawValue: defaults.string(forKey: "language") ?? "") ?? .english
         aiCleanup = defaults.object(forKey: "aiCleanup") as? Bool ?? true
+        cleanupLevel = CleanupLevel(rawValue: defaults.string(forKey: "cleanupLevel") ?? "") ?? .light
         hotkey = HotkeyChoice(rawValue: defaults.string(forKey: "hotkey") ?? "") ?? .fn
         let accent = AppleAccent(rawValue: defaults.string(forKey: "accent") ?? "") ?? .systemDefault
         self.accent = accent
@@ -217,7 +233,9 @@ final class AppModel {
     }
 
     private func prepareHinglishIfNeeded() {
-        guard !isTesting, language != .english, accent != .india, hinglishApple == nil else { return }
+        // Needed when the menu says Hinglish or Auto, or when an app is set to dictate in Hinglish.
+        let perApp = styles.settings.hinglishEnabled && styles.settings.apps.contains { $0.mode == .hinglish || $0.mode == .auto }
+        guard !isTesting, language != .english || perApp, accent != .india, hinglishApple == nil else { return }
         let t = AppleSpeechTranscriber(accent: .india)
         hinglishApple = t
         Task { try? await t.prepare { _, _ in } }
@@ -256,7 +274,9 @@ final class AppModel {
     }
 
     /// The engine for the next dictation.
-    private var chosenTranscriber: Transcriber {
+    private var chosenTranscriber: Transcriber { transcriber(for: language) }
+
+    private func transcriber(for language: DictationLanguage) -> Transcriber {
         switch language {
         case .hinglish:
             if accent == .india { return apple }
@@ -343,7 +363,9 @@ final class AppModel {
             return
         }
 
-        let transcriber = chosenTranscriber
+        let frontmost = NSWorkspace.shared.frontmostApplication
+        let mode = styles.settings.language(for: frontmost?.bundleIdentifier, default: language)
+        let transcriber = transcriber(for: mode)
         guard transcriber.isReady else {
             machine.reset()
             show(message: "Speech model is still setting up…")
@@ -364,7 +386,14 @@ final class AppModel {
         fed = 0
         sessionOpen = false
         active = transcriber
-        target = NSWorkspace.shared.frontmostApplication
+        target = frontmost
+        recordingLanguage = mode
+        if let frontmost {
+            let pid = frontmost.processIdentifier, bundleID = frontmost.bundleIdentifier, name = frontmost.localizedName
+            contextTask = Task.detached { AppContextReader.read(pid: pid, bundleID: bundleID, appName: name) }
+        } else {
+            contextTask = nil
+        }
         monitor.listening = true
         messageTask?.cancel()
         levels = Array(repeating: 0, count: levels.count)
@@ -456,7 +485,8 @@ final class AppModel {
         let duration = recorder.duration
         let peak = recorder.peak
         let target = self.target
-        let language = self.language
+        let language = recordingLanguage
+        let contextTask = self.contextTask
         let isCommand = monitor.controlWithTrigger
 
         Task {
@@ -491,32 +521,76 @@ final class AppModel {
                 return
             }
 
-            let hinglish = language == .hinglish || (language == .auto && LanguageGuess.isHinglish(raw))
-            var cleaned = TextCleaner.clean(raw)
-            if aiCleanup, !hinglish, let polished = await AICleaner.polish(cleaned) {
-                cleaned = polished
-            }
-            guard session == id, !cleaned.isEmpty else {
+            let bundleID = target?.bundleIdentifier
+            let context = await contextTask?.value
+                ?? AppContext(bundleID: bundleID, appName: target?.localizedName, url: nil, windowTitle: nil,
+                              category: AppCategorizer.category(bundleID: bundleID), source: nil)
+            let result = await process(raw: raw, language: language, context: context)
+            guard session == id, !result.text.isEmpty else {
                 finish(id, message: "Didn't catch any words")
                 return
             }
-
-            // The dictionary goes last, after cleanup and AI, so its words win.
-            let beforeDictionary = cleaned
-            cleaned = dictionary.apply(to: cleaned)
-            let fixedByDictionary = cleaned != beforeDictionary
-
+            let cleaned = result.text
+            lastCleanup = result.cleanup
             let outcome = await inserter.insert(cleaned)
             lastRaw = raw
             lastInserted = cleaned
             save(raw: raw, cleaned: cleaned, target: target, engine: transcriber.displayName, duration: duration,
-                 fixedByDictionary: fixedByDictionary)
-            if outcome == .pasted || outcome == .pastedUnverified {
+                 fixedByDictionary: result.fixedByDictionary)
+            if result.snippet == nil, outcome == .pasted || outcome == .pastedUnverified {
                 learner.observeInsertion(text: cleaned, app: target)
             }
             finish(id, message: outcome.message)
             refreshVocabulary()
         }
+    }
+
+    struct ProcessedText {
+        var text: String
+        /// The snippet that fired, if any. Its text was typed as saved, with no cleanup.
+        var snippet: Snippet?
+        var cleanup: CleanupOutcome?
+        var fixedByDictionary = false
+    }
+
+    /// From what the transcriber heard to what gets typed, in this order:
+    /// snippet → cleanup (rules, then Apple's model for English) → style rules → dictionary.
+    func process(raw: String, language: DictationLanguage, context: AppContext) async -> ProcessedText {
+        await Self.process(raw: raw, language: language, context: context, level: cleanupLevel, aiCleanup: aiCleanup,
+                           snippets: snippets, styles: styles, dictionary: dictionary)
+    }
+
+    /// The same, with every input passed in, for tests.
+    static func process(raw: String, language: DictationLanguage, context: AppContext,
+                        level: CleanupLevel, aiCleanup: Bool,
+                        snippets: SnippetStore, styles: StyleSettingsStore, dictionary: DictionaryStore,
+                        now: Date = .now) async -> ProcessedText {
+        let resolved = styles.resolve(for: context)
+
+        // 1. Snippets: the saved text is typed exactly as is; only the words around it are cleaned.
+        if let match = SnippetMatcher.match(raw, in: snippets.snippets, bundleID: context.bundleID, now: now) {
+            let text = match.text(cleaningSurroundingsWith: {
+                TextCleaner.clean($0, options: TextCleaner.Options(level: level, variant: resolved.variant))
+            })
+            snippets.recordUse(id: match.snippet.id)
+            return ProcessedText(text: text, snippet: match.snippet)
+        }
+
+        // 2. Cleanup. Hinglish never goes to Apple's model (it has no Hindi), and no local model
+        //    ships yet, so Hinglish gets the rules only. Code and raw styles skip the AI too.
+        let hinglish = language == .hinglish || (language == .auto && LanguageGuess.isHinglish(raw))
+        let cleanup = await CleanupPipeline.run(
+            raw: raw, language: hinglish ? .hinglish : .english, level: level, variant: resolved.variant,
+            style: StylePrompt.instructions(for: resolved),
+            vocabulary: dictionary.entries.map(\.phrase),
+            local: nil, useAI: aiCleanup && !hinglish && resolved.style.allowsAIRewrite)
+
+        // 3. Style rules: casual or formal, spelling variant.
+        let styled = StyleRules.apply(cleanup.final, resolved)
+
+        // 4. The dictionary goes last, so its words win.
+        let final = dictionary.apply(to: styled)
+        return ProcessedText(text: final, cleanup: cleanup, fixedByDictionary: final != styled)
     }
 
     private func feedRemaining(to transcriber: Transcriber) {

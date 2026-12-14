@@ -4,27 +4,25 @@ import SwiftUI
 // (Bolo/Personalization/**). Each is wired in SettingsDetail (SettingsView.swift); swap one
 // line there per section when its view lands:
 //
-//   LanguageStylePlaceholderView → StylesSettingsView
-//   SnippetsPlaceholderView      → SnippetsSettingsView
 //   PrivacyPlaceholderView       → (privacy settings)
 //   AboutPlaceholderView         → (about page)
 
-struct LanguageStylePlaceholderView: View {
+/// Settings › Language & style: the styles module's own grouped Form.
+struct LanguageStyleSectionView: View {
+    @Environment(AppModel.self) private var model
+
     var body: some View {
-        ComingSoonCard(icon: SettingsSection.languageStyle.icon, items: [
-            ("Spelling and phrasing", "US, UK or Indian English: “We'll organise the colour review. Budget: ₹2 lakh.”"),
-            ("Hinglish default mode", "English, Hinglish or Auto, picked per app."),
-            ("Per-app styles", "Formal in Mail, casual in Slack and WhatsApp, code in Cursor."),
-        ])
+        @Bindable var model = model
+        StylesSettingsView(store: model.styles, defaultMode: $model.language)
     }
 }
 
-struct SnippetsPlaceholderView: View {
+/// Settings › Snippets.
+struct SnippetsSectionView: View {
+    @Environment(AppModel.self) private var model
+
     var body: some View {
-        ComingSoonCard(icon: SettingsSection.snippets.icon, items: [
-            ("Voice shortcuts", "Say “my address” and Bolo types the whole thing."),
-            ("Templates", "Sign-offs, links and replies you use every day."),
-        ])
+        SnippetsSettingsView(store: model.snippets, showsTitle: false)
     }
 }
 
@@ -76,6 +74,13 @@ struct AboutPlaceholderView: View {
             ("Licence and source", "Links to the code and how to report an issue."),
             ("Built with", "FluidAudio, Parakeet, Apple Speech and Foundation Models, with their licences."),
         ])
+        SettingsCard("US and UK spelling list") {
+            Text(SpellingVariants.licenseNotice)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 

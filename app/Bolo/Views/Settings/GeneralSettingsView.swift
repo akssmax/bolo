@@ -57,6 +57,16 @@ struct GeneralSettingsView: View {
                     .labelsHidden()
                     .toggleStyle(.switch)
             }
+            SettingsRow("Cleanup",
+                        subtitle: "None types what you said. Light removes fillers and fixes punctuation. Medium also tightens the wording.",
+                        icon: "wand.and.stars", iconTint: .orange) {
+                Picker("Cleanup", selection: $model.cleanupLevel) {
+                    ForEach(CleanupLevel.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+            }
             SettingsRow("Clean up with on-device AI (English)",
                         subtitle: "Fillers (um, uh, you know, matlab, yaar), “scratch that” and “no, I meant …” are always handled by rules. The AI pass uses Apple Intelligence on this Mac and is skipped for Hinglish.",
                         icon: "sparkles", iconTint: .purple) {
