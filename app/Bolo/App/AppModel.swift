@@ -37,6 +37,20 @@ final class AppModel {
     var englishEngine: SpeechEngine {
         didSet { defaults.set(englishEngine.rawValue, forKey: "englishEngine") }
     }
+    /// Bias Apple Speech towards dictionary words. Off by default: the only Apple module that
+    /// takes hints recognises worse overall (see AppleSpeechTranscriber.vocabulary).
+    var useDictionaryWithApple: Bool {
+        didSet { defaults.set(useDictionaryWithApple, forKey: "useDictionaryWithApple"); refreshVocabulary() }
+    }
+    /// Bias Parakeet towards dictionary words with FluidAudio's CTC rescoring. Needs the 98 MB
+    /// CTC model, downloaded only when the user asks (`downloadParakeetVocabularyModel`).
+    var useDictionaryWithParakeet: Bool {
+        didSet { defaults.set(useDictionaryWithParakeet, forKey: "useDictionaryWithParakeet"); refreshVocabulary() }
+    }
+    /// Download progress of the CTC model, 0…1, while downloading.
+    private(set) var parakeetVocabularyProgress: Double?
+    private(set) var parakeetVocabularyDownloaded = ParakeetVocabulary.isModelDownloaded
+
     /// Show words in the pill while you speak. The pasted text is still the cleaned version.
     var livePreview: Bool {
         didSet { defaults.set(livePreview, forKey: "livePreview") }
@@ -78,6 +92,22 @@ final class AppModel {
     @ObservationIgnored private let recorder = AudioRecorder()
     @ObservationIgnored private let monitor = HotkeyMonitor()
     @ObservationIgnored private let inserter = Inserter()
+    /// The personal dictionary (Personalization/Dictionary).
+    @ObservationIgnored let dictionary = DictionaryStore.shared
+    /// Learns dictionary words from the user's own fixes after Bolo types.
+    @ObservationIgnored lazy var learner: CorrectionLearner = {
+        let learner = CorrectionLearner(store: dictionary)
+        learner.onLearn = { [weak self] entries in
+            guard let self, !entries.isEmpty else { return }
+            self.refreshVocabulary()
+            // Don't interrupt a dictation with it.
+            if case .idle = self.phase {
+                self.show(message: "Learned " + entries.map { "“\($0.phrase)”" }.joined(separator: ", "))
+            }
+        }
+        return learner
+    }()
+    @ObservationIgnored private let parakeetVocabulary = ParakeetVocabulary()
     @ObservationIgnored private lazy var commandMode = CommandMode(inserter: inserter) { [weak self] in self?.show(message: $0) }
     @ObservationIgnored private var machine = HotkeyMachine()
     @ObservationIgnored private var apple: AppleSpeechTranscriber
@@ -107,6 +137,8 @@ final class AppModel {
         self.accent = accent
         englishEngine = SpeechEngine(rawValue: defaults.string(forKey: "englishEngine") ?? "") ?? .apple
         livePreview = defaults.object(forKey: "livePreview") as? Bool ?? true
+        useDictionaryWithApple = defaults.bool(forKey: "useDictionaryWithApple")
+        useDictionaryWithParakeet = defaults.bool(forKey: "useDictionaryWithParakeet")
         apple = AppleSpeechTranscriber(accent: accent)
         container = isTesting
             ? try! ModelContainer(for: DictationRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
@@ -168,6 +200,7 @@ final class AppModel {
     // MARK: - Engines
 
     private func prepareApple() {
+        refreshVocabulary() // before prepare, so the first pre-warmed session has the words
         appleReady = false
         appleStatus = "Setting up…"
         let apple = self.apple
@@ -325,6 +358,7 @@ final class AppModel {
         }
 
         commandMode.close()
+        learner.dictationWillStart()
         session += 1
         let id = session
         fed = 0
@@ -467,11 +501,21 @@ final class AppModel {
                 return
             }
 
+            // The dictionary goes last, after cleanup and AI, so its words win.
+            let beforeDictionary = cleaned
+            cleaned = dictionary.apply(to: cleaned)
+            let fixedByDictionary = cleaned != beforeDictionary
+
             let outcome = await inserter.insert(cleaned)
             lastRaw = raw
             lastInserted = cleaned
-            save(raw: raw, cleaned: cleaned, target: target, engine: transcriber.displayName, duration: duration)
+            save(raw: raw, cleaned: cleaned, target: target, engine: transcriber.displayName, duration: duration,
+                 fixedByDictionary: fixedByDictionary)
+            if outcome == .pasted || outcome == .pastedUnverified {
+                learner.observeInsertion(text: cleaned, app: target)
+            }
             finish(id, message: outcome.message)
+            refreshVocabulary()
         }
     }
 
@@ -524,13 +568,51 @@ final class AppModel {
 
     // MARK: - History
 
-    private func save(raw: String, cleaned: String, target: NSRunningApplication?, engine: String, duration: Double) {
+    private func save(raw: String, cleaned: String, target: NSRunningApplication?, engine: String, duration: Double,
+                      fixedByDictionary: Bool = false) {
         let record = DictationRecord(rawText: raw, cleanedText: cleaned,
                                      appName: target?.localizedName ?? "Unknown app",
                                      appBundleID: target?.bundleIdentifier,
-                                     engine: engine, duration: duration)
+                                     engine: engine, duration: duration, fixedByDictionary: fixedByDictionary)
         container.mainContext.insert(record)
         try? container.mainContext.save()
+    }
+
+    // MARK: - Dictionary hints for the speech engines
+
+    /// Hands the dictionary to the engines that are switched on for it. Cheap when nothing
+    /// changed; called at launch, after each dictation, when a word is learned and when a
+    /// setting changes. Apple's pre-warmed session is rebuilt only if its words changed.
+    func refreshVocabulary() {
+        guard !isTesting else { return }
+        apple.vocabulary = useDictionaryWithApple ? dictionary.vocabularyHints(for: .apple) : []
+        // The Hinglish transcriber never gets hints: the hint-capable module writes Devanagari.
+        let hints = useDictionaryWithParakeet ? dictionary.vocabularyHints(for: .parakeet) : []
+        parakeet.vocabulary = hints.isEmpty ? nil : parakeetVocabulary
+        let vocabulary = parakeetVocabulary
+        Task {
+            do { try await vocabulary.configure(hints: hints) } catch { vocabulary.unload() }
+            if hints.isEmpty { vocabulary.unload() }
+        }
+    }
+
+    /// Downloads FluidAudio's CTC model (~98 MB) for Parakeet dictionary boosting. Only ever
+    /// called from the user's button.
+    func downloadParakeetVocabularyModel() {
+        guard parakeetVocabularyProgress == nil, !ParakeetVocabulary.isModelDownloaded else { return }
+        parakeetVocabularyProgress = 0
+        Task {
+            do {
+                try await ParakeetVocabulary.downloadModel { p in
+                    Task { @MainActor in AppModel.shared.parakeetVocabularyProgress = p }
+                }
+                parakeetVocabularyDownloaded = ParakeetVocabulary.isModelDownloaded
+                if parakeetVocabularyDownloaded { useDictionaryWithParakeet = true }
+            } catch {
+                show(message: "Couldn't download the dictionary model: \(error.localizedDescription)")
+            }
+            parakeetVocabularyProgress = nil
+        }
     }
 
     /// ⌃⌘V: types the last dictation again, wherever the cursor is now.

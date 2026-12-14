@@ -11,8 +11,12 @@ final class DictationRecord {
     var appBundleID: String?
     var engine: String
     var duration: Double
+    /// The personal dictionary changed something in this dictation (History's "Needs a fix" tag).
+    /// Added after 0.1; the default lets SwiftData migrate older stores in place.
+    var fixedByDictionary: Bool = false
 
-    init(date: Date = .now, rawText: String, cleanedText: String, appName: String, appBundleID: String?, engine: String, duration: Double) {
+    init(date: Date = .now, rawText: String, cleanedText: String, appName: String, appBundleID: String?, engine: String,
+         duration: Double, fixedByDictionary: Bool = false) {
         self.date = date
         self.rawText = rawText
         self.cleanedText = cleanedText
@@ -20,15 +24,19 @@ final class DictationRecord {
         self.appBundleID = appBundleID
         self.engine = engine
         self.duration = duration
+        self.fixedByDictionary = fixedByDictionary
     }
 }
 
 enum HistoryStore {
     /// ~/Library/Application Support/Bolo/History.store
-    static func makeContainer() -> ModelContainer {
-        let dir = URL.applicationSupportDirectory.appending(path: "Bolo", directoryHint: .isDirectory)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let config = ModelConfiguration(url: dir.appending(path: "History.store"))
+    static var defaultURL: URL {
+        URL.applicationSupportDirectory.appending(path: "Bolo", directoryHint: .isDirectory).appending(path: "History.store")
+    }
+
+    static func makeContainer(url: URL = defaultURL) -> ModelContainer {
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let config = ModelConfiguration(url: url)
         do {
             return try ModelContainer(for: DictationRecord.self, configurations: config)
         } catch {
