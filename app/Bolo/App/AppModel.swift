@@ -66,6 +66,8 @@ final class AppModel {
     private(set) var parakeetMemory: UInt64?
     /// The last thing typed, shown in the menu's "You said / Typed as" preview.
     private(set) var lastRaw: String?
+    /// The last text Bolo typed, for ⌃⌘V.
+    @ObservationIgnored private var lastInserted: String?
 
     let container: ModelContainer
     let isTesting: Bool
@@ -120,6 +122,7 @@ final class AppModel {
         #endif
         Updater.shared.start()
         monitor.choice = hotkey
+        monitor.pasteKeyCode = Int64(Inserter.keyCode(for: "v") ?? 9)
         monitor.onEvent = { [weak self] event in self?.handle(event) }
         recorder.onChunk = { [weak self] _ in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.feed() } }
@@ -262,6 +265,10 @@ final class AppModel {
     // MARK: - Hotkey
 
     private func handle(_ event: HotkeyMonitor.Event) {
+        if event == .pasteLast {
+            pasteLastDictation()
+            return
+        }
         let now = ProcessInfo.processInfo.systemUptime
         let input: HotkeyMachine.Input = switch event {
         case .down: .down(now)
@@ -269,6 +276,7 @@ final class AppModel {
         case .space: .space
         case .otherKey: .otherKey
         case .escape: .escape
+        case .pasteLast: .otherKey // handled above
         }
         switch machine.handle(input) {
         case .none: break
@@ -461,6 +469,7 @@ final class AppModel {
 
             let outcome = await inserter.insert(cleaned)
             lastRaw = raw
+            lastInserted = cleaned
             save(raw: raw, cleaned: cleaned, target: target, engine: transcriber.displayName, duration: duration)
             finish(id, message: outcome.message)
         }
@@ -522,6 +531,28 @@ final class AppModel {
                                      engine: engine, duration: duration)
         container.mainContext.insert(record)
         try? container.mainContext.save()
+    }
+
+    /// ⌃⌘V: types the last dictation again, wherever the cursor is now.
+    func pasteLastDictation() {
+        switch phase {
+        case .recording, .transcribing: return
+        default: break
+        }
+        var text = lastInserted
+        if text == nil {
+            var latest = FetchDescriptor<DictationRecord>(sortBy: [SortDescriptor(\.date, order: .reverse)])
+            latest.fetchLimit = 1
+            text = (try? container.mainContext.fetch(latest))?.first?.cleanedText
+        }
+        guard let text, !text.isEmpty else {
+            show(message: "Nothing dictated yet")
+            return
+        }
+        Task {
+            let outcome = await inserter.insert(text)
+            if let message = outcome.message { show(message: message) }
+        }
     }
 
     func copyToClipboard(_ text: String) {
