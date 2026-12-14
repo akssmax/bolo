@@ -136,19 +136,135 @@
     </div>
   </section>
 
-  <!-- 4. Features: styles, Hinglish, the rest -->
-  <section id="features" aria-labelledby="features-title">
+  <!-- 4. Features: interactive mini-demos of what Bolo learns and how you make it yours -->
+  <section id="features" class="fx-sec" aria-labelledby="features-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <span class="eyebrow">Features</span>
-        <h2 id="features-title">Fits the way you write.</h2>
+        <span class="eyebrow">Features <span class="tag-soon fx-tag">In the first release</span></span>
+        <h2 id="features-title">Learns how you write. Made yours.</h2>
+        <p class="lede">Your words, your shortcuts, your tone in every app. Try each one: they all run right here in your browser.</p>
       </div>
 
-      <div class="duo">
-        <article class="panel glass" data-reveal data-styles>
+      <div class="fx glass" data-reveal data-fx>
+        <div class="fx-tabs" role="tablist" aria-label="Features">
+          <button type="button" role="tab" id="fxt-dict" aria-controls="fx-dict" aria-selected="true">Dictionary</button>
+          <button type="button" role="tab" id="fxt-learn" aria-controls="fx-learn" aria-selected="false" tabindex="-1">Learns your fixes</button>
+          <button type="button" role="tab" id="fxt-snip" aria-controls="fx-snip" aria-selected="false" tabindex="-1">Snippets</button>
+          <button type="button" role="tab" id="fxt-cmd" aria-controls="fx-cmd" aria-selected="false" tabindex="-1">Command mode</button>
+          <button type="button" role="tab" id="fxt-styles" aria-controls="fx-styles" aria-selected="false" tabindex="-1">Per-app styles</button>
+          <button type="button" role="tab" id="fxt-paste" aria-controls="fx-paste" aria-selected="false" tabindex="-1">Paste last</button>
+          <button type="button" role="tab" id="fxt-hinglish" aria-controls="fx-hinglish" aria-selected="false" tabindex="-1">Hinglish</button>
+          <button type="button" role="tab" id="fxt-accent" aria-controls="fx-accent" aria-selected="false" tabindex="-1">Your colour</button>
+        </div>
+
+        <!-- Dictionary -->
+        <div class="fx-panel" role="tabpanel" id="fx-dict" aria-labelledby="fxt-dict" data-fx-dict>
           <div class="panel-head">
-            <h3>Per-app styles <span class="tag-soon">Next release</span></h3>
-            <p>One sentence, styled for where it lands. A preview of a feature in development.</p>
+            <h3>Personal dictionary</h3>
+            <p>Names, brands and jargon, spelled your way. Add how it sounds and Bolo writes it right, every time.</p>
+          </div>
+          <div class="fx-grid">
+            <div class="fx-col">
+              <p class="fx-label" id="fx-dict-list-label">Your words</p>
+              <ul class="fx-dict-list" aria-labelledby="fx-dict-list-label" data-dict-list></ul>
+              <form class="fx-add" data-dict-form>
+                <label class="fx-field"><span>Word</span><input type="text" name="word" required maxlength="32" autocomplete="off" spellcheck="false" placeholder="Priyanka"></label>
+                <label class="fx-field"><span>Sounds like</span><input type="text" name="sounds" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="pre yanka"></label>
+                <button type="submit" class="btn btn-glass fx-btn">Add</button>
+              </form>
+            </div>
+            <div class="fx-col">
+              <p class="fx-label">You say</p>
+              <div class="fx-chips" role="group" aria-label="Example dictations" data-dict-says>
+                <button type="button" class="chip" aria-pressed="true" data-say="open the zero dha app and check my holdings">Zerodha</button>
+                <button type="button" class="chip" aria-pressed="false" data-say="we deploy on cuban eats every friday">Kubernetes</button>
+                <button type="button" class="chip" aria-pressed="false" data-say="ask pre yanka to review the deck">Your word</button>
+              </div>
+              <p class="fx-said" data-dict-said></p>
+              <p class="fx-label">Bolo types</p>
+              <output class="style-out fx-out" aria-live="polite" data-dict-out></output>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learns from corrections -->
+        <div class="fx-panel" role="tabpanel" id="fx-learn" aria-labelledby="fxt-learn" data-fx-learn hidden>
+          <div class="panel-head">
+            <h3>Learns from your fixes</h3>
+            <p>Fix a word once, right where Bolo typed it, and Bolo remembers. Click the misspelt word below and correct it.</p>
+          </div>
+          <p class="fx-label">Bolo typed <span class="fx-hint" data-learn-hint>Click a word to fix it</span></p>
+          <div class="style-out fx-out fx-words" data-learn-words></div>
+          <div class="fx-row">
+            <button type="button" class="btn btn-glass fx-btn" data-learn-next>Dictate the next one</button>
+            <p class="fx-toast" role="status" data-learn-toast></p>
+          </div>
+        </div>
+
+        <!-- Snippets -->
+        <div class="fx-panel" role="tabpanel" id="fx-snip" aria-labelledby="fxt-snip" data-fx-snip hidden>
+          <div class="panel-head">
+            <h3>Snippets</h3>
+            <p>Say a short cue, get the whole block: your standup template, booking link or address. Add <code>{date}</code>, <code>{time}</code> or <code>{day}</code> and Bolo fills them in.</p>
+          </div>
+          <div class="fx-grid">
+            <div class="fx-col">
+              <label class="fx-field"><span>Cue</span><input type="text" maxlength="40" autocomplete="off" spellcheck="false" value="my standup" data-snip-cue></label>
+              <label class="fx-field"><span>Expands to</span><textarea rows="5" maxlength="400" spellcheck="false" data-snip-text>Standup, {day} {date}
+Yesterday: finished the onboarding copy
+Today: review the pricing page
+Blockers: none</textarea></label>
+            </div>
+            <div class="fx-col">
+              <p class="fx-label">You say</p>
+              <button type="button" class="btn btn-glass fx-btn fx-say" data-snip-say>“insert <span data-snip-cue-echo>my standup</span>”</button>
+              <p class="fx-label">Bolo types</p>
+              <output class="style-out fx-out fx-pre" aria-live="polite" data-snip-out>Press the button to say it.</output>
+            </div>
+          </div>
+        </div>
+
+        <!-- Command mode -->
+        <div class="fx-panel" role="tabpanel" id="fx-cmd" aria-labelledby="fxt-cmd" data-fx-cmd hidden>
+          <div class="panel-head">
+            <h3>Command mode</h3>
+            <p>Select text in any app, hold <kbd>fn</kbd> + <kbd>Ctrl</kbd> and say an edit. Bolo rewrites it on your Mac and shows a card with Replace.</p>
+          </div>
+          <div class="fx-grid">
+            <div class="fx-col">
+              <label class="fx-field"><span>Your text <small>(select part of it, or use it all)</small></span><textarea rows="6" spellcheck="false" data-cmd-text>hey so I just wanted to say that the launch is basically going to move to next week because the payments thing is not ready yet and I think we should tell the team today. also can you update the deck</textarea></label>
+              <p class="fx-label" id="fx-cmd-say">Say an edit</p>
+              <div class="fx-chips" role="group" aria-labelledby="fx-cmd-say">
+                <button type="button" class="chip" data-cmd="shorter">Make it shorter</button>
+                <button type="button" class="chip" data-cmd="bullets">Bullet points</button>
+                <button type="button" class="chip" data-cmd="formal">More formal</button>
+                <button type="button" class="chip" data-cmd="fix">Fix the grammar</button>
+              </div>
+            </div>
+            <div class="fx-col">
+              <div class="fx-card" data-cmd-card hidden>
+                <p class="fx-card-title"><span>Command</span> <q data-cmd-said></q></p>
+                <p class="fx-label">Before</p>
+                <p class="fx-before" data-cmd-before></p>
+                <p class="fx-label">After</p>
+                <p class="fx-after" data-cmd-after></p>
+                <div class="fx-row">
+                  <button type="button" class="btn btn-glass fx-btn fx-replace" data-cmd-replace>Replace</button>
+                  <button type="button" class="btn btn-glass fx-btn" data-cmd-close>Close</button>
+                </div>
+              </div>
+              <p class="fx-empty" data-cmd-empty>Pick an edit to see the card.</p>
+              <p class="visually-hidden" aria-live="polite" data-cmd-live></p>
+            </div>
+          </div>
+          <p class="fine">Illustration: the app rewrites with Apple’s on-device model. These rewrites are simple rules running in your browser.</p>
+        </div>
+
+        <!-- Per-app styles -->
+        <div class="fx-panel" role="tabpanel" id="fx-styles" aria-labelledby="fxt-styles" data-styles hidden>
+          <div class="panel-head">
+            <h3>Per-app styles</h3>
+            <p>Bolo sees which app you’re in and writes the way you would there: full sentences in Mail, relaxed in Slack and WhatsApp, plain in code. Pick your spelling too.</p>
           </div>
           <div class="seg glass-inset" role="tablist" aria-label="App">
             <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
@@ -164,9 +280,31 @@
             <button type="button" class="chip" data-variant="uk" aria-pressed="true">UK</button>
             <button type="button" class="chip" data-variant="in" aria-pressed="false">Indian</button>
           </div>
-        </article>
+                </div>
 
-        <article class="panel glass" data-reveal data-hinglish>
+        <!-- Paste last -->
+        <div class="fx-panel" role="tabpanel" id="fx-paste" aria-labelledby="fxt-paste" data-fx-paste hidden>
+          <div class="panel-head">
+            <h3>Paste the last one again</h3>
+            <p>Clicked away mid-sentence, or it landed in the wrong field? Put the cursor where you want it and press <kbd>⌃</kbd><kbd>⌘</kbd><kbd>V</kbd>. Bolo types your last dictation again.</p>
+          </div>
+          <div class="fx-grid">
+            <div class="fx-col">
+              <p class="fx-label">Your last dictation</p>
+              <p class="style-out fx-out" data-paste-last></p>
+            </div>
+            <div class="fx-col">
+              <label class="fx-field"><span>A text field <small>(click in it, then press ⌃⌘V)</small></span><textarea rows="4" spellcheck="false" data-paste-field>Notes for Monday: </textarea></label>
+              <div class="fx-row">
+                <button type="button" class="btn btn-glass fx-btn" data-paste-btn><kbd>⌃</kbd><kbd>⌘</kbd><kbd>V</kbd> Paste last</button>
+                <p class="fx-toast" role="status" data-paste-status></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hinglish -->
+        <div class="fx-panel" role="tabpanel" id="fx-hinglish" aria-labelledby="fxt-hinglish" data-hinglish hidden>
           <div class="panel-head">
             <h3>Hinglish, the way you type it</h3>
             <p>US, British and Indian English, plus Hindi and English mixed in Roman script.</p>
@@ -179,7 +317,34 @@
           </div>
           <div class="style-out hinglish-out" role="tabpanel" aria-live="polite" data-engine-out>Kya kar rahe ho bhai, kal milte hain?</div>
           <p class="fine">Illustration, not real model output. Hinglish runs on Apple’s built-in speech recognition, with nothing to download; a dedicated Bolo Hinglish model is planned. <a href="/hinglish">More on Hinglish →</a></p>
-        </article>
+                </div>
+
+        <!-- Accent -->
+        <div class="fx-panel" role="tabpanel" id="fx-accent" aria-labelledby="fxt-accent" data-fx-accent hidden>
+          <div class="panel-head">
+            <h3>Your colour</h3>
+            <p>Not a fan of blue? Pick an accent and the pill, the toggles and the highlights follow. Try it: this whole panel changes with it.</p>
+          </div>
+          <div class="fx-grid">
+            <fieldset class="fx-col">
+              <legend class="fx-label">Accent</legend>
+              <div class="swatches">
+                <label class="swatch sw-blue" title="Blue (default)"><input type="radio" name="fx-acc" value="#0a84ff" checked><span class="visually-hidden">Blue, the default</span></label>
+                <label class="swatch sw-orange" title="Orange"><input type="radio" name="fx-acc" value="#ff8a4c"><span class="visually-hidden">Orange</span></label>
+                <label class="swatch sw-teal" title="Teal"><input type="radio" name="fx-acc" value="#30b0a0"><span class="visually-hidden">Teal</span></label>
+                <label class="swatch sw-violet" title="Violet"><input type="radio" name="fx-acc" value="#8f6bff"><span class="visually-hidden">Violet</span></label>
+                <label class="swatch sw-pink" title="Pink"><input type="radio" name="fx-acc" value="#ff2d55"><span class="visually-hidden">Pink</span></label>
+                <label class="swatch sw-green" title="Green"><input type="radio" name="fx-acc" value="#30d158"><span class="visually-hidden">Green</span></label>
+              </div>
+            </fieldset>
+            <div class="fx-col fx-acc-demo" aria-hidden="true">
+              <div class="np-pill fx-pill"><span class="np-rec"></span><span class="np-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="np-time">0:04</span></div>
+              <div class="fx-acc-row"><span>Clean up with Apple Intelligence</span><span class="np-toggle"></span></div>
+              <div class="fx-acc-row"><span>Learn from my fixes</span><span class="np-toggle"></span></div>
+            </div>
+          </div>
+          <p class="fine">Building your own copy? You can also <a href="/build">set the accent before you build →</a></p>
+        </div>
       </div>
 
       <ul class="feature-list">
@@ -188,7 +353,6 @@
         <li data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><h3>Hands-free</h3><p>Press <kbd>fn</kbd> + <kbd>Space</kbd> for longer thoughts, no holding. <kbd>Esc</kbd> cancels.</p></li>
         <li data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><h3>Free and open source</h3><p>No subscription, no trial, no weekly word cap. Read exactly what it does with your voice.</p></li>
       </ul>
-      <p class="next-up" data-reveal><span class="tag-soon">Built, in the next release</span> Command mode · Personal dictionary · Snippets · Per-app styles</p>
     </div>
   </section>
 
