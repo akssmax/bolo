@@ -62,6 +62,8 @@ final class TextCleanerTests: XCTestCase {
     func testRemovesStuttersButKeepsEmphasis() {
         XCTAssertEqual(clean("I I think the the plan works."), "I think the plan works.")
         XCTAssertEqual(clean("It was very very good."), "It was very very good.")
+        XCTAssertEqual(clean("How can we, how can we make it faster?"), "How can we make it faster?")
+        XCTAssertEqual(clean("I think that, I think that works."), "I think that works.")
     }
 
     func testFixesPunctuationAndCapitals() {

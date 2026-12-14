@@ -158,9 +158,11 @@ enum TextCleaner {
     ]
 
     static func removeStutters(_ s: String) -> String {
+        // Restarted phrases: "how can we, how can we make it" → "how can we make it".
+        let phrase = replace(s, #"\b((?:[\w'’]+[ \t]+){1,3}[\w'’]+)[,…]?[ \t]+\1\b"#, with: "$1")
         let regex = try! NSRegularExpression(pattern: #"\b(\w+)(?:[ \t]+\1\b)+"#, options: [.caseInsensitive])
-        var out = s
-        for m in regex.matches(in: s, range: NSRange(s.startIndex..., in: s)).reversed() {
+        var out = phrase
+        for m in regex.matches(in: phrase, range: NSRange(phrase.startIndex..., in: phrase)).reversed() {
             guard let whole = Range(m.range, in: out), let wordRange = Range(m.range(at: 1), in: out) else { continue }
             let word = String(out[wordRange])
             if emphasisRepeats.contains(word.lowercased()) || word.allSatisfy(\.isNumber) { continue }
