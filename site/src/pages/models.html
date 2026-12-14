@@ -1,0 +1,122 @@
+<!--page
+{"path": "/models", "title": "Speech and cleanup models | Bolo", "og_title": "The models behind Bolo", "description": "The on-device models Bolo uses for English, Indian English and Hinglish: what each is for, its size, licence and languages, and how much you’ll download for your setup.", "nav": "models", "js": ["motion", "models"]}
+-->
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Models</span>
+      <h1 data-enter>The models behind Bolo.</h1>
+      <p class="lede" data-enter>Bolo runs open and built-in models on your Mac: one to turn speech into words, and one to tidy the words up. You download only the ones you need, once, and only the model in use is loaded.</p>
+    </header>
+  </div>
+
+  <section class="sec" aria-labelledby="pick-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="pick-title">Which models will I download?</h2>
+        <p class="lede">Tell us what you speak and which macOS you run.</p>
+      </div>
+      <div class="picker glass" data-picker data-reveal>
+        <div class="picker-row">
+          <p class="pg-label" id="pk-lang">I speak</p>
+          <div class="seg glass-inset" role="radiogroup" aria-labelledby="pk-lang" data-pick="lang">
+            <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" data-v="en">English</button>
+            <button type="button" role="radio" aria-checked="false" data-v="in" tabindex="-1">Indian English</button>
+            <button type="button" role="radio" aria-checked="false" data-v="hi" tabindex="-1">Hinglish</button>
+            <button type="button" role="radio" aria-checked="false" data-v="both" tabindex="-1">English + Hinglish</button>
+          </div>
+        </div>
+        <div class="picker-row">
+          <p class="pg-label" id="pk-os">On</p>
+          <div class="seg glass-inset two" role="radiogroup" aria-labelledby="pk-os" data-pick="os">
+            <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" data-v="26">macOS 26</button>
+            <button type="button" role="radio" aria-checked="false" data-v="27" tabindex="-1">macOS 27</button>
+          </div>
+        </div>
+        <div class="picker-out" aria-live="polite" data-pick-out>
+          <div class="picker-total"><strong data-pick-total>480 MB</strong><span class="muted" data-pick-sub>to download, once</span></div>
+          <ul class="picker-list" data-pick-list>
+            <li><span>Parakeet v2 (speech, English)</span><span>about 480 MB</span></li>
+            <li><span>Apple Foundation Models (cleanup)</span><span>Built in</span></li>
+          </ul>
+        </div>
+        <p class="fine">Sizes are approximate. Only the model you’re using is loaded into memory: Bolo with Parakeet uses about 60 MB of app memory, so 8 GB Macs are fine.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="speech-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="speech-title">Speech to text</h2>
+        <p class="lede">These turn your voice into words. Pick one in Bolo’s settings; you can switch at any time.</p>
+      </div>
+      <div class="grid">
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Parakeet TDT 0.6B v2</h3><span class="size-badge">~480 MB</span></div>
+          <p>The default for English, running on your Mac’s Neural Engine.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>English: US, UK and Indian</dd>
+            <dt>Made by</dt><dd>NVIDIA</dd>
+            <dt>Licence</dt><dd>CC-BY-4.0</dd>
+            <dt>Runs with</dt><dd>FluidAudio (Apache-2.0)</dd>
+          </dl>
+        </article>
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Apple Speech</h3><span class="size-badge">Built in</span></div>
+          <p>The speech recognition that comes with macOS. Nothing to download, so it’s ready the moment you install Bolo.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>en-US, en-GB, en-IN</dd>
+            <dt>Made by</dt><dd>Apple</dd>
+            <dt>Licence</dt><dd>Part of macOS</dd>
+            <dt>Runs in</dt><dd>A macOS service on your Mac</dd>
+          </dl>
+        </article>
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Whisper Hindi2Hinglish Apex</h3><span class="size-badge">~0.8 GB</span></div>
+          <p>For Hinglish: Hindi and English mixed, written in Roman script the way people type it.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>Hinglish (Roman script)</dd>
+            <dt>Made by</dt><dd>Oriserve, built on OpenAI’s Whisper large-v3-turbo (MIT)</dd>
+            <dt>Licence</dt><dd>Apache-2.0</dd>
+            <dt>Runs with</dt><dd>WhisperKit (MIT)</dd>
+          </dl>
+        </article>
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Bolo Hinglish</h3><span class="tag">Coming soon</span></div>
+          <p>A dedicated Roman-script Hinglish model, made for Bolo. Size and licence to be announced. See the <a href="/roadmap">roadmap</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="clean-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="clean-title">Cleanup</h2>
+        <p class="lede">Every dictation goes through Bolo’s cleanup rules: fillers out, corrections applied, punctuation fixed. These models can polish the result further, on your Mac.</p>
+      </div>
+      <div class="grid two">
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Apple Foundation Models</h3><span class="size-badge">Built in</span></div>
+          <p>Apple’s on-device language model, used to polish English. It isn’t used for Hinglish, because it tends to translate it into English.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>English</dd>
+            <dt>Made by</dt><dd>Apple</dd>
+            <dt>Licence</dt><dd>Part of macOS</dd>
+          </dl>
+        </article>
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Qwen 2B, 4-bit</h3><span class="size-badge">~1.1 GB</span></div>
+          <p><span class="tag neutral">In testing</span> A small open model we’re testing for Hinglish cleanup. Optional, and off unless you turn it on.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>Hinglish cleanup</dd>
+            <dt>Made by</dt><dd>Qwen team, Alibaba Cloud</dd>
+            <dt>Licence</dt><dd>Apache-2.0</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="fine" data-mt>We’re still benchmarking accuracy on our own recordings, so there are no accuracy numbers here yet. Licences and attributions are listed on the <a href="/credits">credits page</a>.</p>
+    </div>
+  </section>

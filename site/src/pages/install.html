@@ -1,0 +1,201 @@
+<!--page
+{"path": "/install", "title": "Install Bolo: opening it the first time | Bolo", "og_title": "How to open Bolo the first time", "description": "Bolo is free and open source but not yet notarised by Apple, so macOS asks you to confirm once. Here’s how, step by step, plus the two permissions Bolo needs.", "nav": "install", "js": ["motion", "install"]}
+-->
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Install guide</span>
+      <h1 data-enter>Opening Bolo for the first time.</h1>
+      <p class="lede" data-enter>Bolo is free and open source, but it isn’t notarised by Apple yet, so macOS asks you to confirm once that you want to open it. It takes about a minute, and you only do it once.</p>
+      <div class="actions" data-enter>
+        <a class="btn btn-primary" href="/download" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download for Mac
+        </a>
+      </div>
+      <p class="req" data-enter>Free · macOS 26+ · Apple silicon · <span data-dmg-size>~18 MB</span><!-- TODO(launch): confirm the DMG size; set it in assets/js/config.js (dmgSize) and here --></p>
+    </header>
+  </div>
+
+  <section class="sec" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="steps-title">Six steps, once.</h2>
+        <p class="lede">Pick a step to see what it looks like. The pictures are simplified drawings, not screenshots, and the wording on your Mac may differ a little between macOS versions.</p>
+      </div>
+
+      <div class="stepper glass" data-stepper data-reveal>
+        <ol class="stepper-tabs" role="tablist" aria-label="Install steps">
+          <li><button type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">1<span class="visually-hidden">. Open the download</span></button></li>
+          <li><button type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">2<span class="visually-hidden">. Drag to Applications</span></button></li>
+          <li><button type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">3<span class="visually-hidden">. Open Bolo</span></button></li>
+          <li><button type="button" role="tab" id="st-4" aria-controls="sp-4" aria-selected="false" tabindex="-1">4<span class="visually-hidden">. Click Done</span></button></li>
+          <li><button type="button" role="tab" id="st-5" aria-controls="sp-5" aria-selected="false" tabindex="-1">5<span class="visually-hidden">. Open Anyway</span></button></li>
+          <li><button type="button" role="tab" id="st-6" aria-controls="sp-6" aria-selected="false" tabindex="-1">6<span class="visually-hidden">. Confirm with your password</span></button></li>
+        </ol>
+
+        <div class="stepper-panel" role="tabpanel" id="sp-1" aria-labelledby="st-1">
+          <div class="stepper-stage">
+            <div class="stepper-text">
+              <h3>1. Open the download</h3>
+              <p>Find <b>Bolo.dmg</b> in your Downloads folder and double-click it. A window opens with Bolo and your Applications folder side by side.</p>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-window">
+                <div class="bar"><i></i><i></i><i></i>Downloads</div>
+                <div class="body">
+                  <div class="mock-row"><span>Bolo.dmg</span><span class="mock-btn hl">Double-click</span></div>
+                  <div class="mock-row dim"><span>Other files</span><span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stepper-panel" role="tabpanel" id="sp-2" aria-labelledby="st-2" hidden>
+          <div class="stepper-stage">
+            <div class="stepper-text">
+              <h3>2. Drag Bolo to Applications</h3>
+              <p>Drag the Bolo icon onto the Applications folder. Then you can close the window and eject the disk image.</p>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-finder">
+                <div><img src="/assets/icons/icon-256.png?v=000000000000" alt="" width="64" height="64">Bolo</div>
+                <span class="arrow">→</span>
+                <div><span class="folder"></span>Applications</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stepper-panel" role="tabpanel" id="sp-3" aria-labelledby="st-3" hidden>
+          <div class="stepper-stage">
+            <div class="stepper-text">
+              <h3>3. Open Bolo</h3>
+              <p>Open your Applications folder and double-click Bolo, as you would any app.</p>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-window">
+                <div class="bar"><i></i><i></i><i></i>Applications</div>
+                <div class="body">
+                  <div class="mock-row dim"><span>App Store</span><span></span></div>
+                  <div class="mock-row"><span>Bolo</span><span class="mock-btn hl">Double-click</span></div>
+                  <div class="mock-row dim"><span>Calendar</span><span></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stepper-panel" role="tabpanel" id="sp-4" aria-labelledby="st-4" hidden>
+          <div class="stepper-stage">
+            <div class="stepper-text">
+              <h3>4. macOS shows a warning: click Done</h3>
+              <p>Because Bolo isn’t notarised yet, macOS can’t check it with Apple and stops it from opening the first time. This is expected. Click <b>Done</b>, not Move to Trash.</p>
+              <p>This message is about notarisation, not about anything Bolo does. You can read every line of Bolo’s code on <a href="https://github.com/akssmax/bolo" data-github>GitHub</a>.</p>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-dialog">
+                <img src="/assets/icons/icon-256.png?v=000000000000" alt="" width="56" height="56">
+                <h4>“Bolo” Not Opened</h4>
+                <p>Apple could not verify “Bolo” is free of malware that may harm your Mac or compromise your privacy.</p>
+                <div class="mock-buttons"><span class="hl">Done</span><span>Move to Trash</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stepper-panel" role="tabpanel" id="sp-5" aria-labelledby="st-5" hidden>
+          <div class="stepper-stage">
+            <div class="stepper-text">
+              <h3>5. Allow it in Privacy &amp; Security</h3>
+              <p>Open <b>System Settings › Privacy &amp; Security</b> and scroll down to the Security section. You’ll see a line saying Bolo was blocked. Click <b>Open Anyway</b>.</p>
+              <p>The button appears for about an hour after step 4. If it isn’t there, open Bolo once more and come back.</p>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-window">
+                <div class="bar"><i></i><i></i><i></i>Privacy &amp; Security</div>
+                <div class="body">
+                  <div class="mock-row dim"><span>Location Services</span><span></span></div>
+                  <div class="mock-row dim"><span>Microphone</span><span></span></div>
+                  <div class="mock-row"><span>“Bolo” was blocked to protect your Mac.</span><span class="mock-btn hl">Open Anyway</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stepper-panel" role="tabpanel" id="sp-6" aria-labelledby="st-6" hidden>
+          <div class="stepper-stage">
+            <div class="stepper-text">
+              <h3>6. Confirm with your password</h3>
+              <p>macOS asks once more. Click <b>Open Anyway</b> and enter your Mac password or use Touch ID.</p>
+              <p>That’s it. From now on Bolo opens like any other app, and updates install without these steps.</p>
+            </div>
+            <div class="mock" aria-hidden="true">
+              <div class="mock-dialog">
+                <img src="/assets/icons/icon-256.png?v=000000000000" alt="" width="56" height="56">
+                <h4>Open “Bolo”?</h4>
+                <p>Only open it if you trust where it came from. Enter your password to allow this.</p>
+                <div class="mock-buttons"><span class="default hl">Open Anyway</span><span>Cancel</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stepper-nav">
+          <button type="button" class="btn btn-glass" data-step-prev>← Back</button>
+          <button type="button" class="btn btn-glass" data-step-next>Next step →</button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-step-status></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="dev-title">
+    <div class="wrap">
+      <div class="grid two">
+        <div class="card" data-reveal>
+          <h2 id="dev-title" class="h3-size">Comfortable with Terminal?</h2>
+          <p>After dragging Bolo to Applications, this one line does the same as steps 4 to 6. It removes the “downloaded from the internet” flag that macOS checks the first time an app opens.</p>
+          <div class="cmd"><code id="xattr-cmd">xattr -dr com.apple.quarantine /Applications/Bolo.app</code><button type="button" class="btn" data-copy="#xattr-cmd">Copy</button></div>
+          <p class="fine" aria-live="polite" data-copy-status></p>
+        </div>
+        <div class="card" data-reveal>
+          <h2 class="h3-size">Why isn’t it notarised?</h2>
+          <p>Notarisation means Apple scans an app before it’s published. It needs a paid Apple developer membership, which Bolo doesn’t have yet.</p>
+          <p>Until then, the code is public, so anyone can check what Bolo does with your voice, or <a href="https://github.com/akssmax/bolo#build">build it from source</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="perm-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="perm-title">Then, two permissions.</h2>
+        <p class="lede">On first run Bolo opens a short setup window and asks for these. Each one has a single job.</p>
+      </div>
+      <div class="grid two">
+        <div class="card" data-reveal>
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h3>Microphone</h3>
+          <p>So Bolo can hear you while you hold <kbd>fn</kbd>. It listens only then, and the audio stays on your Mac.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8l7 1.5L19 8M12 9.5V15M12 15l-3.5 6M12 15l3.5 6"/></svg></div>
+          <h3>Accessibility</h3>
+          <p>So Bolo can notice the <kbd>fn</kbd> key in any app and paste the text at your cursor. Switch Bolo on in <b>System Settings › Privacy &amp; Security › Accessibility</b>.</p>
+        </div>
+      </div>
+      <p class="fine" data-mt>Tip: if pressing <kbd>fn</kbd> opens the emoji picker, set <b>System Settings › Keyboard › Press 🌐 key to › Do Nothing</b>. More in <a href="/help">Help</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="upd-title">
+    <div class="wrap">
+      <div class="card" data-reveal>
+        <h2 id="upd-title" class="h3-size">Updates arrive by themselves.</h2>
+        <p>Bolo checks for new versions and offers to install them, so you only go through this page once. You can turn the check off in Bolo’s settings. See what changed in the <a href="/changelog">changelog</a>.</p>
+      </div>
+    </div>
+  </section>

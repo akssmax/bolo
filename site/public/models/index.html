@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech and cleanup models | Bolo</title>
+<meta name="description" content="The on-device models Bolo uses for English, Indian English and Hinglish: what each is for, its size, licence and languages, and how much you’ll download for your setup.">
+<link rel="canonical" href="https://REPLACE_DOMAIN/models">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0e">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bolo">
+<meta property="og:title" content="The models behind Bolo">
+<meta property="og:description" content="The on-device models Bolo uses for English, Indian English and Hinglish: what each is for, its size, licence and languages, and how much you’ll download for your setup.">
+<meta property="og:url" content="https://REPLACE_DOMAIN/models">
+<meta property="og:image" content="https://REPLACE_DOMAIN/assets/social-preview.png?v=202612150124">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The models behind Bolo">
+<meta name="twitter:description" content="The on-device models Bolo uses for English, Indian English and Hinglish: what each is for, its size, licence and languages, and how much you’ll download for your setup.">
+<meta name="twitter:image" content="https://REPLACE_DOMAIN/assets/social-preview.png?v=202612150124">
+<meta name="twitter:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
+
+<link rel="icon" href="/assets/icons/favicon.svg?v=202612150124" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150124" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150124">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150124" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/theme-init.js?v=202612150124"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612150124">
+<script src="/assets/js/config.js?v=202612150124" defer></script>
+<script src="/assets/vendor/motion/motion.js?v=202612150124" type="module"></script>
+<script src="/assets/js/site.js?v=202612150124" type="module"></script>
+<script src="/assets/js/models.js?v=202612150124" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><div class="ambient-inner"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i></div></div>
+
+<header class="site-header">
+  <div class="nav-capsule glass">
+    <a class="brand" href="/" aria-label="Bolo home">
+      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150124" alt="" width="83" height="32">
+      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150124" alt="" width="83" height="32">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="/models" aria-current="page">Models</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/hinglish">Hinglish</a></li>
+        <li><a href="/help">Help</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <fieldset class="theme-switch">
+        <legend>Theme</legend>
+        <label title="Match system">
+          <input type="radio" name="theme" value="system" checked aria-label="Match system theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </label>
+        <label title="Light">
+          <input type="radio" name="theme" value="light" aria-label="Light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </label>
+        <label title="Dark">
+          <input type="radio" name="theme" value="dark" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </label>
+      </fieldset>
+      <a class="btn btn-glass nav-gh" href="https://github.com/akssmax/bolo" data-github aria-label="Bolo on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.9c-2.78.62-3.37-1.21-3.37-1.21-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9l-.01 2.81c0 .27.18.6.69.49A10.13 10.13 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <details class="nav-menu">
+        <summary class="btn btn-glass" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+        <nav class="nav-menu-panel glass" aria-label="Menu"><a href="/">Home</a><a href="/models" aria-current="page">Models</a><a href="/privacy">Privacy</a><a href="/hinglish">Hinglish</a><a href="/help">Help</a><a href="/install">Install guide</a></nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Models</span>
+      <h1 data-enter>The models behind Bolo.</h1>
+      <p class="lede" data-enter>Bolo runs open and built-in models on your Mac: one to turn speech into words, and one to tidy the words up. You download only the ones you need, once, and only the model in use is loaded.</p>
+    </header>
+  </div>
+
+  <section class="sec" aria-labelledby="pick-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="pick-title">Which models will I download?</h2>
+        <p class="lede">Tell us what you speak and which macOS you run.</p>
+      </div>
+      <div class="picker glass" data-picker data-reveal>
+        <div class="picker-row">
+          <p class="pg-label" id="pk-lang">I speak</p>
+          <div class="seg glass-inset" role="radiogroup" aria-labelledby="pk-lang" data-pick="lang">
+            <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" data-v="en">English</button>
+            <button type="button" role="radio" aria-checked="false" data-v="in" tabindex="-1">Indian English</button>
+            <button type="button" role="radio" aria-checked="false" data-v="hi" tabindex="-1">Hinglish</button>
+            <button type="button" role="radio" aria-checked="false" data-v="both" tabindex="-1">English + Hinglish</button>
+          </div>
+        </div>
+        <div class="picker-row">
+          <p class="pg-label" id="pk-os">On</p>
+          <div class="seg glass-inset two" role="radiogroup" aria-labelledby="pk-os" data-pick="os">
+            <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" data-v="26">macOS 26</button>
+            <button type="button" role="radio" aria-checked="false" data-v="27" tabindex="-1">macOS 27</button>
+          </div>
+        </div>
+        <div class="picker-out" aria-live="polite" data-pick-out>
+          <div class="picker-total"><strong data-pick-total>480 MB</strong><span class="muted" data-pick-sub>to download, once</span></div>
+          <ul class="picker-list" data-pick-list>
+            <li><span>Parakeet v2 (speech, English)</span><span>about 480 MB</span></li>
+            <li><span>Apple Foundation Models (cleanup)</span><span>Built in</span></li>
+          </ul>
+        </div>
+        <p class="fine">Sizes are approximate. Only the model you’re using is loaded into memory: Bolo with Parakeet uses about 60 MB of app memory, so 8 GB Macs are fine.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="speech-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="speech-title">Speech to text</h2>
+        <p class="lede">These turn your voice into words. Pick one in Bolo’s settings; you can switch at any time.</p>
+      </div>
+      <div class="grid">
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Parakeet TDT 0.6B v2</h3><span class="size-badge">~480 MB</span></div>
+          <p>The default for English, running on your Mac’s Neural Engine.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>English: US, UK and Indian</dd>
+            <dt>Made by</dt><dd>NVIDIA</dd>
+            <dt>Licence</dt><dd>CC-BY-4.0</dd>
+            <dt>Runs with</dt><dd>FluidAudio (Apache-2.0)</dd>
+          </dl>
+        </article>
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Apple Speech</h3><span class="size-badge">Built in</span></div>
+          <p>The speech recognition that comes with macOS. Nothing to download, so it’s ready the moment you install Bolo.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>en-US, en-GB, en-IN</dd>
+            <dt>Made by</dt><dd>Apple</dd>
+            <dt>Licence</dt><dd>Part of macOS</dd>
+            <dt>Runs in</dt><dd>A macOS service on your Mac</dd>
+          </dl>
+        </article>
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Whisper Hindi2Hinglish Apex</h3><span class="size-badge">~0.8 GB</span></div>
+          <p>For Hinglish: Hindi and English mixed, written in Roman script the way people type it.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>Hinglish (Roman script)</dd>
+            <dt>Made by</dt><dd>Oriserve, built on OpenAI’s Whisper large-v3-turbo (MIT)</dd>
+            <dt>Licence</dt><dd>Apache-2.0</dd>
+            <dt>Runs with</dt><dd>WhisperKit (MIT)</dd>
+          </dl>
+        </article>
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Bolo Hinglish</h3><span class="tag">Coming soon</span></div>
+          <p>A dedicated Roman-script Hinglish model, made for Bolo. Size and licence to be announced. See the <a href="/roadmap">roadmap</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="clean-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="clean-title">Cleanup</h2>
+        <p class="lede">Every dictation goes through Bolo’s cleanup rules: fillers out, corrections applied, punctuation fixed. These models can polish the result further, on your Mac.</p>
+      </div>
+      <div class="grid two">
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Apple Foundation Models</h3><span class="size-badge">Built in</span></div>
+          <p>Apple’s on-device language model, used to polish English. It isn’t used for Hinglish, because it tends to translate it into English.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>English</dd>
+            <dt>Made by</dt><dd>Apple</dd>
+            <dt>Licence</dt><dd>Part of macOS</dd>
+          </dl>
+        </article>
+        <article class="card model-card" data-reveal>
+          <div class="top"><h3>Qwen 2B, 4-bit</h3><span class="size-badge">~1.1 GB</span></div>
+          <p><span class="tag neutral">In testing</span> A small open model we’re testing for Hinglish cleanup. Optional, and off unless you turn it on.</p>
+          <dl class="facts">
+            <dt>Languages</dt><dd>Hinglish cleanup</dd>
+            <dt>Made by</dt><dd>Qwen team, Alibaba Cloud</dd>
+            <dt>Licence</dt><dd>Apache-2.0</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="fine" data-mt>We’re still benchmarking accuracy on our own recordings, so there are no accuracy numbers here yet. Licences and attributions are listed on the <a href="/credits">credits page</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150124" alt="Bolo" width="78" height="30">
+        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150124" alt="Bolo" width="78" height="30">
+        <p class="hindi"><span lang="hi">बोलो</span> — Hindi for “speak”.</p>
+        <p>Free, private voice dictation for Mac. Requires macOS 26 and Apple silicon.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-col"><h2>Get Bolo</h2><ul class="footer-links"><li><a href="/download">Download for Mac</a></li><li><a href="/install">Install guide</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div><div class="footer-col"><h2>Learn</h2><ul class="footer-links"><li><a href="/models">Models</a></li><li><a href="/hinglish">Hinglish</a></li><li><a href="/vs/wispr-flow">Bolo vs Wispr Flow</a></li><li><a href="/help">Help</a></li><li><a href="/#faq">FAQ</a></li></ul></div><div class="footer-col"><h2>Project</h2><ul class="footer-links"><li><a href="/privacy">Privacy</a></li><li><a href="/credits">Credits</a></li><li><a href="/press">Press kit</a></li><li><a href="https://github.com/akssmax/bolo" data-github>GitHub</a></li><li><a href="https://github.com/akssmax/bolo/blob/main/LICENSE">MIT licence</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-small">No cookies, no analytics, nothing loaded from third parties. Manrope under the SIL Open Font License; animations by Motion (MIT). <a href="/credits">Credits</a>.</p>
+      <p class="footer-made">Made for Mac · Open source</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

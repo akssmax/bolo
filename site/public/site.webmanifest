@@ -1,0 +1,15 @@
+{
+  "name": "Bolo — Private voice dictation for Mac",
+  "short_name": "Bolo",
+  "description": "Free, open-source voice dictation for Mac that runs entirely on device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0c0c0e",
+  "icons": [
+    { "src": "/assets/icons/icon-256.png?v=202612150124", "sizes": "256x256", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png?v=202612150124", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/favicon.svg?v=202612150124", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

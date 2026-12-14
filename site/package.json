@@ -1,0 +1,19 @@
+{
+  "name": "bolo-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marketing site for Bolo, served as static assets on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "preview": "python3 -m http.server 8788 -d public",
+    "deploy": "wrangler deploy",
+    "sync-brand": "./scripts/sync-brand.sh",
+    "vendor": "./scripts/vendor.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "dependencies": {
+    "motion": "^15.0.2"
+  }
+}

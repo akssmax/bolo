@@ -1,0 +1,119 @@
+<!--page
+{"path": "/help", "title": "Help: setup and troubleshooting | Bolo", "og_title": "Bolo help: setup and troubleshooting", "description": "Set up Bolo’s fn key, learn the shortcuts, grant permissions, fix paste problems and wrong-language results, and reset or uninstall Bolo.", "nav": "help", "js": ["help"]}
+-->
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Help</span>
+      <h1 data-enter>Setup and troubleshooting.</h1>
+      <p class="lede" data-enter>Short answers to the things people run into. Search, or browse by topic.</p>
+      <div class="help-search" data-enter>
+        <label class="visually-hidden" for="help-q">Search help</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="help-q" type="search" placeholder="Search, for example “paste” or “fn”" autocomplete="off" data-help-q>
+      </div>
+      <p class="fine" aria-live="polite" data-help-count></p>
+    </header>
+  </div>
+
+  <div class="wrap" data-help>
+    <section class="help-group" aria-labelledby="h-start" data-reveal>
+      <h2 id="h-start">Getting started</h2>
+      <div class="faq">
+        <details class="glass" id="fn-key"><summary>Set up the fn key</summary><div class="answer">
+          <p>Bolo listens while you hold <kbd>fn</kbd> (the 🌐 globe key). By default macOS uses that key for the emoji picker or input sources, so change it once:</p>
+          <ol><li>Open <b>System Settings › Keyboard</b>.</li><li>Find <b>Press 🌐 key to</b> and choose <b>Do Nothing</b>.</li></ol>
+          <p>Bolo’s setup window has a button that opens the right settings page.</p>
+        </div></details>
+        <details class="glass" id="shortcuts"><summary>Keyboard shortcuts</summary><div class="answer">
+          <ul>
+            <li><b>Hold <kbd>fn</kbd></b>: talk, then let go to paste.</li>
+            <li><b><kbd>fn</kbd> + <kbd>Space</kbd></b> while holding: switch to hands-free, so you can let go of the keys. Double-tapping <kbd>fn</kbd> also starts hands-free. Tap <kbd>fn</kbd> again to stop.</li>
+            <li><b><kbd>Esc</kbd></b>: cancel; nothing is pasted.</li>
+          </ul>
+        </div></details>
+        <details class="glass"><summary>Your first dictation</summary><div class="answer">
+          <p>Click into any text field, such as a message, an email or a document. Hold <kbd>fn</kbd>, say a sentence, and let go. The text appears where your cursor is. Bolo lives in the menu bar; it has no Dock icon.</p>
+        </div></details>
+        <details class="glass"><summary>Opening Bolo the first time</summary><div class="answer">
+          <p>Bolo isn’t notarised by Apple yet, so macOS asks you to confirm once. The <a href="/install">install guide</a> shows each step.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="h-perm" data-reveal>
+      <h2 id="h-perm">Permissions</h2>
+      <div class="faq">
+        <details class="glass"><summary>Granting Microphone and Accessibility</summary><div class="answer">
+          <p>On first run, Bolo’s setup window asks for both:</p>
+          <ul>
+            <li><b>Microphone</b>: click Allow when macOS asks. To change it later, go to <b>System Settings › Privacy &amp; Security › Microphone</b>.</li>
+            <li><b>Accessibility</b>: switch Bolo on in <b>System Settings › Privacy &amp; Security › Accessibility</b>.</li>
+          </ul>
+          <p>Why Bolo needs each one is explained on the <a href="/privacy#perm-title">privacy page</a>.</p>
+        </div></details>
+        <details class="glass" id="paste"><summary>The text doesn’t paste</summary><div class="answer">
+          <p>Pasting needs the Accessibility permission. Check that Bolo is switched on in <b>System Settings › Privacy &amp; Security › Accessibility</b>.</p>
+          <p>If it’s already on but nothing pastes, especially after an update: select Bolo in that list, remove it with the <b>–</b> button, then add it again with <b>+</b> (or switch it off and on). macOS sometimes keeps a stale entry.</p>
+          <p>Your dictation isn’t lost: it’s in <b>Settings › History</b>, ready to copy.</p>
+        </div></details>
+        <details class="glass"><summary>Nothing happens when I hold fn</summary><div class="answer">
+          <ul>
+            <li>Check that Bolo is running: its icon should be in the menu bar.</li>
+            <li>Set <b>Press 🌐 key to</b> to <b>Do Nothing</b> (see <a href="#fn-key">Set up the fn key</a>).</li>
+            <li>Check the Accessibility permission, which Bolo also uses to notice the key.</li>
+          </ul>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="h-results" data-reveal>
+      <h2 id="h-results">Results</h2>
+      <div class="faq">
+        <details class="glass"><summary>The text is in the wrong language</summary><div class="answer">
+          <p>Switch the language mode in Bolo’s menu: <b>English</b>, <b>Hinglish</b> or <b>Auto</b>. English mode expects English; Hinglish mode writes mixed Hindi and English in Roman script. Auto picks for each dictation, and a fixed mode is more reliable if you mostly speak one way.</p>
+        </div></details>
+        <details class="glass"><summary>My accent isn’t recognised well</summary><div class="answer">
+          <p>For English, try Parakeet in <b>Settings › Models</b>. With Apple Speech, choose the accent that matches you (US, UK or Indian English). The <a href="/models">models page</a> compares the options.</p>
+        </div></details>
+        <details class="glass"><summary>A word I use keeps coming out wrong</summary><div class="answer">
+          <p>Names and jargon are hard for any speech model. The personal dictionary, which teaches Bolo your own words, is in progress; see the <a href="/roadmap">roadmap</a>.</p>
+        </div></details>
+        <details class="glass"><summary>Does it work offline?</summary><div class="answer">
+          <p>Yes, once your speech model is downloaded. Apple Speech needs no download at all.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="h-reset" data-reveal>
+      <h2 id="h-reset">Reset and uninstall</h2>
+      <div class="faq">
+        <details class="glass" id="reset"><summary>Reset Bolo to a fresh start</summary><div class="answer">
+          <ol>
+            <li>Quit Bolo from its menu-bar menu.</li>
+            <li>In Finder, choose <b>Go › Go to Folder</b>, paste <span class="path">~/Library/Application Support/Bolo</span> and move that folder to the Bin. This removes history, dictionary, snippets and styles.</li>
+            <li>To reset settings too, run <code>defaults delete app.bolo.Bolo</code> in Terminal.</li>
+            <li>Open Bolo again; the setup window appears.</li>
+          </ol>
+        </div></details>
+        <details class="glass" id="uninstall"><summary>Uninstall Bolo</summary><div class="answer">
+          <ol>
+            <li>Quit Bolo from its menu-bar menu.</li>
+            <li>Delete downloaded models first if you like, in <b>Settings › Models</b>.</li>
+            <li>Drag Bolo from Applications to the Bin.</li>
+            <li>Move <span class="path">~/Library/Application Support/Bolo</span> to the Bin.</li>
+            <li>Optionally remove its permissions: run <code>tccutil reset All app.bolo.Bolo</code>, or remove Bolo from the Microphone and Accessibility lists in System Settings.</li>
+          </ol>
+          <!-- TODO(confirm): folders where downloaded model files live (FluidAudio / Hugging Face cache), so they can be listed here. -->
+        </div></details>
+      </div>
+    </section>
+
+    <p class="help-empty muted" hidden data-help-empty>No answers match that. Try fewer words, or ask on <a href="https://github.com/akssmax/bolo/issues" data-github-issues>GitHub</a>.</p>
+
+    <section class="sec" aria-labelledby="h-more">
+      <div class="card" data-reveal>
+        <h2 id="h-more" class="h3-size">Still stuck?</h2>
+        <p>Open an issue on <a href="https://github.com/akssmax/bolo/issues" data-github-issues>GitHub</a> with your macOS version, the model you use and what happened. Please don’t include recordings or text you wouldn’t want to be public.</p>
+      </div>
+    </section>
+  </div>

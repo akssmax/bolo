@@ -1,0 +1,113 @@
+<!--page
+{"path": "/hinglish", "title": "Hinglish voice typing on Mac, in Roman script | Bolo", "og_title": "Hinglish dictation for Mac, in Roman script", "description": "Bolo types Hinglish the way you text it: Hindi and English mixed, in Roman script, never translated. Free and on-device, with Hinglish fillers, “nahi” corrections and Indian English built in.", "nav": "hinglish", "js": ["motion", "hinglish"]}
+-->
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Hinglish</span>
+      <h1 data-enter>Bolo Hinglish mein. <span class="grad">Get it typed in Hinglish.</span></h1>
+      <p class="lede" data-enter>Most of us don’t speak one language at a time. Bolo writes what you said the way you’d text it: Hindi and English mixed, in Roman script, and never translated.</p>
+      <div class="actions" data-enter>
+        <a class="btn btn-primary" href="/download" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="btn btn-glass" href="#try-title">Try the cleanup</a>
+      </div>
+    </header>
+  </div>
+
+  <section class="sec" aria-labelledby="hard-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="hard-title">Why dictation apps struggle with it.</h2>
+      </div>
+      <div class="grid">
+        <div class="card" data-reveal>
+          <h3>Two languages in one sentence</h3>
+          <p>“Kal ki sync 4 baje kar do” switches language mid-sentence. Models trained mostly on one language tend to mishear the other half.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>The wrong script</h3>
+          <p>Hindi speech recognition usually writes Devanagari. Most people type Hinglish in Roman letters, with no single correct spelling.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Cleanup that translates</h3>
+          <p>AI cleanup is tuned for English, so it often “fixes” Hinglish by translating it. That’s why Bolo doesn’t use it for Hinglish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="try-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="try-title">Before and after.</h2>
+        <p class="lede">Pick a sentence as you might say it. The cleanup on the right runs in your browser: the same rules as the app, simplified.</p>
+      </div>
+      <div class="playground glass" data-ba data-reveal>
+        <div class="pg-chips" role="group" aria-label="Example sentences">
+          <button type="button" class="chip" aria-pressed="true" data-ba-i="0">“nahi nahi” correction</button>
+          <button type="button" class="chip" aria-pressed="false" data-ba-i="1">“nahi,” correction</button>
+          <button type="button" class="chip" aria-pressed="false" data-ba-i="2">Hinglish fillers</button>
+          <button type="button" class="chip" aria-pressed="false" data-ba-i="3">Spoken punctuation</button>
+        </div>
+        <div class="ba">
+          <div class="card"><span class="label">You say</span><p class="said-text" data-ba-said>um kal ki sync 3 baje nahi nahi 4 baje kar do</p></div>
+          <div class="card"><span class="label">Bolo types</span><p class="clean-text" aria-live="polite" data-ba-clean>Kal ki sync 4 baje kar do.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="how-title">How Bolo handles it.</h2>
+      </div>
+      <div class="grid two">
+        <div class="card" data-reveal>
+          <h3>A Hinglish mode</h3>
+          <p>Choose English, Hinglish or Auto from the menu bar. In Hinglish mode Bolo uses a Hinglish speech model and writes Roman script. Auto guesses from what you said each time.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Hinglish fillers</h3>
+          <p>“Matlab” and “yaani” at the start of a sentence and a trailing “yaar” are dropped, along with the ums and uhs, so the sentence reads the way you meant it.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>“Nahi” corrections</h3>
+          <p>Change your mind mid-sentence: “3 baje… nahi, 4 baje” becomes “4 baje”. “No I meant”, “scratch that” and “actually” work too.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Never translated</h3>
+          <p>Bolo’s cleanup only removes and punctuates. It never rewrites your Hindi into English or your English into Hindi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ie-title">
+    <div class="wrap">
+      <div class="duo">
+        <div data-reveal>
+          <h2 id="ie-title">Indian English, too.</h2>
+          <p class="lede">Bolo understands Indian English accents with Parakeet or Apple’s en-IN speech, and keeps words like “prepone” and “do the needful” as they are.</p>
+          <p class="muted" data-mt>With the Indian English style, numbers follow the Indian system: lakh and crore, grouped as 12,34,567, with ₹ for rupees. <span class="tag">In progress</span></p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="label pg-label">Indian English style</span>
+          <p class="clean-text" data-mt>We’ll organise the colour review. Budget: ₹2 lakh.</p>
+          <p class="fine" data-mt>Example from Bolo’s style settings. Per-app styles are still being built; see the <a href="/roadmap">roadmap</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="model-title">
+    <div class="wrap">
+      <div class="card" data-reveal>
+        <h2 id="model-title" class="h3-size">Honest status: a dedicated model is coming.</h2>
+        <p>Today, Hinglish recognition uses Whisper Hindi2Hinglish Apex by Oriserve, an open model of about 0.8 GB. On macOS 27, Apple’s own Hindi speech can write Roman-script Hinglish with no download. <!-- TODO(confirm): macOS 27 Apple Speech Hinglish behaviour in the shipping app. --></p>
+        <p>We’re building a Hinglish model made for Bolo. It isn’t ready yet. Follow along on the <a href="/roadmap">roadmap</a>, or see the <a href="/models">models</a> page for sizes and licences.</p>
+      </div>
+    </div>
+  </section>

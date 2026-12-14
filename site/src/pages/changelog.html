@@ -1,0 +1,42 @@
+<!--page
+{"path": "/changelog", "title": "Changelog: what’s new in Bolo | Bolo", "og_title": "Bolo changelog", "description": "Release notes for Bolo, the free on-device dictation app for Mac.", "nav": "changelog", "js": []}
+-->
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Changelog</span>
+      <h1 data-enter>What’s new.</h1>
+      <p class="lede" data-enter>Every Bolo release, newest first. Bolo updates itself, so you’ll get these without visiting this page.</p>
+    </header>
+  </div>
+
+  <section class="sec" aria-label="Releases">
+    <div class="wrap">
+      <div class="releases">
+        <!--
+          To add a release: copy the <article> below, paste it ABOVE this one, edit it,
+          then run: python3 scripts/build-pages.py
+        -->
+        <article class="card release" id="v0.1.0" data-reveal>
+          <header>
+            <h2>0.1.0</h2>
+            <span class="tag ok">First public build</span>
+            <!-- TODO(launch): release date -->
+            <time datetime="2026-12">December 2026</time>
+          </header>
+          <p>The first version of Bolo you can download.</p>
+          <ul>
+            <li>A menu-bar app with a short setup window for permissions and the fn key.</li>
+            <li>Push-to-talk: hold <kbd>fn</kbd>, speak, let go. Hands-free with <kbd>fn</kbd> + <kbd>Space</kbd> or a double-tap of <kbd>fn</kbd>; <kbd>Esc</kbd> cancels.</li>
+            <li>Speech recognition on your Mac with Apple Speech (US, UK and Indian English) or Parakeet v2.</li>
+            <li>English, Hinglish and Auto language modes.</li>
+            <li>Rule-based cleanup: fillers, stutters and restarted phrases removed; corrections like “scratch that”, “no I meant” and “nahi”; spoken punctuation and lists.</li>
+            <li>Pastes at your cursor in any app, then restores your clipboard.</li>
+            <li>Local history of your dictations, with delete and clear all.</li>
+            <li>Memory use shown in the menu and in Settings.</li>
+            <li>The new Bolo icon and menu-bar icons.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="fine" data-mt>Planned work is on the <a href="/roadmap">roadmap</a>. The full history is in the <a href="https://github.com/akssmax/bolo/commits/main" data-github-commits>repository</a>.</p>
+    </div>
+  </section>

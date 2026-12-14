@@ -1,0 +1,159 @@
+<!--page
+{"path": "/credits", "title": "Credits and open-source licences | Bolo", "og_title": "Bolo credits", "description": "The open-source models, libraries, word lists and fonts Bolo and this website are built on, with their licences and attributions.", "nav": "credits", "js": []}
+-->
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Credits</span>
+      <h1 data-enter>Built on open work.</h1>
+      <p class="lede" data-enter>Bolo stands on models, libraries and word lists that others chose to share. Thank you. Here is each one, with its licence and the attribution it asks for.</p>
+    </header>
+  </div>
+
+  <section class="sec" aria-labelledby="c-models">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2 id="c-models">Models</h2></div>
+      <div class="grid two">
+        <article class="card credit" data-reveal>
+          <h3>Parakeet TDT 0.6B v2</h3>
+          <p class="meta">NVIDIA · CC-BY-4.0</p>
+          <p>English speech recognition. “parakeet-tdt-0.6b-v2” by NVIDIA, licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International licence</a>. Bolo runs it as a Core ML conversion through FluidAudio; the conversion changes the format, not what the model was trained on. <!-- TODO(confirm): name and link the converted-model repository FluidAudio downloads. --></p>
+        </article>
+        <article class="card credit" data-reveal>
+          <h3>Whisper Hindi2Hinglish Apex</h3>
+          <p class="meta">Oriserve · Apache-2.0</p>
+          <p>Hinglish speech recognition, fine-tuned by Oriserve from OpenAI’s Whisper large-v3-turbo.</p>
+        </article>
+        <article class="card credit" data-reveal>
+          <h3>OpenAI Whisper</h3>
+          <p class="meta">OpenAI · MIT</p>
+          <p>The Whisper speech models, including large-v3-turbo, on which Hindi2Hinglish Apex is built.</p>
+        </article>
+        <article class="card credit" data-reveal>
+          <h3>Qwen</h3>
+          <p class="meta">Qwen team, Alibaba Cloud · Apache-2.0</p>
+          <p>A small Qwen model, quantised to 4-bit, being tested for Hinglish cleanup.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="c-libs">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2 id="c-libs">Libraries</h2></div>
+      <div class="grid">
+        <article class="card credit" data-reveal>
+          <h3>FluidAudio</h3>
+          <p class="meta">FluidInference · Apache-2.0</p>
+          <p>Runs Parakeet on Apple’s Neural Engine.</p>
+        </article>
+        <article class="card credit" data-reveal>
+          <h3>WhisperKit</h3>
+          <p class="meta">Argmax · MIT</p>
+          <p>Runs Whisper models on Apple silicon.</p>
+        </article>
+        <article class="card credit" data-reveal>
+          <h3>Sparkle</h3>
+          <p class="meta">Sparkle Project · MIT</p>
+          <p>Checks for and installs Bolo updates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="c-words">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2 id="c-words">Word lists</h2></div>
+      <article class="card credit" data-reveal>
+        <h3>VarCon (Variant Conversion Info), from SCOWL</h3>
+        <p class="meta">Kevin Atkinson, Benjamin Titze, and Geoff Kuenning for the Ispell word lists</p>
+        <p>Bolo’s US and UK spelling pairs are a modified subset of VarCon 2020.12.07, part of SCOWL. Bolo kept common single-word spelling differences and dropped sense-specific pairs such as program/programme. Its licence asks that this notice be reproduced:</p>
+        <pre class="licence-text" tabindex="0" aria-label="VarCon licence notice">Bolo's US/UK spelling list is a modified subset of VarCon (Variant Conversion Info) 2020.12.07,
+from SCOWL (http://wordlist.aspell.net/).
+
+Copyright
+=========
+
+Copyright 2000-2019 by Kevin Atkinson
+
+Permission to use, copy, modify, distribute and sell this array, the
+associated software, and its documentation for any purpose is hereby
+granted without fee, provided that the above copyright notice appears
+in all copies and that both that copyright notice and this permission
+notice appear in supporting documentation. Kevin Atkinson makes no
+representations about the suitability of this array for any
+purpose. It is provided "as is" without express or implied warranty.
+
+Copyright 2016 by Benjamin Titze
+
+Permission to use, copy, modify, distribute and sell this array, the
+associated software, and its documentation for any purpose is hereby
+granted without fee, provided that the above copyright notice appears
+in all copies and that both that copyright notice and this permission
+notice appear in supporting documentation. Benjamin Titze makes no
+representations about the suitability of this array for any
+purpose. It is provided "as is" without express or implied warranty.
+
+Since the original words lists come from the Ispell distribution:
+
+Copyright 1993, Geoff Kuenning, Granada Hills, CA
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. All modifications to the source code must be clearly marked as
+   such.  Binary redistributions based on modified source code
+   must be clearly marked as modified versions in the documentation
+   and/or other materials provided with the distribution.
+(clause 4 removed with permission from Geoff Kuenning)
+5. The name of Geoff Kuenning may not be used to endorse or promote
+   products derived from this software without specific prior
+   written permission.
+
+THIS SOFTWARE IS PROVIDED BY GEOFF KUENNING AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL GEOFF KUENNING OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.</pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="c-site">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2 id="c-site">This website</h2></div>
+      <div class="grid two">
+        <article class="card credit" data-reveal>
+          <h3>Manrope</h3>
+          <p class="meta">The Manrope Project Authors · SIL Open Font License 1.1</p>
+          <p>The typeface on this site and in Bolo’s logo. <a href="/assets/fonts/OFL.txt">Licence text</a>.</p>
+        </article>
+        <article class="card credit" data-reveal>
+          <h3>Motion</h3>
+          <p class="meta">Motion B.V. · MIT</p>
+          <p>Animations on this site, served from this domain. <a href="/assets/vendor/motion/LICENSE.md">Licence text</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="c-bolo">
+    <div class="wrap">
+      <div class="card" data-reveal>
+        <h2 id="c-bolo" class="h3-size">Bolo itself</h2>
+        <p>Bolo is free and open source under the MIT licence. The full text is in the <a href="https://github.com/akssmax/bolo/blob/main/LICENSE">repository</a>. If we’ve missed a credit, please tell us on <a href="https://github.com/akssmax/bolo/issues" data-github-issues>GitHub</a>.</p>
+      </div>
+    </div>
+  </section>

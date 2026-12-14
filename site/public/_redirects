@@ -1,0 +1,6 @@
+# Cloudflare Workers static assets redirects. Docs: https://developers.cloudflare.com/workers/static-assets/redirects/
+# Format: [source] [destination] [code]. Redirects run before _headers.
+
+# The download button. Points at the newest GitHub release's asset named exactly "Bolo.dmg",
+# so every release must upload a stable-named Bolo.dmg (in addition to any versioned file).
+/download https://github.com/akssmax/bolo/releases/latest/download/Bolo.dmg 302

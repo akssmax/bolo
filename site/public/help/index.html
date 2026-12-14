@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help: setup and troubleshooting | Bolo</title>
+<meta name="description" content="Set up Bolo’s fn key, learn the shortcuts, grant permissions, fix paste problems and wrong-language results, and reset or uninstall Bolo.">
+<link rel="canonical" href="https://REPLACE_DOMAIN/help">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0e">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bolo">
+<meta property="og:title" content="Bolo help: setup and troubleshooting">
+<meta property="og:description" content="Set up Bolo’s fn key, learn the shortcuts, grant permissions, fix paste problems and wrong-language results, and reset or uninstall Bolo.">
+<meta property="og:url" content="https://REPLACE_DOMAIN/help">
+<meta property="og:image" content="https://REPLACE_DOMAIN/assets/social-preview.png?v=202612150124">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bolo help: setup and troubleshooting">
+<meta name="twitter:description" content="Set up Bolo’s fn key, learn the shortcuts, grant permissions, fix paste problems and wrong-language results, and reset or uninstall Bolo.">
+<meta name="twitter:image" content="https://REPLACE_DOMAIN/assets/social-preview.png?v=202612150124">
+<meta name="twitter:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
+
+<link rel="icon" href="/assets/icons/favicon.svg?v=202612150124" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150124" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150124">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150124" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/theme-init.js?v=202612150124"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612150124">
+<script src="/assets/js/config.js?v=202612150124" defer></script>
+<script src="/assets/js/site.js?v=202612150124" type="module"></script>
+<script src="/assets/js/help.js?v=202612150124" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><div class="ambient-inner"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i></div></div>
+
+<header class="site-header">
+  <div class="nav-capsule glass">
+    <a class="brand" href="/" aria-label="Bolo home">
+      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150124" alt="" width="83" height="32">
+      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150124" alt="" width="83" height="32">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="/models">Models</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/hinglish">Hinglish</a></li>
+        <li><a href="/help" aria-current="page">Help</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <fieldset class="theme-switch">
+        <legend>Theme</legend>
+        <label title="Match system">
+          <input type="radio" name="theme" value="system" checked aria-label="Match system theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </label>
+        <label title="Light">
+          <input type="radio" name="theme" value="light" aria-label="Light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </label>
+        <label title="Dark">
+          <input type="radio" name="theme" value="dark" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </label>
+      </fieldset>
+      <a class="btn btn-glass nav-gh" href="https://github.com/akssmax/bolo" data-github aria-label="Bolo on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.9c-2.78.62-3.37-1.21-3.37-1.21-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9l-.01 2.81c0 .27.18.6.69.49A10.13 10.13 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <details class="nav-menu">
+        <summary class="btn btn-glass" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+        <nav class="nav-menu-panel glass" aria-label="Menu"><a href="/">Home</a><a href="/models">Models</a><a href="/privacy">Privacy</a><a href="/hinglish">Hinglish</a><a href="/help" aria-current="page">Help</a><a href="/install">Install guide</a></nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Help</span>
+      <h1 data-enter>Setup and troubleshooting.</h1>
+      <p class="lede" data-enter>Short answers to the things people run into. Search, or browse by topic.</p>
+      <div class="help-search" data-enter>
+        <label class="visually-hidden" for="help-q">Search help</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="help-q" type="search" placeholder="Search, for example “paste” or “fn”" autocomplete="off" data-help-q>
+      </div>
+      <p class="fine" aria-live="polite" data-help-count></p>
+    </header>
+  </div>
+
+  <div class="wrap" data-help>
+    <section class="help-group" aria-labelledby="h-start" data-reveal>
+      <h2 id="h-start">Getting started</h2>
+      <div class="faq">
+        <details class="glass" id="fn-key"><summary>Set up the fn key</summary><div class="answer">
+          <p>Bolo listens while you hold <kbd>fn</kbd> (the 🌐 globe key). By default macOS uses that key for the emoji picker or input sources, so change it once:</p>
+          <ol><li>Open <b>System Settings › Keyboard</b>.</li><li>Find <b>Press 🌐 key to</b> and choose <b>Do Nothing</b>.</li></ol>
+          <p>Bolo’s setup window has a button that opens the right settings page.</p>
+        </div></details>
+        <details class="glass" id="shortcuts"><summary>Keyboard shortcuts</summary><div class="answer">
+          <ul>
+            <li><b>Hold <kbd>fn</kbd></b>: talk, then let go to paste.</li>
+            <li><b><kbd>fn</kbd> + <kbd>Space</kbd></b> while holding: switch to hands-free, so you can let go of the keys. Double-tapping <kbd>fn</kbd> also starts hands-free. Tap <kbd>fn</kbd> again to stop.</li>
+            <li><b><kbd>Esc</kbd></b>: cancel; nothing is pasted.</li>
+          </ul>
+        </div></details>
+        <details class="glass"><summary>Your first dictation</summary><div class="answer">
+          <p>Click into any text field, such as a message, an email or a document. Hold <kbd>fn</kbd>, say a sentence, and let go. The text appears where your cursor is. Bolo lives in the menu bar; it has no Dock icon.</p>
+        </div></details>
+        <details class="glass"><summary>Opening Bolo the first time</summary><div class="answer">
+          <p>Bolo isn’t notarised by Apple yet, so macOS asks you to confirm once. The <a href="/install">install guide</a> shows each step.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="h-perm" data-reveal>
+      <h2 id="h-perm">Permissions</h2>
+      <div class="faq">
+        <details class="glass"><summary>Granting Microphone and Accessibility</summary><div class="answer">
+          <p>On first run, Bolo’s setup window asks for both:</p>
+          <ul>
+            <li><b>Microphone</b>: click Allow when macOS asks. To change it later, go to <b>System Settings › Privacy &amp; Security › Microphone</b>.</li>
+            <li><b>Accessibility</b>: switch Bolo on in <b>System Settings › Privacy &amp; Security › Accessibility</b>.</li>
+          </ul>
+          <p>Why Bolo needs each one is explained on the <a href="/privacy#perm-title">privacy page</a>.</p>
+        </div></details>
+        <details class="glass" id="paste"><summary>The text doesn’t paste</summary><div class="answer">
+          <p>Pasting needs the Accessibility permission. Check that Bolo is switched on in <b>System Settings › Privacy &amp; Security › Accessibility</b>.</p>
+          <p>If it’s already on but nothing pastes, especially after an update: select Bolo in that list, remove it with the <b>–</b> button, then add it again with <b>+</b> (or switch it off and on). macOS sometimes keeps a stale entry.</p>
+          <p>Your dictation isn’t lost: it’s in <b>Settings › History</b>, ready to copy.</p>
+        </div></details>
+        <details class="glass"><summary>Nothing happens when I hold fn</summary><div class="answer">
+          <ul>
+            <li>Check that Bolo is running: its icon should be in the menu bar.</li>
+            <li>Set <b>Press 🌐 key to</b> to <b>Do Nothing</b> (see <a href="#fn-key">Set up the fn key</a>).</li>
+            <li>Check the Accessibility permission, which Bolo also uses to notice the key.</li>
+          </ul>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="h-results" data-reveal>
+      <h2 id="h-results">Results</h2>
+      <div class="faq">
+        <details class="glass"><summary>The text is in the wrong language</summary><div class="answer">
+          <p>Switch the language mode in Bolo’s menu: <b>English</b>, <b>Hinglish</b> or <b>Auto</b>. English mode expects English; Hinglish mode writes mixed Hindi and English in Roman script. Auto picks for each dictation, and a fixed mode is more reliable if you mostly speak one way.</p>
+        </div></details>
+        <details class="glass"><summary>My accent isn’t recognised well</summary><div class="answer">
+          <p>For English, try Parakeet in <b>Settings › Models</b>. With Apple Speech, choose the accent that matches you (US, UK or Indian English). The <a href="/models">models page</a> compares the options.</p>
+        </div></details>
+        <details class="glass"><summary>A word I use keeps coming out wrong</summary><div class="answer">
+          <p>Names and jargon are hard for any speech model. The personal dictionary, which teaches Bolo your own words, is in progress; see the <a href="/roadmap">roadmap</a>.</p>
+        </div></details>
+        <details class="glass"><summary>Does it work offline?</summary><div class="answer">
+          <p>Yes, once your speech model is downloaded. Apple Speech needs no download at all.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="help-group" aria-labelledby="h-reset" data-reveal>
+      <h2 id="h-reset">Reset and uninstall</h2>
+      <div class="faq">
+        <details class="glass" id="reset"><summary>Reset Bolo to a fresh start</summary><div class="answer">
+          <ol>
+            <li>Quit Bolo from its menu-bar menu.</li>
+            <li>In Finder, choose <b>Go › Go to Folder</b>, paste <span class="path">~/Library/Application Support/Bolo</span> and move that folder to the Bin. This removes history, dictionary, snippets and styles.</li>
+            <li>To reset settings too, run <code>defaults delete app.bolo.Bolo</code> in Terminal.</li>
+            <li>Open Bolo again; the setup window appears.</li>
+          </ol>
+        </div></details>
+        <details class="glass" id="uninstall"><summary>Uninstall Bolo</summary><div class="answer">
+          <ol>
+            <li>Quit Bolo from its menu-bar menu.</li>
+            <li>Delete downloaded models first if you like, in <b>Settings › Models</b>.</li>
+            <li>Drag Bolo from Applications to the Bin.</li>
+            <li>Move <span class="path">~/Library/Application Support/Bolo</span> to the Bin.</li>
+            <li>Optionally remove its permissions: run <code>tccutil reset All app.bolo.Bolo</code>, or remove Bolo from the Microphone and Accessibility lists in System Settings.</li>
+          </ol>
+          <!-- TODO(confirm): folders where downloaded model files live (FluidAudio / Hugging Face cache), so they can be listed here. -->
+        </div></details>
+      </div>
+    </section>
+
+    <p class="help-empty muted" hidden data-help-empty>No answers match that. Try fewer words, or ask on <a href="https://github.com/akssmax/bolo/issues" data-github-issues>GitHub</a>.</p>
+
+    <section class="sec" aria-labelledby="h-more">
+      <div class="card" data-reveal>
+        <h2 id="h-more" class="h3-size">Still stuck?</h2>
+        <p>Open an issue on <a href="https://github.com/akssmax/bolo/issues" data-github-issues>GitHub</a> with your macOS version, the model you use and what happened. Please don’t include recordings or text you wouldn’t want to be public.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150124" alt="Bolo" width="78" height="30">
+        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150124" alt="Bolo" width="78" height="30">
+        <p class="hindi"><span lang="hi">बोलो</span> — Hindi for “speak”.</p>
+        <p>Free, private voice dictation for Mac. Requires macOS 26 and Apple silicon.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-col"><h2>Get Bolo</h2><ul class="footer-links"><li><a href="/download">Download for Mac</a></li><li><a href="/install">Install guide</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div><div class="footer-col"><h2>Learn</h2><ul class="footer-links"><li><a href="/models">Models</a></li><li><a href="/hinglish">Hinglish</a></li><li><a href="/vs/wispr-flow">Bolo vs Wispr Flow</a></li><li><a href="/help">Help</a></li><li><a href="/#faq">FAQ</a></li></ul></div><div class="footer-col"><h2>Project</h2><ul class="footer-links"><li><a href="/privacy">Privacy</a></li><li><a href="/credits">Credits</a></li><li><a href="/press">Press kit</a></li><li><a href="https://github.com/akssmax/bolo" data-github>GitHub</a></li><li><a href="https://github.com/akssmax/bolo/blob/main/LICENSE">MIT licence</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-small">No cookies, no analytics, nothing loaded from third parties. Manrope under the SIL Open Font License; animations by Motion (MIT). <a href="/credits">Credits</a>.</p>
+      <p class="footer-made">Made for Mac · Open source</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolo — Private voice dictation for Mac. Speak, don’t type.</title>
+<meta name="description" content="Bolo is a free, open-source voice dictation app for Mac. Hold fn, speak, and clean text appears wherever your cursor is. Runs entirely on your Mac: no cloud, no account, no word limits. English and Hinglish.">
+<link rel="canonical" href="https://REPLACE_DOMAIN/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0e">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bolo">
+<meta property="og:title" content="Bolo — Private voice dictation for Mac">
+<meta property="og:description" content="Bolo is a free, open-source voice dictation app for Mac. Hold fn, speak, and clean text appears wherever your cursor is. Runs entirely on your Mac: no cloud, no account, no word limits. English and Hinglish.">
+<meta property="og:url" content="https://REPLACE_DOMAIN/">
+<meta property="og:image" content="https://REPLACE_DOMAIN/assets/social-preview.png?v=202612150124">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bolo — Private voice dictation for Mac">
+<meta name="twitter:description" content="Bolo is a free, open-source voice dictation app for Mac. Hold fn, speak, and clean text appears wherever your cursor is. Runs entirely on your Mac: no cloud, no account, no word limits. English and Hinglish.">
+<meta name="twitter:image" content="https://REPLACE_DOMAIN/assets/social-preview.png?v=202612150124">
+<meta name="twitter:image:alt" content="The Bolo logo: three voice bars and an orange text cursor.">
+
+<link rel="icon" href="/assets/icons/favicon.svg?v=202612150124" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=202612150124" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png?v=202612150124">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/Manrope-Variable-latin.woff2?v=202612150124" as="font" type="font/woff2" crossorigin>
+<script src="/assets/js/theme-init.js?v=202612150124"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=202612150124">
+<script src="/assets/js/config.js?v=202612150124" defer></script>
+<script src="/assets/vendor/motion/motion.js?v=202612150124" type="module"></script>
+<script src="/assets/js/site.js?v=202612150124" type="module"></script>
+<script src="/assets/js/home.js?v=202612150124" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><div class="ambient-inner"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i></div></div>
+
+<header class="site-header">
+  <div class="nav-capsule glass">
+    <a class="brand" href="/" aria-label="Bolo home">
+      <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150124" alt="" width="83" height="32">
+      <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150124" alt="" width="83" height="32">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="/models">Models</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/hinglish">Hinglish</a></li>
+        <li><a href="/help">Help</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <fieldset class="theme-switch">
+        <legend>Theme</legend>
+        <label title="Match system">
+          <input type="radio" name="theme" value="system" checked aria-label="Match system theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </label>
+        <label title="Light">
+          <input type="radio" name="theme" value="light" aria-label="Light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </label>
+        <label title="Dark">
+          <input type="radio" name="theme" value="dark" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </label>
+      </fieldset>
+      <a class="btn btn-glass nav-gh" href="https://github.com/akssmax/bolo" data-github aria-label="Bolo on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.9c-2.78.62-3.37-1.21-3.37-1.21-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9l-.01 2.81c0 .27.18.6.69.49A10.13 10.13 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <details class="nav-menu">
+        <summary class="btn btn-glass" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+        <nav class="nav-menu-panel glass" aria-label="Menu"><a href="/" aria-current="page">Home</a><a href="/models">Models</a><a href="/privacy">Privacy</a><a href="/hinglish">Hinglish</a><a href="/help">Help</a><a href="/install">Install guide</a></nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero with the hold-to-talk demo -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero-gl" aria-hidden="true" data-gl></canvas>
+    <div class="wrap hero-head">
+      <p class="eyebrow-pill glass" data-enter>Free · Open source · On-device</p>
+      <h1 id="hero-title" data-enter><span class="grad grad-live">Speak</span> instead of typing.</h1>
+      <p class="sub" data-enter>Hold <kbd>fn</kbd>, say it the way you’d say it, and clean, punctuated text appears wherever your cursor is. Private dictation for Mac that runs entirely on your Mac.</p>
+      <div class="actions" data-enter>
+        <a class="btn btn-primary" href="/download" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="btn btn-glass" href="https://github.com/akssmax/bolo" data-github>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+          Star on GitHub
+        </a>
+      </div>
+      <p class="req" data-enter>Free · macOS 26+ · Apple silicon · <span data-dmg-size>~18 MB</span><!-- TODO(launch): confirm the DMG size; set it in assets/js/config.js (dmgSize) and here --></p>
+      <p class="req-link" data-enter><a href="/install">First launch? Here’s how to open it</a></p>
+    </div>
+
+    <div class="wrap stage" data-stage>
+      <div class="talk" id="try" data-talk data-enter tabindex="-1" aria-labelledby="talk-title">
+        <h2 id="talk-title" class="visually-hidden">Try hold-to-talk</h2>
+        <div class="talk-window glass glass-strong">
+          <div class="win-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-title" data-talk-app>Messages</span>
+            <span class="win-badge" aria-hidden="true">Simulated speech · real cleanup</span>
+          </div>
+          <div class="compose">
+            <p class="compose-to"><span>To:</span> <b data-talk-to>Team</b></p>
+            <p class="compose-body" data-talk-out aria-live="polite"><span class="ph" data-talk-ph>Press and hold “Hold to talk”, and Bolo will type here.</span><span class="caret" aria-hidden="true"></span></p>
+          </div>
+          <div class="hud" data-talk-hud aria-hidden="true">
+            <div class="said glass" data-said-box>
+              <span class="said-label">You said</span>
+              <span class="said-text" data-talk-said></span>
+            </div>
+            <div class="pill glass" data-pill>
+              <span class="rec"></span>
+              <span class="bars" data-bars><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="pill-status" data-pill-status>0:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="talk-controls">
+          <button type="button" class="hold glass" data-hold aria-describedby="hold-hint">
+            <span class="hold-ring" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+            <span data-hold-label>Hold to talk</span>
+          </button>
+          <p id="hold-hint" class="hint">Hold until the sentence finishes, then let go. With a keyboard, focus the button and hold <kbd>Space</kbd>. <kbd>Esc</kbd> cancels.</p>
+          <div class="scripts" role="group" aria-label="Choose what to say">
+            <button type="button" class="chip" data-script="0" aria-pressed="true">Backtrack</button>
+            <button type="button" class="chip" data-script="1" aria-pressed="false">Indian English</button>
+            <button type="button" class="chip" data-script="2" aria-pressed="false">Hinglish</button>
+            <button type="button" class="chip" data-script="3" aria-pressed="false">A list</button>
+            <button type="button" class="chip" data-script="4" aria-pressed="false">Snippet <small>soon</small></button>
+          </div>
+          <p class="visually-hidden" aria-live="assertive" data-talk-status></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How it works -->
+  <section id="how" class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title" class="center" data-reveal>Hold, speak, let go.</h2>
+      <ol class="steps">
+        <li data-reveal><span class="step-key"><kbd>fn</kbd></span><h3>Hold fn</h3><p>Anywhere you can type: an email, a chat, a code editor.</p></li>
+        <li data-reveal><span class="step-key wave-key" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><h3>Speak naturally</h3><p>Ums, “scratch that”, English and Hindi in one sentence. Talk the way you talk.</p></li>
+        <li data-reveal><span class="step-key caret-key" aria-hidden="true">Aa<i></i></span><h3>Let go</h3><p>Clean text is pasted at your cursor, and your clipboard is put back the way it was.</p></li>
+      </ol>
+      <ul class="shortcuts" data-reveal>
+        <li><kbd>fn</kbd> hold to talk</li>
+        <li><kbd>fn</kbd> + <kbd>Space</kbd> hands-free</li>
+        <li><kbd>Esc</kbd> cancel</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Cleanup playground -->
+  <section id="cleanup" class="playground-sec" aria-labelledby="pg-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Cleanup and backtracking</span>
+        <h2 id="pg-title">Say it messy. Get it clean.</h2>
+        <p class="lede">Fillers go, “scratch that” and “nahi” take back what you just said, stutters disappear and punctuation lands where it should. Type or paste something below.</p>
+      </div>
+      <div class="playground glass" data-reveal data-playground>
+        <div class="pg-chips" role="group" aria-label="Examples">
+          <button type="button" class="chip" data-example="um so the the launch is on friday, no I meant on thursday comma and uh tell Riya question mark">Backtrack</button>
+          <button type="button" class="chip" data-example="matlab I was thinking, yaar, kal ki sync 3 baje… nahi, 4 baje kar do">Hinglish</button>
+          <button type="button" class="chip" data-example="Dear team comma new paragraph the build is ready. Scratch that. The build ships at four thirty pm">Scratch that</button>
+          <button type="button" class="chip" data-example="for the trip colon first passports second chargers and third um snacks">List</button>
+          <button type="button" class="chip" data-example="I I think we should, we should ship it, you know, today">Stutters</button>
+        </div>
+        <div class="pg-grid">
+          <div class="pg-in">
+            <label for="pg-input" class="pg-label">What you said</label>
+            <textarea id="pg-input" data-pg-input rows="6" spellcheck="false">um so the the launch is on friday, no I meant on thursday comma and uh tell Riya question mark</textarea>
+          </div>
+          <div class="pg-out">
+            <p class="pg-label" id="pg-out-label">What Bolo types</p>
+            <output class="pg-result" data-pg-output aria-labelledby="pg-out-label" aria-live="polite">So the launch is on Thursday, and tell Riya?</output>
+            <p class="pg-label pg-diff-label">What changed <span class="legend"><del>removed</del> <ins>changed</ins></span></p>
+            <p class="pg-diff" data-pg-diff></p>
+          </div>
+        </div>
+        <p class="pg-note">Runs in your browser: the same idea as the app, simplified. Nothing you type here leaves this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Features: styles, Hinglish, the rest -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Features</span>
+        <h2 id="features-title">Fits the way you write.</h2>
+      </div>
+
+      <div class="duo">
+        <article class="panel glass" data-reveal data-styles>
+          <div class="panel-head">
+            <h3>Per-app styles <span class="tag-soon">Coming soon</span></h3>
+            <p>One sentence, styled for where it lands. A preview of a feature in development.</p>
+          </div>
+          <div class="seg glass-inset" role="tablist" aria-label="App">
+            <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-style="mail">Mail</button>
+            <button type="button" role="tab" aria-selected="false" data-style="slack" tabindex="-1">Slack</button>
+            <button type="button" role="tab" aria-selected="false" data-style="whatsapp" tabindex="-1">WhatsApp</button>
+            <button type="button" role="tab" aria-selected="false" data-style="code" tabindex="-1">Code</button>
+          </div>
+          <div class="style-out" role="tabpanel" aria-live="polite" data-style-out>Hi, can you send me the colour palette and the 150,000 budget by Friday? I want to organise the launch deck.</div>
+          <div class="spell" role="group" aria-label="English variant">
+            <span class="spell-label">Spelling</span>
+            <button type="button" class="chip" data-variant="us" aria-pressed="false">US</button>
+            <button type="button" class="chip" data-variant="uk" aria-pressed="true">UK</button>
+            <button type="button" class="chip" data-variant="in" aria-pressed="false">Indian</button>
+          </div>
+        </article>
+
+        <article class="panel glass" data-reveal data-hinglish>
+          <div class="panel-head">
+            <h3>Hinglish, the way you type it</h3>
+            <p>US, British and Indian English, plus Hindi and English mixed in Roman script.</p>
+          </div>
+          <p class="utter"><span class="said-label">You say</span> “kya kar rahe ho bhai, kal milte hain”</p>
+          <div class="seg glass-inset two" role="tablist" aria-label="Speech engine">
+            <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="false" data-engine="en" tabindex="-1">English-only engine</button>
+            <button type="button" role="tab" aria-selected="true" data-engine="hi">Bolo Hinglish mode</button>
+          </div>
+          <div class="style-out hinglish-out" role="tabpanel" aria-live="polite" data-engine-out>Kya kar rahe ho bhai, kal milte hain?</div>
+          <p class="fine">Illustration, not real model output. Hinglish uses Whisper today; a dedicated Bolo Hinglish model is coming soon. <a href="/hinglish">More on Hinglish →</a></p>
+        </article>
+      </div>
+
+      <ul class="feature-list">
+        <li data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M12 8v6M10.5 8h3M10.5 14h3"/></svg><h3>Works in any app</h3><p>Mail, Slack, Notes, Cursor, a browser form. If it has a text cursor, Bolo can type into it.</p></li>
+        <li data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><h3>Private and offline</h3><p>Speech and cleanup run on your Mac, with Apple’s on-device AI for English. No account.</p></li>
+        <li data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><h3>Hands-free</h3><p>Press <kbd>fn</kbd> + <kbd>Space</kbd> for longer thoughts, no holding. <kbd>Esc</kbd> cancels.</p></li>
+        <li data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><h3>Free and open source</h3><p>No subscription, no trial, no weekly word cap. Read exactly what it does with your voice.</p></li>
+      </ul>
+      <p class="next-up" data-reveal><span class="tag-soon">Coming next</span> Personal dictionary · Snippets · Per-app styles · Command mode</p>
+    </div>
+  </section>
+
+  <!-- 5. Privacy -->
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="section-head center" data-reveal>
+        <span class="eyebrow">Privacy</span>
+        <h2 id="privacy-title">Nothing leaves your Mac.</h2>
+        <p class="lede">Dictation hears everything you say. Bolo keeps it on the machine in front of you. Cloud dictation apps upload your recording to their servers to transcribe it, and some also send text from your screen for context.</p>
+      </div>
+      <div class="netdemo glass" data-reveal data-net>
+        <div class="lane lane-bolo">
+          <div class="lane-head"><h3>Bolo</h3><p class="counter"><span data-net-bytes>0</span> bytes sent</p></div>
+          <div class="track" aria-hidden="true">
+            <span class="node">Your Mac</span>
+            <span class="local" data-net-local>Speech + cleanup on device</span>
+            <span class="node off">Internet</span>
+          </div>
+        </div>
+        <div class="lane lane-cloud">
+          <div class="lane-head"><h3>Cloud dictation</h3><p class="counter muted" data-net-cloud-label>Audio uploaded for processing</p></div>
+          <div class="track" aria-hidden="true">
+            <span class="node">Your Mac</span>
+            <span class="wire" data-net-wire><i></i><i></i><i></i><i></i></span>
+            <span class="node">Provider’s server</span>
+          </div>
+        </div>
+        <div class="net-foot">
+          <button type="button" class="btn btn-glass" data-net-run>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            Run a dictation
+          </button>
+          <p class="fine" aria-live="polite" data-net-status>The Bolo counter is real: this page measures its own network requests while the demo runs.</p>
+        </div>
+      </div>
+      <p class="more-link" data-reveal><a href="/privacy">How Bolo handles your data, step by step →</a></p>
+    </div>
+  </section>
+
+  <!-- 6. Comparison -->
+  <section id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Compare</span>
+        <h2 id="compare-title">Bolo and cloud dictation, side by side.</h2>
+      </div>
+      <div class="table-glass glass" data-reveal>
+        <div class="table-scroll" role="region" aria-labelledby="compare-title" tabindex="0">
+          <table class="compare">
+            <caption class="visually-hidden">Bolo compared with cloud dictation apps such as Wispr Flow</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Feature</span></th>
+                <th scope="col" class="bolo-col">Bolo</th>
+                <th scope="col">Cloud dictation apps <span class="eg">(e.g. Wispr Flow)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Price</th><td class="bolo-col">Free</td><td>$15 a month or $144 a year for the paid plan</td></tr>
+              <tr><th scope="row">Word limits</th><td class="bolo-col">None</td><td>Free plan capped at 2,000 words a week</td></tr>
+              <tr><th scope="row">Works offline</th><td class="bolo-col">Yes</td><td>No: processing happens in the cloud</td></tr>
+              <tr><th scope="row">Account</th><td class="bolo-col">Not needed</td><td>Sign-in required</td></tr>
+              <tr><th scope="row">Where audio is processed</th><td class="bolo-col">On your Mac</td><td>On the provider’s servers</td></tr>
+              <tr><th scope="row">Hinglish in Roman script</th><td class="bolo-col">Yes</td><td>Varies by app</td></tr>
+              <tr><th scope="row">Open source</th><td class="bolo-col">Yes, MIT licence</td><td>Varies by app</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="fine table-note">Wispr Flow figures are from its published pricing. Check the provider’s site for current details. <a href="/vs/wispr-flow">Full comparison →</a></p>
+    </div>
+  </section>
+
+  <!-- 7. Models -->
+  <section id="models" aria-labelledby="models-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Models</span>
+        <h2 id="models-title">What runs on your Mac.</h2>
+        <p class="lede">Each model is downloaded once, then runs locally. Bolo itself uses about 60 MB of app memory.</p>
+      </div>
+      <div class="models glass" data-reveal data-models>
+        <div class="models-pick">
+          <p class="pg-label" id="mp-label">I speak</p>
+          <div class="seg glass-inset three" role="radiogroup" aria-labelledby="mp-label">
+            <span class="seg-ind" data-seg-ind aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" data-lang="en">English</button>
+            <button type="button" role="radio" aria-checked="false" data-lang="in" tabindex="-1">Indian English</button>
+            <button type="button" role="radio" aria-checked="false" data-lang="hi" tabindex="-1">Hinglish</button>
+          </div>
+          <p class="models-summary" aria-live="polite" data-models-summary>For English, Bolo runs Parakeet v2 (about 480 MB) or Apple’s built-in speech.</p>
+        </div>
+        <ul class="model-list">
+          <li data-langs="en in"><div><h3>Parakeet v2</h3><p>NVIDIA’s Parakeet, run through FluidAudio on the Neural Engine. English.</p></div><span class="size">about 480 MB</span></li>
+          <li data-langs="en in"><div><h3>Apple Speech</h3><p>The speech recognition built into macOS. English.</p></div><span class="size">Built in</span></li>
+          <li data-langs="hi"><div><h3>Whisper Hindi2Hinglish</h3><p>Writes Hindi and Hinglish speech in Roman script.</p></div><span class="size">about 0.8 GB</span></li>
+          <li data-langs="hi" class="soon"><div><h3>Bolo Hinglish <span class="tag-soon">Coming soon</span></h3><p>A dedicated Roman-script Hinglish model, made for Bolo.</p></div><span class="size">To be announced</span></li>
+        </ul>
+      </div>
+      <p class="more-link" data-reveal><a href="/models">Every model, with sizes and licences →</a></p>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title" class="center" data-reveal>Questions, answered.</h2>
+      <div class="faq">
+        <details class="glass" data-reveal><summary>Is it really free?</summary><div class="answer"><p>Yes. Bolo is free and open source, with no subscription, no trial and no word limits. Because everything runs on your Mac, there are no server costs to pass on to you.</p></div></details>
+        <details class="glass" data-reveal><summary>Does it work offline?</summary><div class="answer"><p>Yes. Once a speech model is on your Mac, dictation and cleanup work with no internet connection. Apple Speech is built into macOS, so it needs no download.</p></div></details>
+        <details class="glass" data-reveal><summary>Which Macs does it run on?</summary><div class="answer"><p>Any Mac with Apple silicon running macOS 26 or later. Intel Macs aren’t supported.</p></div></details>
+        <details class="glass" data-reveal><summary>Is there a Windows version?</summary><div class="answer"><p>Not yet. Bolo is a native Mac app today. Windows and web versions are planned for later. Star the project on GitHub to follow along.</p></div></details>
+        <details class="glass" data-reveal><summary>What languages does it understand?</summary><div class="answer"><p>US, British and Indian English, plus Hinglish: Hindi and English mixed, written in Roman script the way people type it (“kal ki sync 4 baje kar do”). Hinglish uses a Whisper model today, and a dedicated Bolo Hinglish model is coming soon.</p></div></details>
+        <details class="glass" data-reveal><summary>How is it different from Apple Dictation?</summary><div class="answer"><p>Bolo is built around push-to-talk: hold <kbd>fn</kbd> in any app, let go, and the text is pasted at your cursor. On top of recognition it cleans up what you said: it removes fillers, handles corrections like “scratch that” and “nahi”, and fixes punctuation.</p><p>It also supports Hinglish in Roman script, and lets you choose the speech model, including Apple’s own built-in speech.</p></div></details>
+        <details class="glass" data-reveal><summary>Is my data stored anywhere?</summary><div class="answer"><p>Not by us. Bolo has no servers and no account, so your audio and text are never sent anywhere. Everything is processed on your Mac. When Bolo pastes text, it restores your clipboard afterwards.</p></div></details>
+        <details class="glass" data-reveal><summary>Why does macOS ask me to confirm when I first open it?</summary><div class="answer"><p>Bolo is free and open source, but it isn’t notarised by Apple yet. Notarisation needs a paid Apple developer membership, so for now macOS asks you to confirm once that you want to open an app from the internet. After that it opens like any other app.</p><p><a href="/install">See the steps, with pictures</a>. You can also read every line of the code on GitHub, or build it yourself.</p></div></details>
+        <details class="glass" data-reveal><summary>How do updates work?</summary><div class="answer"><p>Bolo checks for new versions itself and offers to install them, so you only go through the download once.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-card glass glass-strong" data-reveal>
+        <img src="/assets/logo/bolo-mark.svg?v=202612150124" alt="" width="64" height="64" class="only-light">
+        <img src="/assets/logo/bolo-mark-on-dark.svg?v=202612150124" alt="" width="64" height="64" class="only-dark">
+        <h2 id="cta-title">Bolo. Just speak.</h2>
+        <p class="lede">Free, private dictation for your Mac, in the English you actually speak.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/download" data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Download for Mac
+        </a>
+          <a class="btn btn-glass" href="https://github.com/akssmax/bolo" data-github>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+            Star on GitHub
+          </a>
+        </div>
+        <p class="req">Free · macOS 26+ · Apple silicon · <span data-dmg-size>~18 MB</span> · <a href="/install">How to open it the first time</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="only-light" src="/assets/logo/bolo-lockup-light.svg?v=202612150124" alt="Bolo" width="78" height="30">
+        <img class="only-dark" src="/assets/logo/bolo-lockup-dark.svg?v=202612150124" alt="Bolo" width="78" height="30">
+        <p class="hindi"><span lang="hi">बोलो</span> — Hindi for “speak”.</p>
+        <p>Free, private voice dictation for Mac. Requires macOS 26 and Apple silicon.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-col"><h2>Get Bolo</h2><ul class="footer-links"><li><a href="/download">Download for Mac</a></li><li><a href="/install">Install guide</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div><div class="footer-col"><h2>Learn</h2><ul class="footer-links"><li><a href="/models">Models</a></li><li><a href="/hinglish">Hinglish</a></li><li><a href="/vs/wispr-flow">Bolo vs Wispr Flow</a></li><li><a href="/help">Help</a></li><li><a href="/#faq">FAQ</a></li></ul></div><div class="footer-col"><h2>Project</h2><ul class="footer-links"><li><a href="/privacy">Privacy</a></li><li><a href="/credits">Credits</a></li><li><a href="/press">Press kit</a></li><li><a href="https://github.com/akssmax/bolo" data-github>GitHub</a></li><li><a href="https://github.com/akssmax/bolo/blob/main/LICENSE">MIT licence</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-small">No cookies, no analytics, nothing loaded from third parties. Manrope under the SIL Open Font License; animations by Motion (MIT). <a href="/credits">Credits</a>.</p>
+      <p class="footer-made">Made for Mac · Open source</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

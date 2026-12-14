@@ -1,0 +1,17 @@
+// Cloudflare Workers with static assets (no Worker script: Cloudflare serves ./public directly).
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bolo-site",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./public",
+    // Serve /privacy from privacy/index.html with no trailing slash; /privacy/ and
+    // /privacy/index.html redirect to /privacy. The canonical URLs use the same form.
+    "html_handling": "drop-trailing-slash",
+    // Unknown paths get public/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  }
+  // TODO(launch): attach the custom domain, either in the dashboard or here:
+  // "routes": [{ "pattern": "REPLACE_DOMAIN", "custom_domain": true }]
+}

@@ -1,0 +1,201 @@
+<!--page
+{"path": "/privacy", "title": "Privacy: your voice never leaves your Mac | Bolo", "og_title": "Bolo privacy: your voice never leaves your Mac", "description": "How Bolo keeps dictation on your Mac: what happens to your voice step by step, what is stored and where, the only two times it uses the network, and how to check all of it yourself.", "nav": "privacy", "js": ["motion", "privacy"]}
+-->
+  <div class="wrap">
+    <header class="page-hero">
+      <span class="eyebrow" data-enter>Privacy</span>
+      <h1 data-enter>Your voice never leaves your Mac.</h1>
+      <p class="lede" data-enter>Dictation hears everything you say, so it should be the most private app you own. Bolo has no servers and no account. Recognition, cleanup and pasting all happen on your Mac, and you can check that yourself.</p>
+      <nav class="toc" aria-label="On this page" data-enter>
+        <a class="chip" href="#flow-title">The journey</a>
+        <a class="chip" href="#stored-title">What’s stored</a>
+        <a class="chip" href="#network-title">Network use</a>
+        <a class="chip" href="#verify-title">Verify it</a>
+        <a class="chip" href="#perm-title">Permissions</a>
+        <a class="chip" href="#policy-title">Policy</a>
+      </nav>
+    </header>
+  </div>
+
+  <section class="sec" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="flow-title">One dictation, start to finish.</h2>
+        <p class="lede">Five steps between your voice and the text at your cursor. Pick one to see what happens there.</p>
+      </div>
+      <div class="flow glass" data-flow data-reveal>
+        <ol class="flow-steps" role="tablist" aria-label="Steps of a dictation">
+          <li><button type="button" class="flow-step" role="tab" id="fs-mic" aria-controls="flow-detail" aria-selected="true"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>Microphone <small>you hold fn</small></span></button></li>
+          <li><button type="button" class="flow-step" role="tab" id="fs-mem" aria-controls="flow-detail" aria-selected="false" tabindex="-1"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V4M12 7V4M16 7V4M8 20v-3M12 20v-3M16 20v-3"/></svg></span><span>Memory <small>never a file</small></span></button></li>
+          <li><button type="button" class="flow-step" role="tab" id="fs-model" aria-controls="flow-detail" aria-selected="false" tabindex="-1"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 10v4M9 7v10M13 9v6M17 5v14"/></svg></span><span>On-device model <small>speech to words</small></span></button></li>
+          <li><button type="button" class="flow-step" role="tab" id="fs-text" aria-controls="flow-detail" aria-selected="false" tabindex="-1"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span><span>Clean text <small>rules, on device</small></span></button></li>
+          <li><button type="button" class="flow-step" role="tab" id="fs-paste" aria-controls="flow-detail" aria-selected="false" tabindex="-1"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6M12 4v16M9 20h6"/></svg></span><span>Paste <small>at your cursor</small></span></button></li>
+        </ol>
+        <div class="flow-detail" id="flow-detail" role="tabpanel" aria-live="polite" data-flow-detail>
+          <h3>Microphone</h3>
+          <p>Bolo listens only while you hold <kbd>fn</kbd>, or in hands-free mode until you stop it. macOS shows its orange microphone dot whenever Bolo is listening, so you can always see it.</p>
+        </div>
+        <p class="flow-boundary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Every step happens on your Mac. Nothing in this chain touches the network.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="stored-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="stored-title">What’s stored, and where.</h2>
+        <p class="lede">Everything Bolo keeps is in ordinary files in your user Library. Audio is never saved.</p>
+      </div>
+      <div class="grid">
+        <div class="card" data-reveal>
+          <h3>Dictation history</h3>
+          <p>The text of past dictations, so you can find and copy them again.</p>
+          <p><span class="path">~/Library/Application Support/Bolo/History.store</span></p>
+          <p>Delete one entry or everything in <b>Bolo › Settings › History</b>.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Dictionary, snippets and styles</h3>
+          <p>Your own words, text shortcuts and per-app style choices, as plain JSON you can open in any text editor.</p>
+          <p><span class="path">Dictionary.json</span> <span class="path">snippets.json</span> <span class="path">styles.json</span>, in the same Bolo folder.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Speech models</h3>
+          <p>Models you choose to download are saved once so dictation works offline. Delete Parakeet in <b>Bolo › Settings › Models</b>.</p>
+          <!-- TODO(confirm): exact folder FluidAudio and the Hugging Face downloader use for model files. -->
+        </div>
+        <div class="card" data-reveal>
+          <h3>Delete everything</h3>
+          <p>Quit Bolo, then move this folder to the Bin:</p>
+          <p><span class="path">~/Library/Application Support/Bolo</span></p>
+          <p>Full uninstall steps are in <a href="/help#uninstall">Help</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="never-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="never-title">What Bolo never does.</h2>
+      </div>
+      <ul class="never" data-reveal>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>No account or sign-in</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>No analytics</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>No telemetry or crash uploads</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>No cloud AI</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>No saved audio</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>No screen or app context sent anywhere</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="network-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="network-title">The only two times Bolo goes online.</h2>
+        <p class="lede">Neither one sends anything you said or typed.</p>
+      </div>
+      <div class="grid two">
+        <div class="card" data-reveal>
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
+          <h3>A model download you start</h3>
+          <p>When you choose a speech or cleanup model, Bolo downloads it from Hugging Face, where the models are published. That happens once per model, only when you ask. Apple Speech is built into macOS and needs no download.</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></div>
+          <h3>The update check</h3>
+          <p>Bolo checks whether a new version exists, and downloads it when you agree. You can turn the check off in Bolo’s settings and update by hand instead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="verify-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Don’t trust us</span>
+        <h2 id="verify-title">Verify it.</h2>
+        <p class="lede">You don’t have to take any of this on faith. Watch Bolo’s network use while you dictate: you’ll see nothing.</p>
+      </div>
+      <div class="grid">
+        <div class="card" data-reveal>
+          <h3>With a firewall app</h3>
+          <p><b>Little Snitch</b> or the free, open-source <b>LuLu</b> show every connection an app tries to make, and let you block it. Block Bolo entirely and dictation keeps working once your models are downloaded.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>With Terminal</h3>
+          <p>macOS includes <code>nettop</code>, which lists network traffic per process. Run this while you dictate:</p>
+          <div class="cmd"><code>nettop -p Bolo</code></div>
+          <!-- TODO(confirm): check that nettop matches the process by name on macOS 26; otherwise use: nettop -p $(pgrep -x Bolo) -->
+        </div>
+        <div class="card" data-reveal>
+          <h3>By reading the code</h3>
+          <p>Bolo is open source. Every line that touches audio, text or the network is on <a href="https://github.com/akssmax/bolo" data-github>GitHub</a>, and you can build the app yourself from it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="perm-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="perm-title">Why Bolo asks for two permissions.</h2>
+      </div>
+      <div class="grid two">
+        <div class="card" data-reveal>
+          <h3>Microphone</h3>
+          <p>To hear you while you hold <kbd>fn</kbd>. Bolo doesn’t listen in the background, and macOS shows the orange dot whenever it does listen.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Accessibility</h3>
+          <p>To notice the <kbd>fn</kbd> key in whatever app you’re in, and to paste the text at your cursor. Bolo pastes by putting the text on the clipboard for a moment, marked as temporary so clipboard managers skip it, then puts your clipboard back.</p>
+          <p>Per-app styles (in progress) also use it to see which app you’re dictating into and, in a browser, the page address, so Bolo can pick a style. That stays on your Mac too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="site-title">
+    <div class="wrap">
+      <div class="card" data-reveal>
+        <h2 id="site-title" class="h3-size">This website</h2>
+        <p>No cookies, no analytics, no tracking pixels and no third-party requests: fonts, images and scripts are all served from this domain. If you pick a light or dark theme, that choice is kept in your browser’s local storage and never sent anywhere. The demos on the home page run entirely in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="policy-title">
+    <div class="wrap prose">
+      <article class="prose-card glass" data-reveal>
+        <h2 id="policy-title">Privacy policy</h2>
+        <p class="updated">Last updated 15 December 2026</p>
+
+        <h3>Who this covers</h3>
+        <p>This policy covers the Bolo app for Mac and this website. Bolo is an open-source project; “we” means its maintainers.</p>
+
+        <h3>Information we collect</h3>
+        <p>None. The app has no account, no analytics and no telemetry, and the website has no cookies, analytics or forms. We have no servers that receive your audio, text or usage.</p>
+
+        <h3>Information processed on your device</h3>
+        <p>Audio from your microphone is processed in memory on your Mac while you dictate and is not saved. The resulting text, your dictation history, dictionary, snippets and style settings are stored locally in <span class="path">~/Library/Application Support/Bolo</span>. You can delete them at any time, as described above.</p>
+
+        <h3>Third parties</h3>
+        <ul>
+          <li><b>Model downloads.</b> When you choose to download a model, your Mac connects to Hugging Face, which hosts the model files. Hugging Face’s own privacy policy applies to that request.</li>
+          <li><b>Updates and downloads.</b> The update check and the app download are served from GitHub, whose privacy policy applies to those requests. <!-- TODO(confirm): update feed host (GitHub releases or this site’s /appcast.xml on Cloudflare). --></li>
+          <!-- TODO(launch): confirm this matches the final hosting and Cloudflare settings. -->
+          <li><b>Website hosting.</b> This site is hosted on Cloudflare. Like any web host, Cloudflare processes basic request data, such as your IP address, to deliver pages and protect the site from abuse.</li>
+        </ul>
+
+        <h3>Children</h3>
+        <p>Bolo collects no personal information from anyone, including children.</p>
+
+        <h3>Changes</h3>
+        <p>If this policy changes, we’ll update it here and change the date above. The history of this page is public in the project’s repository.</p>
+
+        <h3>Contact</h3>
+        <!-- TODO(launch): a privacy contact (email or address). Until then, GitHub issues. -->
+        <p>Questions about privacy: open an issue on <a href="https://github.com/akssmax/bolo/issues" data-github-issues>GitHub</a>.</p>
+      </article>
+    </div>
+  </section>
