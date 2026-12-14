@@ -8,13 +8,13 @@ Open-source, on-device voice dictation for Mac, an alternative to Wispr Flow. Ho
   - Canvas source: `design/project/` (canvas slug `f54cf58e-43c5-4fb1-a461-dd4acb9f1f59`)
 - Build it yourself (fork, build and run your own copy, by hand or with a coding agent): [`/build` on the website](site/src/pages/build.html)
 
-## Plan in brief
-- Native Swift/SwiftUI menu-bar app, Liquid Glass on macOS 26 (min macOS 14 TBD).
-- Speech: Parakeet TDT via FluidAudio (English default), Whisper large-v3-turbo via WhisperKit (99 languages, Hindi), Apple SpeechAnalyzer (en-IN, no download).
-- Cleanup: Apple Foundation Models on macOS 26; llama.cpp small model fallback.
+## In brief
+- Native Swift/SwiftUI menu-bar app with Liquid Glass. Needs macOS 26+ on Apple silicon.
+- Speech, all on-device: Parakeet TDT 0.6B v2 via FluidAudio (English, default) and Apple's built-in speech recognition (no download; also used for Hinglish via English (India)). Bolo doesn't train its own models.
+- Cleanup: rules first (fillers, backtracking, lists, numbers, ₹/lakh), then Apple Foundation Models for English. Hinglish, code editors and the Raw style stay rules-only.
+- Personal: dictionary with sounds-like fixes and learning from your corrections, snippets, per-app styles, US/UK/Indian spelling, command mode, accent colour.
 - Edge: Indian English and Hinglish (Roman script output).
-- Ship: notarised DMG + Sparkle + Homebrew cask. Licence: MIT (to confirm).
-- Reuse from Steady (`~/Speech-test`): AudioPipeline, LiveTranscriber (SpeechAnalyzer en-IN), Coach (Foundation Models).
+- Ships as a self-signed DMG with Sparkle updates (no Apple notarisation; see `docs/INSTALL.md`). Licence: MIT.
 
 ## Build
 
