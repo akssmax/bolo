@@ -412,6 +412,9 @@ final class AppModel {
         startLivePreview(for: transcriber, session: id)
         phase = .recording(handsFree: handsFree)
         pill.show()
+        // Load the cleanup model while the user speaks: a cold model adds ~1.3 s after key up.
+        if aiCleanup, cleanupLevel != .none, language != .hinglish { AICleaner.prewarm(CleanupRequest(level: cleanupLevel)) }
+        PerfSignposts.event("Recording started")
 
         beginTask = Task { [weak self] in
             do {
@@ -513,7 +516,9 @@ final class AppModel {
             feedRemaining(to: transcriber)
             let raw: String
             do {
-                raw = try await withTimeout(.seconds(15)) { try await transcriber.finish() }
+                raw = try await PerfSignposts.measure("Transcribe") {
+                    try await withTimeout(.seconds(15)) { try await transcriber.finish() }
+                }
             } catch {
                 transcriber.cancel()
                 finish(id, message: error.localizedDescription)
@@ -534,14 +539,14 @@ final class AppModel {
             let context = await contextTask?.value
                 ?? AppContext(bundleID: bundleID, appName: target?.localizedName, url: nil, windowTitle: nil,
                               category: AppCategorizer.category(bundleID: bundleID), source: nil)
-            let result = await process(raw: raw, language: language, context: context)
+            let result = await PerfSignposts.measure("Cleanup") { await process(raw: raw, language: language, context: context) }
             guard session == id, !result.text.isEmpty else {
                 finish(id, message: "Didn't catch any words")
                 return
             }
             let cleaned = result.text
             lastCleanup = result.cleanup
-            let outcome = await inserter.insert(cleaned)
+            let outcome = await PerfSignposts.measure("Insert") { await inserter.insert(cleaned) }
             lastRaw = raw
             lastInserted = cleaned
             save(raw: raw, cleaned: cleaned, target: target, engine: transcriber.displayName, duration: duration,

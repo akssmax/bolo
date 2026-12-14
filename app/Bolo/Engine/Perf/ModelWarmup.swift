@@ -7,8 +7,7 @@ enum ModelWarmup {
     /// still speaking (called on key down), so the polish after key up doesn't pay for the load.
     /// Cheap when the model is already resident; a no-op when Apple Intelligence is off.
     static func prewarmCleanup() {
-        guard AICleaner.isAvailable else { return }
-        LanguageModelSession(instructions: AICleaner.instructions).prewarm()
+        AICleaner.prewarm()
     }
 }
 
