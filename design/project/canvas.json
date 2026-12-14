@@ -1,1 +1,314 @@
-{"v": 3, "createdOnFiles": {"v": 1, "at": "2026-12-14T17:24:12Z"}, "title": "Dictation app – Mac Liquid Glass mockups", "launch": {"view": "canvas"}, "pages": [], "boards": {"Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 900, "title": "Dictating in any app"}, "Command-Mode.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 900, "title": "Command mode – edit by voice"}, "HUD-States.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 900, "title": "Recording pill states"}, "Menu-Variants.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 900, "title": "Menu bar – downloading / no permission"}, "History.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 900, "title": "History window"}, "Onboarding-1-Welcome.dc.html": {"x": 0, "y": 1420, "w": 1440, "h": 900, "title": "1 Welcome", "is_interactive": true}, "Onboarding-2-How-you-speak.dc.html": {"x": 1520, "y": 1420, "w": 1440, "h": 900, "title": "2 How you speak", "is_interactive": true}, "Onboarding-3-Microphone.dc.html": {"x": 3040, "y": 1420, "w": 1440, "h": 900, "title": "3 Microphone", "is_interactive": true}, "Onboarding-4-Accessibility.dc.html": {"x": 4560, "y": 1420, "w": 1440, "h": 900, "title": "4 Accessibility", "is_interactive": true}, "Onboarding-5-Shortcut.dc.html": {"x": 6080, "y": 1420, "w": 1440, "h": 900, "title": "5 Shortcut", "is_interactive": true}, "Onboarding-6-Download.dc.html": {"x": 7600, "y": 1420, "w": 1440, "h": 900, "title": "6 Download", "is_interactive": true}, "Onboarding-7-Try-it.dc.html": {"x": 9120, "y": 1420, "w": 1440, "h": 900, "title": "7 Try it", "is_interactive": true}, "Onboarding-8-All-set.dc.html": {"x": 10640, "y": 1420, "w": 1440, "h": 900, "title": "8 All set", "is_interactive": true}, "Settings.dc.html": {"x": 0, "y": 2840, "w": 1440, "h": 900, "title": "Settings – General"}, "Settings-Models.dc.html": {"x": 1520, "y": 2840, "w": 1440, "h": 900, "title": "Settings – Models"}, "Settings-Language.dc.html": {"x": 3040, "y": 2840, "w": 1440, "h": 900, "title": "Settings – Language & style"}, "Settings-Dictionary.dc.html": {"x": 4560, "y": 2840, "w": 1440, "h": 900, "title": "Settings – Dictionary"}, "Settings-Snippets.dc.html": {"x": 6080, "y": 2840, "w": 1440, "h": 900, "title": "Settings – Snippets"}, "Settings-Privacy.dc.html": {"x": 7600, "y": 2840, "w": 1440, "h": 900, "title": "Settings – Privacy"}, "Settings-About.dc.html": {"x": 9120, "y": 2840, "w": 1440, "h": 900, "title": "Settings – About"}}, "order": ["Main.dc.html", "Command-Mode.dc.html", "HUD-States.dc.html", "Menu-Variants.dc.html", "History.dc.html", "Onboarding-1-Welcome.dc.html", "Onboarding-2-How-you-speak.dc.html", "Onboarding-3-Microphone.dc.html", "Onboarding-4-Accessibility.dc.html", "Onboarding-5-Shortcut.dc.html", "Onboarding-6-Download.dc.html", "Onboarding-7-Try-it.dc.html", "Onboarding-8-All-set.dc.html", "Settings.dc.html", "Settings-Models.dc.html", "Settings-Language.dc.html", "Settings-Dictionary.dc.html", "Settings-Snippets.dc.html", "Settings-Privacy.dc.html", "Settings-About.dc.html"], "notes": {"t1": {"x": 0, "y": -300, "text": "Bolo for Mac – Liquid Glass (working name)", "kind": "title1", "maxW": 7520}, "t2": {"x": 0, "y": 1120, "text": "Onboarding – first run, 8 steps", "kind": "title1", "maxW": 12080}, "t3": {"x": 0, "y": 2540, "text": "Settings", "kind": "title1", "maxW": 10560}}, "designSystems": []}
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T17:24:12Z"
+ },
+ "title": "Dictation app – Mac Liquid Glass mockups",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "screens",
+   "name": "Screens"
+  },
+  {
+   "id": "speaking-widget",
+   "name": "Speaking widget"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Dictating in any app"
+  },
+  "Command-Mode.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Command mode – edit by voice"
+  },
+  "HUD-States.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Recording pill states"
+  },
+  "Menu-Variants.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Menu bar – downloading / no permission"
+  },
+  "History.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "History window"
+  },
+  "Onboarding-1-Welcome.dc.html": {
+   "x": 0,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "1 Welcome",
+   "is_interactive": true
+  },
+  "Onboarding-2-How-you-speak.dc.html": {
+   "x": 1520,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "2 How you speak",
+   "is_interactive": true
+  },
+  "Onboarding-3-Microphone.dc.html": {
+   "x": 3040,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "3 Microphone",
+   "is_interactive": true
+  },
+  "Onboarding-4-Accessibility.dc.html": {
+   "x": 4560,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "4 Accessibility",
+   "is_interactive": true
+  },
+  "Onboarding-5-Shortcut.dc.html": {
+   "x": 6080,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "5 Shortcut",
+   "is_interactive": true
+  },
+  "Onboarding-6-Download.dc.html": {
+   "x": 7600,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "6 Download",
+   "is_interactive": true
+  },
+  "Onboarding-7-Try-it.dc.html": {
+   "x": 9120,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "7 Try it",
+   "is_interactive": true
+  },
+  "Onboarding-8-All-set.dc.html": {
+   "x": 10640,
+   "y": 1420,
+   "w": 1440,
+   "h": 900,
+   "title": "8 All set",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings – General"
+  },
+  "Settings-Models.dc.html": {
+   "x": 1520,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings – Models"
+  },
+  "Settings-Language.dc.html": {
+   "x": 3040,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings – Language & style"
+  },
+  "Settings-Dictionary.dc.html": {
+   "x": 4560,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings – Dictionary"
+  },
+  "Settings-Snippets.dc.html": {
+   "x": 6080,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings – Snippets"
+  },
+  "Settings-Privacy.dc.html": {
+   "x": 7600,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings – Privacy"
+  },
+  "Settings-About.dc.html": {
+   "x": 9120,
+   "y": 2840,
+   "w": 1440,
+   "h": 900,
+   "title": "Settings – About"
+  },
+  "Widget-Cover.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1840,
+   "h": 1080,
+   "title": "Speaking widget – start here",
+   "page": "speaking-widget"
+  },
+  "Widget-Built.dc.html": {
+   "x": 1920,
+   "y": 0,
+   "w": 1840,
+   "h": 1080,
+   "title": "Built in 0.1.0 – recording pill",
+   "page": "speaking-widget"
+  },
+  "Widget-Orb.dc.html": {
+   "x": 0,
+   "y": 1600,
+   "w": 1840,
+   "h": 1080,
+   "title": "Caret orb",
+   "page": "speaking-widget"
+  },
+  "Widget-Island.dc.html": {
+   "x": 1920,
+   "y": 1600,
+   "w": 1840,
+   "h": 1080,
+   "title": "Top island",
+   "page": "speaking-widget"
+  },
+  "Widget-Chip.dc.html": {
+   "x": 3840,
+   "y": 1600,
+   "w": 1840,
+   "h": 1080,
+   "title": "Wave chip",
+   "page": "speaking-widget"
+  },
+  "Widget-Edge-Tab.dc.html": {
+   "x": 5760,
+   "y": 1600,
+   "w": 1840,
+   "h": 1080,
+   "title": "Edge tab",
+   "page": "speaking-widget"
+  },
+  "Widget-Caption.dc.html": {
+   "x": 0,
+   "y": 2800,
+   "w": 1840,
+   "h": 1080,
+   "title": "Live caption",
+   "page": "speaking-widget"
+  },
+  "Widget-Language.dc.html": {
+   "x": 1920,
+   "y": 2800,
+   "w": 1840,
+   "h": 1080,
+   "title": "Language badge",
+   "page": "speaking-widget"
+  },
+  "Widget-High-Contrast.dc.html": {
+   "x": 3840,
+   "y": 2800,
+   "w": 1840,
+   "h": 1080,
+   "title": "High contrast",
+   "page": "speaking-widget"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Command-Mode.dc.html",
+  "HUD-States.dc.html",
+  "Menu-Variants.dc.html",
+  "History.dc.html",
+  "Onboarding-1-Welcome.dc.html",
+  "Onboarding-2-How-you-speak.dc.html",
+  "Onboarding-3-Microphone.dc.html",
+  "Onboarding-4-Accessibility.dc.html",
+  "Onboarding-5-Shortcut.dc.html",
+  "Onboarding-6-Download.dc.html",
+  "Onboarding-7-Try-it.dc.html",
+  "Onboarding-8-All-set.dc.html",
+  "Settings.dc.html",
+  "Settings-Models.dc.html",
+  "Settings-Language.dc.html",
+  "Settings-Dictionary.dc.html",
+  "Settings-Snippets.dc.html",
+  "Settings-Privacy.dc.html",
+  "Settings-About.dc.html",
+  "Widget-Cover.dc.html",
+  "Widget-Built.dc.html",
+  "Widget-Orb.dc.html",
+  "Widget-Island.dc.html",
+  "Widget-Chip.dc.html",
+  "Widget-Edge-Tab.dc.html",
+  "Widget-Caption.dc.html",
+  "Widget-Language.dc.html",
+  "Widget-High-Contrast.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Bolo for Mac – Liquid Glass (working name)",
+   "kind": "title1",
+   "maxW": 7520
+  },
+  "t2": {
+   "x": 0,
+   "y": 1120,
+   "text": "Onboarding – first run, 8 steps",
+   "kind": "title1",
+   "maxW": 12080
+  },
+  "t3": {
+   "x": 0,
+   "y": 2540,
+   "text": "Settings",
+   "kind": "title1",
+   "maxW": 10560
+  },
+  "w1": {
+   "x": 0,
+   "y": -300,
+   "text": "Speaking widget – what you see while you talk",
+   "kind": "title1",
+   "maxW": 3760,
+   "page": "speaking-widget"
+  },
+  "w2": {
+   "x": 0,
+   "y": 1300,
+   "text": "Variations – new directions, same five states",
+   "kind": "title1",
+   "maxW": 7600,
+   "page": "speaking-widget"
+  }
+ },
+ "designSystems": []
+}
