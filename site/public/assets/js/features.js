@@ -2,8 +2,8 @@
    learning from fixes, Hinglish and the accent colour (per-app styles live in demos.js).
    All client-side; nothing is sent anywhere. Motion drives the entrance, hover lift and the
    morphs; under reduced motion every state is shown at once. */
-import { clean } from "./cleaner.js?v=202612150417";
-import { $, $$, to, motion, reduced, SOFT } from "./util.js?v=202612150417";
+import { clean } from "./cleaner.js?v=202612150431";
+import { $, $$, to, motion, reduced, SOFT } from "./util.js?v=202612150431";
 
 const pop = (el) => to(el, { opacity: [0.2, 1], y: [6, 0] }, { type: "spring", stiffness: 380, damping: 28 });
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

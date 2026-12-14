@@ -1,5 +1,5 @@
 /* Privacy page: the clickable data-flow diagram. */
-import { $, $$, to } from "./util.js?v=202612150417";
+import { $, $$, to } from "./util.js?v=202612150431";
 
 const STEPS = {
   "fs-mic": ["Microphone", "Bolo listens only while you hold fn, or in hands-free mode until you stop it. macOS shows its orange microphone dot whenever Bolo is listening, so you can always see it."],
