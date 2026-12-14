@@ -87,9 +87,9 @@ struct PillView: View {
             case .recording(let handsFree):
                 RecordingPill(handsFree: handsFree)
             case .transcribing:
-                StatusPill(text: "Cleaning up…", detail: model.language.label, busy: true)
+                NoticePill(text: "Cleaning up…", detail: model.language.label, busy: true)
             case .message(let text):
-                StatusPill(text: text, icon: "doc.on.clipboard")
+                NoticePill(text: text, icon: "doc.on.clipboard")
             case .idle:
                 Color.clear.frame(width: 1, height: 1)
             }
@@ -176,7 +176,7 @@ private struct RecordingDot: View {
 }
 
 /// "Cleaning up…" / "Copied. Press ⌘V" — a smaller pill that hugs its text, up to the max width.
-private struct StatusPill: View {
+private struct NoticePill: View {
     let text: String
     var detail: String? = nil
     var icon: String? = nil

@@ -23,7 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         MainActor.assumeIsolated {
             #if DEBUG
-            if AppModel.shared.runPillDemoIfRequested() { return }
+            if AppModel.shared.runPillDemoIfRequested() || UIDemo.runIfRequested() { return }
             #endif
             AppModel.shared.launch()
         }
@@ -54,13 +54,13 @@ final class WindowManager {
     private var windows: [String: NSWindow] = [:]
 
     func showOnboarding() {
-        show(id: "onboarding", title: "Set up Bolo", size: NSSize(width: 620, height: 720)) {
+        show(id: "onboarding", title: "Set up Bolo", size: NSSize(width: 660, height: 780)) {
             OnboardingView()
         }
     }
 
     func showSettings() {
-        show(id: "settings", title: "Bolo Settings", size: NSSize(width: 760, height: 560)) {
+        show(id: "settings", title: "Bolo Settings", size: NSSize(width: 980, height: 700)) {
             SettingsView()
         }
     }
