@@ -176,7 +176,89 @@ Want a coding agent to fork and build it for you? The [build guide](https://bolo
 
 As of December 2026.
 
-More detail on the [comparison page](https://bolo.akshaysaini.xyz/vs/wispr-flow).
+### Every feature, side by side
+
+38 features in eight groups. “Not documented” means we couldn’t find it in their docs; “Not yet (planned)” means it’s on the [roadmap](https://bolo.akshaysaini.xyz/roadmap). Wispr Flow details come from its website and plans; Hex details from [its repository](https://github.com/anomalyco/hex) and open issues.
+
+#### Dictation
+
+| Feature | Bolo | Wispr Flow | Hex |
+|---|---|---|---|
+| Hold to talk | **Hold fn, Right ⌥, Right ⌘ or ⌃⌥** | Hold fn, or Ctrl+Opt | Yes, hold or tap |
+| Hands-free | **Double-tap, or hold and press Space; tap to stop** | Double-tap, or fn+Space | Tap mode |
+| Cancel | **Esc; very short taps are ignored** | Esc | Not documented |
+| Paste the last dictation again | **⌃⌘V** | ⌃⌘V | ⌥⇧V, with a picker of recent ones |
+| Clipboard put back after pasting | **Yes, and hidden from clipboard managers** | Yes: text, rich text, links, files, an image | Not documented |
+| Live status while you talk | **Pill with your words, waveform and timer** | Flow Bar, dockable to three edges | Small capsule |
+| Your own shortcut, mouse buttons | **Partly: four preset keys** | Up to four per action, and mouse buttons | Custom hotkeys |
+| Microphone picker | **Not yet (planned)** | Yes | Not documented |
+| Undo | **Not yet (planned)** | Undo after cancel; retries failed dictations | Within 5 seconds |
+| Pause music while you talk | **Not yet (planned)** | Yes, off by default | Not documented |
+
+#### Cleanup
+
+| Feature | Bolo | Wispr Flow | Hex |
+|---|---|---|---|
+| Punctuation and capitals | **Yes, by tested rules** | Yes | Yes, by an on-device model |
+| Removes “um” and “like” | **Yes, with None, Light and Medium levels** | Yes, with None, Light and Medium (beta) | Yes; no levels |
+| Self-corrections (“3 pm, no wait, 4 pm”) | **Yes, also “make that”, “actually” and Hindi “nahi”** | Yes: “actually”, “scratch that” | Partly, by its cleanup model |
+| Lists and paragraphs from speech | **Yes, also “pehla, doosra”** | Yes | Not documented |
+| Spoken punctuation (“comma”, “new line”) | **Yes** | Yes | Not documented |
+| Emails, URLs, numbers | **Yes, plus ₹, lakh and crore** | Yes | Numbers |
+| AI polish | **Optional, with Apple’s on-device model (English)** | Yes, in the cloud | Optional AI rewrite through transforms |
+| See or undo the AI edit | **Partly: the original is kept in History** | Undo and redo the AI edit | Undo within 5 seconds |
+
+#### Personalisation
+
+| Feature | Bolo | Wispr Flow | Hex |
+|---|---|---|---|
+| Personal dictionary | **Yes, with how words sound; an optional AI and dev pack** | Yes, synced across devices | Vocabulary list and regex replacements |
+| Learns from your corrections | **Yes** | Yes | Yes, on Mac |
+| Snippets | **Yes, with date and time** | Yes, up to 4,000 characters | Not yet (requested) |
+| Styles by app | **Six ready-made styles, per app or website** | Formal, Casual, Excited; English only | Output steps per app or site that you set up |
+| Spelling: US, UK, Indian | **All three** | US, UK and Canada | Not documented |
+| Accent colour | **Yes: presets, any colour, or the system’s** | Not documented | Not documented |
+
+#### Editing
+
+| Feature | Bolo | Wispr Flow | Hex |
+|---|---|---|---|
+| Command mode (edit selected text by voice) | **Yes, English, on-device** | Yes, on Pro | Not yet (requested) |
+| History | **Searchable; stays on your Mac until you delete it** | Yes; audio kept 14 days for retries | Searchable, kept 7 days, CLI export |
+| Notes panel | **No** | Yes | No |
+
+#### Languages
+
+| Feature | Bolo | Wispr Flow | Hex |
+|---|---|---|---|
+| Hinglish in Roman script | **Yes, never translated** | Yes, in the cloud | Only in its iPhone keyboard |
+| Indian English | **Yes, tested at 6.2% word error rate** | English is supported; India isn’t listed as a variant | Through its models |
+| Other languages | **Not for now** | 100+, with auto-detect for 23 | Many, with multilingual models |
+
+#### Context and coding
+
+| Feature | Bolo | Wispr Flow | Hex |
+|---|---|---|---|
+| Knows which app you’re in | **Yes, for styles** | Yes, and reads the screen (in the cloud) | Transforms can read the app and URL |
+| AI apps and terminals | **Code and Raw styles type as said** | Skips formatting; splits long terminal pastes | Can press Return after pasting |
+| Coding extras (variables, file tags) | **No** | Cursor, Windsurf, VS Code | No |
+
+#### Beyond dictation
+
+| Feature | Bolo | Wispr Flow | Hex |
+|---|---|---|---|
+| Meeting notes | **No** | Notetaker, without a bot | Records meetings, exports SRT, VTT, Markdown |
+| CLI, local API, MCP | **No** | MCP for notes | CLI, local API, TypeScript SDK, MCP |
+| Teams: shared dictionary, SSO | **No** | Team and Enterprise plans | No |
+
+#### Privacy and price
+
+| Feature | Bolo | Wispr Flow | Hex |
+|---|---|---|---|
+| Works offline, no account | **Yes** | No: cloud, sign-in needed | Yes |
+| Price | **Free, MIT** | Free plan (2,000 words a week); Pro $15 a month | Free, MIT |
+
+The same table, with the trade-offs explained, is on the [comparison page](https://bolo.akshaysaini.xyz/vs/wispr-flow#features).
 
 ## Repository
 
