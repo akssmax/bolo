@@ -1,5 +1,5 @@
 /* Build page: the two tabs (agent / by hand) and a copy button on every code block. */
-import { $, $$, initSeg } from "./util.js?v=202612151137";
+import { $, $$, initSeg } from "./util.js?v=202612151145";
 
 /* ---------- Tabs. Without JS both panels show, one after the other. ---------- */
 const bar = $("[data-build-switch]");
