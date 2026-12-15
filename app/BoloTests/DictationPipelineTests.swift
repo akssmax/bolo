@@ -34,6 +34,13 @@ final class DictationPipelineTests: XCTestCase {
                                snippets: snippets, styles: styles, dictionary: dictionary)
     }
 
+    func testHinglishCommaAfterEveryWordIsRemoved() async {
+        let result = await run("Aap, Kya, Kar, Rei, America, Bata, Engi, Jara.", language: .hinglish)
+        XCTAssertFalse(result.text.contains(","), result.text)
+        XCTAssertTrue(result.text.contains("America"), result.text)
+        XCTAssertTrue(result.text.hasPrefix("Aap kya kar"), result.text)
+    }
+
     func testSnippetIsTypedAsSavedAndCounted() async throws {
         let link = try snippets.add(cue: "my booking link", text: "https://cal.com/priya/30min")
         let result = await run("my booking link")

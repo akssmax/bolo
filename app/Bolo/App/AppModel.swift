@@ -597,8 +597,10 @@ final class AppModel {
         // 2. Cleanup. Hinglish never goes to Apple's model (it has no Hindi), and no local model
         //    ships yet, so Hinglish gets the rules only. Code and raw styles skip the AI too.
         let hinglish = language == .hinglish || (language == .auto && LanguageGuess.isHinglish(raw))
+        // Apple's en-IN recogniser puts a comma after every Hindi word it doesn't know.
+        let heard = hinglish ? HinglishCommas.fix(raw) : raw
         let cleanup = await CleanupPipeline.run(
-            raw: raw, language: hinglish ? .hinglish : .english, level: level, variant: resolved.variant,
+            raw: heard, language: hinglish ? .hinglish : .english, level: level, variant: resolved.variant,
             style: StylePrompt.instructions(for: resolved),
             vocabulary: dictionary.entries.map(\.phrase),
             local: nil, useAI: aiCleanup && !hinglish && resolved.style.allowsAIRewrite)
