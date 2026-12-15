@@ -39,6 +39,7 @@ FOOTER = [
     ("Get Bolo", [("/download", "Download for Mac"), ("/install", "Install guide"),
                   ("/changelog", "Changelog"), ("/roadmap", "Roadmap")]),
     ("Learn", [("/models", "Models"), ("/hinglish", "Hinglish"), ("/vs/wispr-flow", "Bolo vs Wispr Flow"),
+               ("/vs/wispr-flow#hex", "Bolo vs Hex"),
                ("/help", "Help"), ("/#faq", "FAQ")]),
     ("Project", [("/privacy", "Privacy"), ("/credits", "Credits"), ("/press", "Press kit"),
                  ("/build", "Build it yourself"), (GITHUB, "GitHub"), (GITHUB + "/blob/main/LICENSE", "MIT licence")]),

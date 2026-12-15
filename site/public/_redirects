@@ -4,3 +4,7 @@
 # The download button. Points at the newest GitHub release's asset named exactly "Bolo.dmg",
 # so every release must upload a stable-named Bolo.dmg (in addition to any versioned file).
 /download https://github.com/akssmax/bolo/releases/latest/download/Bolo.dmg 302
+
+# Comparison pages: Hex lives on the same page as Wispr Flow.
+/vs/hex /vs/wispr-flow#hex 301
+/vs/hex/ /vs/wispr-flow#hex 301

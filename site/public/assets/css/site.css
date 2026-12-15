@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Manrope";
-  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612151041") format("woff2");
+  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612151137") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
@@ -399,7 +399,14 @@ ins { color: var(--ins); text-decoration: none; background: light-dark(rgb(11 10
   .compare td.bolo-col::before { content: "Bolo"; }
   .compare td:not(.bolo-col)::before { content: "Cloud apps"; }
   .compare[data-cols="Bolo|Wispr Flow"] td:not(.bolo-col)::before { content: "Wispr Flow"; }
+  .compare[data-cols="Bolo|Hex"] td:not(.bolo-col)::before { content: "Hex"; }
+  /* Three columns don't fit side by side: one labelled cell per line. */
+  .compare-3 tr { grid-template-columns: 1fr; gap: 4px; }
+  .compare-3 td.bolo-col { border-radius: 12px; }
+  .compare-3 td:nth-of-type(2)::before { content: "Wispr Flow"; }
+  .compare-3 td:nth-of-type(3)::before { content: "Hex"; }
 }
+@media (min-width: 560px) { .compare-3 tbody th { width: 25%; } }
 
 /* ---------- Models ---------- */
 .models { padding: clamp(22px, 3.5vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }

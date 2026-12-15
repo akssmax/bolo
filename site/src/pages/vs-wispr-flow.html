@@ -1,11 +1,11 @@
 <!--page
-{"path": "/vs/wispr-flow", "title": "Bolo vs Wispr Flow: an honest comparison | Bolo", "og_title": "Bolo vs Wispr Flow", "description": "How Bolo and Wispr Flow differ: on-device versus cloud processing, price, sign-in, word limits, Hinglish, and where Wispr Flow is ahead today.", "nav": "vs", "js": []}
+{"path": "/vs/wispr-flow", "title": "Bolo vs Wispr Flow vs Hex: an honest comparison | Bolo", "og_title": "Bolo, Wispr Flow and Hex compared", "description": "How Bolo, Wispr Flow and Hex differ: on-device versus cloud, price, platforms, Hinglish, snippets, command mode, and where each one is ahead today.", "nav": "vs", "js": []}
 -->
   <div class="wrap">
     <header class="page-hero">
       <span class="eyebrow" data-enter>Comparison</span>
-      <h1 data-enter>Bolo and Wispr Flow.</h1>
-      <p class="lede" data-enter>Wispr Flow is a polished dictation app and the one Bolo is most often compared with. They make different trade-offs. Here’s an honest look at both, so you can pick what fits.</p>
+      <h1 data-enter>Bolo, Wispr Flow and Hex.</h1>
+      <p class="lede" data-enter>Wispr Flow is the polished cloud dictation app Bolo is most often compared with. Hex is the open-source, on-device one. All three make different trade-offs. Here’s an honest look at each, so you can pick what fits.</p>
     </header>
   </div>
 
@@ -13,23 +13,23 @@
     <div class="wrap">
       <h2 id="vs-table" class="visually-hidden">Side by side</h2>
       <div class="table-glass glass" data-reveal>
-        <div class="table-scroll">
-          <table class="compare" data-cols="Bolo|Wispr Flow">
-            <caption class="visually-hidden">Bolo compared with Wispr Flow</caption>
-            <thead><tr><th scope="col"><span class="eg">Feature</span></th><th scope="col">Bolo</th><th scope="col">Wispr Flow</th></tr></thead>
+        <div class="table-scroll" role="region" aria-label="Bolo, Wispr Flow and Hex side by side" tabindex="0">
+          <table class="compare compare-3" data-cols="Bolo|Wispr Flow|Hex">
+            <caption class="visually-hidden">Bolo compared with Wispr Flow and Hex</caption>
+            <thead><tr><th scope="col"><span class="eg">Feature</span></th><th scope="col" class="bolo-col">Bolo</th><th scope="col">Wispr Flow</th><th scope="col">Hex</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Where your voice is processed</th><td class="bolo-col">On your Mac</td><td>In the cloud</td></tr>
-              <tr><th scope="row">Account</th><td class="bolo-col">None</td><td>Sign-in required</td></tr>
-              <tr><th scope="row">Price</th><td class="bolo-col">Free</td><td>$15 a month or $144 a year</td></tr>
-              <tr><th scope="row">Free plan limit</th><td class="bolo-col">No limit</td><td>2,000 words a week</td></tr>
-              <tr><th scope="row">Works offline</th><td class="bolo-col">Yes</td><td>No</td></tr>
-              <tr><th scope="row">Open source</th><td class="bolo-col">Yes</td><td>No</td></tr>
-              <tr><th scope="row">Platforms</th><td class="bolo-col">Mac</td><td>Mac, Windows, iOS and Android</td></tr>
+              <tr><th scope="row">Where your voice is processed</th><td class="bolo-col">On your Mac</td><td>In the cloud</td><td>On your device</td></tr>
+              <tr><th scope="row">Account</th><td class="bolo-col">None</td><td>Sign-in required</td><td>None</td></tr>
+              <tr><th scope="row">Price</th><td class="bolo-col">Free</td><td>$15 a month or $144 a year</td><td>Free</td></tr>
+              <tr><th scope="row">Free plan limit</th><td class="bolo-col">No limit</td><td>2,000 words a week</td><td>No limit</td></tr>
+              <tr><th scope="row">Works offline</th><td class="bolo-col">Yes</td><td>No</td><td>Yes</td></tr>
+              <tr><th scope="row">Open source</th><td class="bolo-col">Yes, MIT licence</td><td>No</td><td>Yes, MIT licence</td></tr>
+              <tr><th scope="row">Platforms</th><td class="bolo-col">Mac (macOS 26 or later, Apple silicon)</td><td>Mac, Windows, iPhone and Android</td><td>Mac (macOS 15 or later, Apple silicon), Windows, Linux, an iPhone keyboard, and an Android preview</td></tr>
             </tbody>
           </table>
         </div>
       </div>
-      <p class="fine table-note">Wispr Flow details are from its published pricing and plans. Check its website for current information. <!-- TODO(launch): re-check Wispr Flow pricing and limits before launch. --></p>
+      <p class="fine table-note">Wispr Flow details are from its published pricing and plans. Hex details are as of December 2026, from its <a href="https://github.com/anomalyco/hex" rel="noopener">GitHub repository ↗</a>. Check each project for current information. <!-- TODO(launch): re-check Wispr Flow pricing and limits before launch. --></p>
     </div>
   </section>
 
@@ -45,7 +45,7 @@
           </ul>
         </div>
         <div class="card" data-reveal>
-          <h2 class="h3-size">Where Bolo is different</h2>
+          <h2 class="h3-size">Where Bolo is different from Wispr Flow</h2>
           <ul>
             <li>Your voice stays on your Mac: no upload, no account.</li>
             <li>Free, with no weekly word cap.</li>
@@ -57,11 +57,68 @@
     </div>
   </section>
 
+  <section id="hex" class="sec" aria-labelledby="vs-hex">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Bolo and Hex</span>
+        <h2 id="vs-hex">Two free, open-source, on-device apps.</h2>
+        <p class="lede">Hex started as a Swift Mac app, <a href="https://github.com/kitlangton/Hex" rel="noopener">kitlangton/Hex ↗</a>, archived at version 0.8.5 in August 2026. The live project is a Rust rewrite, <a href="https://github.com/anomalyco/hex" rel="noopener">anomalyco/hex ↗</a>: version 3.8.1, released 11 December 2026, with about 10,600 stars on GitHub. Like Bolo, it’s free, MIT-licensed and sends no telemetry.</p>
+      </div>
+      <div class="table-glass glass" data-reveal>
+        <div class="table-scroll" role="region" aria-label="Bolo and Hex, feature by feature" tabindex="0">
+          <table class="compare" data-cols="Bolo|Hex">
+            <caption class="visually-hidden">Bolo compared with Hex, feature by feature</caption>
+            <thead><tr><th scope="col"><span class="eg">Feature</span></th><th scope="col" class="bolo-col">Bolo</th><th scope="col">Hex</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Speech models</th><td class="bolo-col">Parakeet for English and Indian English, Apple’s built-in recogniser for Hinglish</td><td>Many on-device models to choose from, including streaming Parakeet</td></tr>
+              <tr><th scope="row">Cleanup</th><td class="bolo-col">Fillers, self-corrections and backtracking (“3 pm, no wait, 4 pm”), plus optional polish with Apple’s on-device AI</td><td>An on-device clean-up tagger</td></tr>
+              <tr><th scope="row">Personal dictionary</th><td class="bolo-col">Yes, and it learns from your corrections</td><td>A vocabulary list with regex replacements; on Mac it learns from your corrections</td></tr>
+              <tr><th scope="row">Hinglish in Roman script</th><td class="bolo-col">Yes, never translated</td><td>Not a focus</td></tr>
+              <tr><th scope="row">Indian number formats</th><td class="bolo-col">₹, lakh and crore</td><td>Not a focus</td></tr>
+              <tr><th scope="row">Per-app styles</th><td class="bolo-col">Yes, with US, UK or Indian spelling</td><td>No</td></tr>
+              <tr><th scope="row">Snippets</th><td class="bolo-col">Yes</td><td>Not yet (an open request)</td></tr>
+              <tr><th scope="row">Command mode</th><td class="bolo-col">Yes: select text and say “make this shorter”</td><td>Not yet (an open request)</td></tr>
+              <tr><th scope="row">Paste the last dictation again</th><td class="bolo-col"><kbd>⌃</kbd> <kbd>⌘</kbd> <kbd>V</kbd>; history stays on your Mac until you delete it</td><td><kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>V</kbd>; history is kept for 7 days</td></tr>
+              <tr><th scope="row">Meeting recording</th><td class="bolo-col">No</td><td>Yes</td></tr>
+              <tr><th scope="row">CLI, local API and MCP server</th><td class="bolo-col">No</td><td>Yes</td></tr>
+              <tr><th scope="row">App</th><td class="bolo-col">Native SwiftUI, with Liquid Glass</td><td>Rust, cross-platform</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="fine table-note">Hex details are as of December 2026, from <a href="https://github.com/anomalyco/hex" rel="noopener">its repository ↗</a>, <a href="https://github.com/anomalyco/hex/releases" rel="noopener">releases ↗</a> and <a href="https://github.com/anomalyco/hex/issues" rel="noopener">open issues ↗</a>. Hex moves quickly, so check there for what’s changed.</p>
+
+      <div class="grid two" data-mt>
+        <div class="card" data-reveal>
+          <h3>Where Hex is ahead today</h3>
+          <ul>
+            <li>It runs on Windows, Linux, iPhone and Android as well as Mac. Bolo is Mac only.</li>
+            <li>More speech models to choose from.</li>
+            <li>Meeting recording.</li>
+            <li>A command-line tool, a local API and an MCP server, for scripts and AI agents.</li>
+            <li>A longer track record and a bigger community.</li>
+          </ul>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Where Bolo is ahead today</h3>
+          <ul>
+            <li>Hinglish in Roman script, and Indian English.</li>
+            <li>Per-app styles, with US, UK or Indian spelling.</li>
+            <li>Snippets and command mode.</li>
+            <li>Backtracking and self-corrections: “3 pm, no wait, 4 pm” becomes “4 pm”.</li>
+            <li>Indian number formats: ₹, lakh and crore.</li>
+            <li>A native SwiftUI Mac app, with Liquid Glass.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" aria-labelledby="vs-pick">
     <div class="wrap">
       <div class="card" data-reveal>
         <h2 id="vs-pick" class="h3-size">Which should you choose?</h2>
-        <p>If you need dictation on your phone or a Windows PC, or in many languages, Wispr Flow covers more today. If you want dictation that never leaves your Mac, costs nothing, or handles Hinglish the way you type it, try Bolo. They’re easy to try side by side.</p>
+        <p>If you need dictation on your phone or a Windows PC, or in many languages, and don’t mind the cloud, Wispr Flow covers the most today. If you want free, on-device dictation on Windows or Linux, a choice of models, meeting notes or a CLI, try Hex. If you’re on a Mac and want dictation that never leaves it and handles Hinglish, Indian English, snippets and command mode, try Bolo. They’re easy to try side by side.</p>
         <div class="actions" data-mt>
           <a class="btn btn-primary" href="/download" data-download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
