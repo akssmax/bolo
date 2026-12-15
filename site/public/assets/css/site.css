@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Manrope";
-  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612150431") format("woff2");
+  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612151032") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
@@ -989,8 +989,8 @@ h3 { letter-spacing: -0.02em; }
 .tile .chip { min-height: 40px; padding: 0 14px; font-size: 0.9rem; }
 .tile .style-out { min-height: 4.4em; font-size: 1.02rem; }
 .inset { background: light-dark(rgb(17 17 20 / 0.045), rgb(255 255 255 / 0.05)); box-shadow: inset 0 0 0 1px var(--rim-edge); }
-.stage, .learn-words, .snip-out, .hi-out, .cmd-card { border-radius: 18px; background: light-dark(rgb(17 17 20 / 0.045), rgb(255 255 255 / 0.05)); box-shadow: inset 0 0 0 1px var(--rim-edge); }
-.stage { display: grid; gap: 4px; padding: 16px 18px; }
+.tile .stage, .learn-words, .snip-out, .hi-out, .cmd-card { border-radius: 18px; background: light-dark(rgb(17 17 20 / 0.045), rgb(255 255 255 / 0.05)); box-shadow: inset 0 0 0 1px var(--rim-edge); }
+.tile .stage { display: grid; gap: 4px; padding: 16px 18px; }
 .stage-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .stage-label .fx-hint { text-transform: none; letter-spacing: 0; }
 .stage-said { color: var(--muted); font-style: italic; margin-bottom: 8px; overflow-wrap: anywhere; }
