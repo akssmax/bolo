@@ -1,6 +1,6 @@
 /* Motion effects: hero entrance, scroll reveals, glow parallax, button springs, FAQ.
    Transform and opacity only; nothing animates blur. Skipped entirely under reduced motion. */
-import { $, $$, motion, SOFT } from "./util.js?v=202612151145";
+import { $, $$, motion, SOFT } from "./util.js?v=202612151153";
 
 export function initFx() {
   const M = motion();
@@ -30,7 +30,7 @@ export function initFx() {
     if (seen.has(el)) return;
     seen.add(el);
     settle(el, animate(el, { opacity: [0, 1], y: [20, 0] }, SOFT), 2000);
-  }, { amount: 0.12 });
+  }, { amount: 0, margin: "0px 0px -10% 0px" }); // any part in view: tall blocks (phone tables) would never reach a fraction
 
   // The glows drift with scroll (parallax on the wrapper; they also drift slowly in CSS).
   const amb = $(".ambient-inner");

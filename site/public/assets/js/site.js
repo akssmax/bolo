@@ -2,8 +2,8 @@
    Pages with demos also load Motion (before this file) and their own module after it.
    Pages without Motion get the same scroll reveals from a few lines of
    IntersectionObserver + CSS, so text pages load almost no JavaScript. */
-import { reduced } from "./util.js?v=202612151145";
-import { initFx } from "./fx.js?v=202612151145";
+import { reduced } from "./util.js?v=202612151153";
+import { initFx } from "./fx.js?v=202612151153";
 
 const root = document.documentElement;
 const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -75,7 +75,7 @@ if (window.Motion && !reduced()) {
   root.classList.add("fx-lite");
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-  }, { threshold: 0.12 });
+  }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
   document.querySelectorAll("[data-enter], [data-reveal]").forEach((el) => io.observe(el));
 } else {
   root.classList.remove("js-motion");

@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Manrope";
-  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612151145") format("woff2");
+  src: url("/assets/fonts/Manrope-Variable-latin.woff2?v=202612151153") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
@@ -1048,3 +1048,8 @@ h3 { letter-spacing: -0.02em; }
 .tile [data-styles] .seg, .tile .seg { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .bento[data-stagger] .tile { opacity: 1; } }
 .tile .dict-pack { margin-top: 0; }
+
+/* Full comparison: an area label above each group of rows. */
+.compare .group th { padding: 22px 22px 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); background: none; width: auto; }
+.compare tbody + tbody .group th { border-top: 1px solid var(--hairline); }
+@media (max-width: 559px) { .compare .group { padding-bottom: 0; } .compare .group th { padding: 10px 0 0; } }

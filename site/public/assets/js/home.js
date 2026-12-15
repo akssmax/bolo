@@ -1,9 +1,9 @@
 /* Home page: WebGL hero field, demos, and the stage tilt that settles flat on scroll. */
-import { initTalk } from "./talk.js?v=202612151145";
-import { initPlayground, initStyles, initHinglish, initNet, initModels } from "./demos.js?v=202612151145";
-import { initFeatures } from "./features.js?v=202612151145";
-import { initGL } from "./gl.js?v=202612151145";
-import { motion } from "./util.js?v=202612151145";
+import { initTalk } from "./talk.js?v=202612151153";
+import { initPlayground, initStyles, initHinglish, initNet, initModels } from "./demos.js?v=202612151153";
+import { initFeatures } from "./features.js?v=202612151153";
+import { initGL } from "./gl.js?v=202612151153";
+import { motion } from "./util.js?v=202612151153";
 
 function initStage() {
   const M = motion();
