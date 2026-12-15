@@ -244,8 +244,8 @@
 		F906A6E4B359F6A4817D6403 /* SnippetStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnippetStoreTests.swift; sourceTree = "<group>"; };
 		FBEA5CAD3CE7E945A06B23D8 /* Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions.swift; sourceTree = "<group>"; };
 		FFEF4F5BD3F556F3AAD0B341 /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
-		"TEMP_05B06F18-18C8-4F6C-9168-B08EA32D0459" /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
-		"TEMP_C7F656B4-82A0-4C83-95B5-BCFB4F87DB83" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		"TEMP_2F880573-88AA-4484-BF7E-DF35E381A245" /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		"TEMP_3B4BFD56-9971-456F-AD5F-302ADB6DF6E0" /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -516,11 +516,11 @@
 			path = Perf;
 			sourceTree = "<group>";
 		};
-		"TEMP_0093B9EE-4A0B-4C6D-8270-C2C8C42F48F9" /* app */ = {
+		"TEMP_0719599B-F114-434C-8A93-B49E2AF01AA1" /* app */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_C7F656B4-82A0-4C83-95B5-BCFB4F87DB83" /* Signing.xcconfig */,
-				"TEMP_05B06F18-18C8-4F6C-9168-B08EA32D0459" /* Release.xcconfig */,
+				"TEMP_3B4BFD56-9971-456F-AD5F-302ADB6DF6E0" /* Signing.xcconfig */,
+				"TEMP_2F880573-88AA-4484-BF7E-DF35E381A245" /* Release.xcconfig */,
 			);
 			path = app;
 			sourceTree = "<group>";
@@ -757,7 +757,7 @@
 /* Begin XCBuildConfiguration section */
 		0DD0F397A517B42DF7F332C4 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_C7F656B4-82A0-4C83-95B5-BCFB4F87DB83" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_3B4BFD56-9971-456F-AD5F-302ADB6DF6E0" /* Signing.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
@@ -775,7 +775,7 @@
 		};
 		1565FB6B003197ECCD31C723 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_C7F656B4-82A0-4C83-95B5-BCFB4F87DB83" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_3B4BFD56-9971-456F-AD5F-302ADB6DF6E0" /* Signing.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
@@ -839,7 +839,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.1;
+				MARKETING_VERSION = 0.1.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -852,7 +852,7 @@
 		};
 		6BD463F80BEE0BEE0B116185 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_C7F656B4-82A0-4C83-95B5-BCFB4F87DB83" /* Signing.xcconfig */;
+			baseConfigurationReference = "TEMP_3B4BFD56-9971-456F-AD5F-302ADB6DF6E0" /* Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Bolo/Bolo.entitlements;
@@ -923,7 +923,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.1;
+				MARKETING_VERSION = 0.1.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -937,7 +937,7 @@
 		};
 		B4B768F79676BD954BD8EEBE /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_05B06F18-18C8-4F6C-9168-B08EA32D0459" /* Release.xcconfig */;
+			baseConfigurationReference = "TEMP_2F880573-88AA-4484-BF7E-DF35E381A245" /* Release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Bolo/Bolo.entitlements;
