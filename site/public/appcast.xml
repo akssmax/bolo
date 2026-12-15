@@ -3,6 +3,20 @@
   <channel>
     <title>Bolo</title>
     <item>
+      <title>Bolo 0.1.2</title>
+      <description><![CDATA[
+<h2>Bolo 0.1.2</h2>
+<ul>
+  <li><b>Hinglish fix:</b> no more comma after every word. Apple's recogniser split Hindi words it didn't know into separate phrases ("Aap, Kya, Kar, …"); Bolo now joins them back up and keeps capitals only for names like America or Priya.</li>
+</ul>
+      ]]></description>
+      <pubDate>Tue, 15 Dec 2026 05:09:29 -0000</pubDate>
+      <sparkle:version>0.1.2</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/akssmax/bolo/releases/download/v0.1.2/Bolo-0.1.2.dmg" sparkle:edSignature="y3UCWC4QEi73/jC0E/0Zxe+kr13q8ZXFixvwJ5r5Y4fgYzvCmNvY+QzzMBHPeUNPqPEFq/Qcdfxaf9NZ9TezCw==" length="19417932" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Bolo 0.1.1</title>
       <description><![CDATA[
 <h2>Bolo 0.1.1</h2>

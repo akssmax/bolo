@@ -1,6 +1,6 @@
 /* Motion effects: hero entrance, scroll reveals, glow parallax, button springs, FAQ.
    Transform and opacity only; nothing animates blur. Skipped entirely under reduced motion. */
-import { $, $$, motion, SOFT } from "./util.js?v=202612151032";
+import { $, $$, motion, SOFT } from "./util.js?v=202612151041";
 
 export function initFx() {
   const M = motion();

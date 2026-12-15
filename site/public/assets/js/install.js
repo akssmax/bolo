@@ -1,5 +1,5 @@
 /* Install page: the six-step stepper and the copy button. */
-import { $, $$, to } from "./util.js?v=202612151032";
+import { $, $$, to } from "./util.js?v=202612151041";
 
 const stepper = $("[data-stepper]");
 if (stepper) {
