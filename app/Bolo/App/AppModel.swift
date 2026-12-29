@@ -137,6 +137,9 @@ final class AppModel {
     @ObservationIgnored private var previewFed = 0
     @ObservationIgnored private var previewOpen = false
     @ObservationIgnored private var session = 0
+    /// Set while the microphone is opening (usually ~0.1 s, longer for Bluetooth): the session it's for.
+    @ObservationIgnored private var starting: Int?
+    @ObservationIgnored private var startHandsFree = false
     @ObservationIgnored private var target: NSRunningApplication?
     @ObservationIgnored private var messageTask: Task<Void, Never>?
     @ObservationIgnored private var poller: ActivityPoller?
@@ -346,6 +349,7 @@ final class AppModel {
         case .start: startRecording(handsFree: false)
         case .startHandsFree: startRecording(handsFree: true)
         case .lockHandsFree:
+            if starting != nil { startHandsFree = true }
             if case .recording = phase { phase = .recording(handsFree: true) }
         case .stop: stopRecording()
         case .cancel, .discardTap: cancelRecording()
@@ -355,6 +359,7 @@ final class AppModel {
     // MARK: - Recording
 
     func startRecording(handsFree: Bool) {
+        guard starting == nil else { return }
         switch phase {
         case .recording, .transcribing:
             return
@@ -381,18 +386,38 @@ final class AppModel {
             show(message: "Speech model is still setting up…")
             return
         }
-        do {
-            try recorder.start()
-        } catch {
-            machine.reset()
-            show(message: error.localizedDescription)
-            return
-        }
-
-        commandMode.close()
-        learner.dictationWillStart()
         session += 1
         let id = session
+        starting = id
+        startHandsFree = handsFree
+        monitor.listening = true // so Esc cancels while the microphone opens
+        Task {
+            // Say so if the microphone is slow, instead of looking dead.
+            try? await Task.sleep(for: .milliseconds(600))
+            if starting == id { show(message: "Starting the microphone…") }
+        }
+        Task {
+            do {
+                try await recorder.start()
+            } catch {
+                guard starting == id else { return }
+                starting = nil
+                machine.reset()
+                monitor.listening = false
+                show(message: error.localizedDescription)
+                return
+            }
+            guard starting == id else { return }
+            starting = nil
+            recordingDidStart(id, handsFree: startHandsFree, transcriber: transcriber, mode: mode, frontmost: frontmost)
+        }
+    }
+
+    /// The microphone is running: open the transcriber and show the pill.
+    private func recordingDidStart(_ id: Int, handsFree: Bool, transcriber: Transcriber, mode: DictationLanguage,
+                                   frontmost: NSRunningApplication?) {
+        commandMode.close()
+        learner.dictationWillStart()
         fed = 0
         sessionOpen = false
         active = transcriber
@@ -404,7 +429,6 @@ final class AppModel {
         } else {
             contextTask = nil
         }
-        monitor.listening = true
         messageTask?.cancel()
         levels = Array(repeating: 0, count: levels.count)
         recordingStarted = .now
@@ -491,6 +515,12 @@ final class AppModel {
     }
 
     func stopRecording() {
+        if starting != nil {
+            // Released before the microphone was running, so nothing was heard.
+            cancelRecording()
+            show(message: "The microphone wasn't ready yet")
+            return
+        }
         guard case .recording = phase, let transcriber = active else { return }
         machine.reset()
         recorder.stop()
@@ -620,6 +650,17 @@ final class AppModel {
     }
 
     func cancelRecording() {
+        if starting != nil {
+            starting = nil
+            session += 1
+            machine.reset()
+            recorder.stop()
+            monitor.listening = false
+            messageTask?.cancel()
+            phase = .idle
+            pill.hide()
+            return
+        }
         guard case .recording = phase else {
             if case .message = phase { return }
             return
